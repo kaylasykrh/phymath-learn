@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -47,11 +46,15 @@
     }
 
     .tutorial-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      margin-top: 24px;
-    }
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.tutorial-card {
+  width: 100%;
+  max-width: 600px;
+}
 
     .tutorial-card {
       overflow: hidden;
@@ -63,18 +66,26 @@
       flex-direction: column;
     }
 
-    .tutorial-thumbnail {
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #e9eef4;
-    }
+    
 
-    .tutorial-thumbnail img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.tutorial-thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #e9eef4;
+}
+
+.tutorial-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
 
     .tutorial-content {
       padding: 21px;
@@ -158,8 +169,7 @@
 
   <!-- NAVIGASI WEBSITE -->
   <header class="navbar">
-    <a class="logo" href="index.html">PhyMath Learn</a>
-
+        <a href="index.html" class="logo">⚛ PhyMath Learn</a>
     <nav>
       <a href="index.html">Beranda</a>
       <a href="materi.html">Materi</a>
@@ -177,7 +187,7 @@
       <p>
         Temukan cara menggunakan PhyMath Learn melalui video tutorial
         singkat. Pelajari materi, eksplorasi simulasi interaktif,
-        dan pahami konsep Fisika Matematika 2 dengan lebih mudah.
+        dan pahami konsep Fisika Matematika II dengan lebih mudah.
       </p>
     </section>
 
@@ -192,16 +202,18 @@
 
         <!-- VIDEO 1 -->
         <article class="tutorial-card">
-          <div class="tutorial-thumbnail">
-            <img
-              src="assets/TAMBAHKAN-THUMBNAIL-VIDEO-1.jpg"
-              alt="Thumbnail tutorial pengenalan PhyMath Learn"
-              loading="lazy"
-            >
-          </div>
+<div 
+class="tutorial-thumbnail">
+  <img
+    src="./assets/laptop-phymath.png"
+    alt="Tutorial PhyMath Learn"
+  >
+</div>
+
+
 
           <div class="tutorial-content">
-            <span class="tutorial-number">TUTORIAL 01</span>
+            <span class="tutorial-number">TUTORIAL</span>
             <h3>Mengenal PhyMath Learn</h3>
             <p>
               Kenali halaman Beranda, Materi, Simulasi, Tutorial,
@@ -211,64 +223,6 @@
             <a
               class="tutorial-button"
               href="TEMPEL-LINK-INSTAGRAM-VIDEO-1-DI-SINI"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Tonton di Instagram ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- VIDEO 2 -->
-        <article class="tutorial-card">
-          <div class="tutorial-thumbnail">
-            <img
-              src="assets/TAMBAHKAN-THUMBNAIL-VIDEO-2.jpg"
-              alt="Thumbnail tutorial penggunaan materi"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="tutorial-content">
-            <span class="tutorial-number">TUTORIAL 02</span>
-            <h3>Cara Mengakses Materi</h3>
-            <p>
-              Pelajari cara memilih topik pembelajaran, membaca
-              penjelasan, dan memahami rumus Fisika Matematika 2.
-            </p>
-
-            <a
-              class="tutorial-button"
-              href="TEMPEL-LINK-INSTAGRAM-VIDEO-2-DI-SINI"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Tonton di Instagram ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- VIDEO 3 -->
-        <article class="tutorial-card">
-          <div class="tutorial-thumbnail">
-            <img
-              src="assets/TAMBAHKAN-THUMBNAIL-VIDEO-3.jpg"
-              alt="Thumbnail tutorial simulasi interaktif"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="tutorial-content">
-            <span class="tutorial-number">TUTORIAL 03</span>
-            <h3>Menggunakan Simulasi Interaktif</h3>
-            <p>
-              Pelajari cara mengubah parameter, mengamati grafik,
-              dan memahami hasil simulasi matematika.
-            </p>
-
-            <a
-              class="tutorial-button"
-              href="TEMPEL-LINK-INSTAGRAM-VIDEO-3-DI-SINI"
               target="_blank"
               rel="noopener noreferrer"
             >
