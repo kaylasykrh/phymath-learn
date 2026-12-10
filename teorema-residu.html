@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deret Taylor dan Teorema Residu | PhyMath Learn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="complex-page">
+
+<header class="navbar">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html" class="active">Materi</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="complex-hero">
+        <div class="complex-hero-content">
+            <span class="complex-label">FISIKA MATEMATIKA 2</span>
+            <h1>Deret Taylor dan <span>Teorema Residu</span></h1>
+            <p>
+                Pelajari pengembangan fungsi kompleks menggunakan
+                deret Taylor dan Laurent, konsep titik singular,
+                perhitungan residu, serta penerapan Teorema Residu
+                untuk menyelesaikan integral kontur.
+            </p>
+
+            <div class="complex-hero-actions">
+                <a href="#pengantar" class="complex-btn primary">
+                    Mulai Belajar →
+                </a>
+                <a href="#latihan" class="complex-btn secondary">
+                    Latihan Soal
+                </a>
+            </div>
+        </div>
+
+        <div class="complex-hero-formula">
+            <span class="formula-caption">TEOREMA RESIDU</span>
+            <div class="main-formula">
+                ∮ f(z) dz = 2πi Σ Res(f,aₖ)
+            </div>
+            <div class="formula-divider"></div>
+            <p>Analisis Fungsi Kompleks</p>
+            <p>Deret Laurent dan Residu</p>
+        </div>
+    </section>
+
+
+    <!-- PETA MATERI -->
+    <section class="complex-section" id="pengantar">
+        <div class="complex-section-heading">
+            <span class="complex-label">PETA MATERI</span>
+            <h2>Pokok Bahasan</h2>
+            <p>
+                Pelajari pengembangan deret fungsi kompleks
+                hingga penerapan Teorema Residu secara bertahap.
+            </p>
+        </div>
+
+        <div class="complex-topic-grid">
+
+            <a href="#taylor" class="complex-topic-card">
+                <span>01</span>
+                <div>
+                    <h3>Deret Taylor</h3>
+                    <p>Pengembangan fungsi berdasarkan turunan di titik tertentu.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#maclaurin" class="complex-topic-card">
+                <span>02</span>
+                <div>
+                    <h3>Deret Maclaurin</h3>
+                    <p>Bentuk khusus deret Taylor di sekitar titik nol.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#laurent" class="complex-topic-card">
+                <span>03</span>
+                <div>
+                    <h3>Deret Laurent</h3>
+                    <p>Pengembangan fungsi yang memuat pangkat positif dan negatif.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#singularitas" class="complex-topic-card">
+                <span>04</span>
+                <div>
+                    <h3>Titik Singular</h3>
+                    <p>Klasifikasi singularitas dan jenis kutub fungsi kompleks.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#residu" class="complex-topic-card">
+                <span>05</span>
+                <div>
+                    <h3>Perhitungan Residu</h3>
+                    <p>Residu pada kutub sederhana dan kutub orde lebih tinggi.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#teorema" class="complex-topic-card">
+                <span>06</span>
+                <div>
+                    <h3>Teorema Residu</h3>
+                    <p>Menghitung integral kontur menggunakan jumlah residu.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- DERET TAYLOR -->
+    <section class="complex-section lesson-section" id="taylor">
+
+        <span class="lesson-number">MATERI 01</span>
+        <h2>Deret Taylor</h2>
+
+        <p>
+            Deret Taylor merupakan pengembangan suatu fungsi
+            menjadi bentuk deret pangkat berdasarkan nilai
+            fungsi dan turunan-turunannya di sekitar suatu
+            titik tertentu.
+        </p>
+
+        <p>
+            Misalkan fungsi f(z) analitik di sekitar titik
+            z = a. Fungsi tersebut dapat dinyatakan dalam
+            bentuk deret Taylor:
+        </p>
+
+        <div class="complex-equation">
+            f(z) = Σ [f⁽ⁿ⁾(a)/n!] (z-a)ⁿ
+        </div>
+
+        <p>Jika dituliskan secara lengkap:</p>
+
+        <div class="complex-equation">
+            f(z) = f(a)
+            + f'(a)(z-a)
+            + f''(a)/2! (z-a)²
+            + f'''(a)/3! (z-a)³
+            + ...
+        </div>
+
+        <div class="complex-note">
+            <strong>Keterangan:</strong>
+            <ul>
+                <li>f(a) adalah nilai fungsi pada titik a.</li>
+                <li>f'(a) adalah turunan pertama.</li>
+                <li>f''(a) adalah turunan kedua.</li>
+                <li>n! adalah faktorial dari n.</li>
+                <li>(z-a) merupakan selisih terhadap titik pengembangan.</li>
+            </ul>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 1 — Pengembangan Deret Taylor</h3>
+
+            <p>
+                Tentukan deret Taylor dari fungsi berikut
+                di sekitar titik a = 1.
+            </p>
+
+            <div class="complex-equation">
+                f(z) = z²
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="taylorAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="taylorAnswer" hidden>
+
+                <p><strong>Langkah 1: Tentukan fungsi dan turunannya.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = z²
+                    <br>
+                    f'(z) = 2z
+                    <br>
+                    f''(z) = 2
+                    <br>
+                    f'''(z) = 0
+                </div>
+
+                <p><strong>Langkah 2: Hitung nilai pada a = 1.</strong></p>
+
+                <div class="complex-equation">
+                    f(1) = 1
+                    <br>
+                    f'(1) = 2
+                    <br>
+                    f''(1) = 2
+                </div>
+
+                <p><strong>Langkah 3: Masukkan ke rumus Taylor.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = 1 + 2(z-1)
+                    + (2/2!)(z-1)²
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = 1 + 2(z-1) + (z-1)²
+                </div>
+
+                <p>
+                    Deret tersebut merupakan bentuk pengembangan
+                    fungsi z² di sekitar titik a = 1.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- DERET MACLAURIN -->
+    <section class="complex-section lesson-section" id="maclaurin">
+
+        <span class="lesson-number">MATERI 02</span>
+        <h2>Deret Maclaurin</h2>
+
+        <p>
+            Deret Maclaurin merupakan bentuk khusus dari
+            deret Taylor dengan titik pengembangan a = 0.
+        </p>
+
+        <div class="complex-equation">
+            f(z) = Σ [f⁽ⁿ⁾(0)/n!] zⁿ
+        </div>
+
+        <p>Bentuk lengkap deret Maclaurin adalah:</p>
+
+        <div class="complex-equation">
+            f(z) = f(0)
+            + f'(0)z
+            + f''(0)/2! z²
+            + f'''(0)/3! z³
+            + ...
+        </div>
+
+        <div class="complex-note">
+            <strong>Beberapa deret Maclaurin penting:</strong>
+
+            <div class="complex-equation">
+                eᶻ = 1 + z + z²/2! + z³/3! + ...
+            </div>
+
+            <div class="complex-equation">
+                sin z = z - z³/3! + z⁵/5! - ...
+            </div>
+
+            <div class="complex-equation">
+                cos z = 1 - z²/2! + z⁴/4! - ...
+            </div>
+
+            <div class="complex-equation">
+                1/(1-z) = 1 + z + z² + z³ + ...
+            </div>
+
+            <p>
+                Untuk deret geometri 1/(1-z), daerah
+                konvergensinya adalah |z| &lt; 1.
+            </p>
+        </div>
+
+        <div class="complex-example">
+
+            <h3>Contoh 2 — Deret Maclaurin Fungsi Eksponensial</h3>
+
+            <p>Tentukan deret Maclaurin dari:</p>
+
+            <div class="complex-equation">
+                f(z) = eᶻ
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="maclaurinAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="maclaurinAnswer" hidden>
+
+                <p><strong>Langkah 1: Tentukan turunannya.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = eᶻ
+                    <br>
+                    f'(z) = eᶻ
+                    <br>
+                    f''(z) = eᶻ
+                    <br>
+                    f'''(z) = eᶻ
+                </div>
+
+                <p><strong>Langkah 2: Hitung nilai di z = 0.</strong></p>
+
+                <div class="complex-equation">
+                    f(0) = 1
+                    <br>
+                    f'(0) = 1
+                    <br>
+                    f''(0) = 1
+                    <br>
+                    f'''(0) = 1
+                </div>
+
+                <p><strong>Langkah 3: Substitusi ke rumus Maclaurin.</strong></p>
+
+                <div class="complex-equation">
+                    eᶻ = 1 + z + z²/2!
+                    + z³/3! + z⁴/4! + ...
+                </div>
+
+                <p><strong>Solusi umum:</strong></p>
+
+                <div class="complex-equation">
+                    eᶻ = Σ zⁿ/n!
+                </div>
+
+                <p>
+                    Deret Maclaurin fungsi eksponensial
+                    konvergen untuk seluruh z kompleks.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- DERET LAURENT -->
+    <section class="complex-section lesson-section" id="laurent">
+
+        <span class="lesson-number">MATERI 03</span>
+        <h2>Deret Laurent</h2>
+
+        <p>
+            Deret Laurent digunakan untuk mengembangkan
+            fungsi kompleks yang memiliki bentuk pangkat
+            positif dan pangkat negatif.
+        </p>
+
+        <p>
+            Berbeda dengan deret Taylor, deret Laurent
+            dapat digunakan untuk menyatakan fungsi
+            pada daerah yang mengandung titik singular
+            di pusat pengembangannya.
+        </p>
+
+        <div class="complex-equation">
+            f(z) = Σ aₙ(z-a)ⁿ
+        </div>
+
+        <p>Jika dituliskan secara lengkap:</p>
+
+        <div class="complex-equation">
+            f(z) = ...
+            + a₋₂/(z-a)²
+            + a₋₁/(z-a)
+            + a₀
+            + a₁(z-a)
+            + a₂(z-a)²
+            + ...
+        </div>
+
+        <p>
+            Deret Laurent terdiri dari dua bagian:
+        </p>
+
+        <div class="complex-definition-grid">
+
+            <div>
+                <h3>Bagian Utama</h3>
+                <p>
+                    Bagian yang memuat pangkat negatif
+                    dari (z-a).
+                </p>
+                <div class="complex-equation small-equation">
+                    a₋₁/(z-a) + a₋₂/(z-a)² + ...
+                </div>
+            </div>
+
+            <div>
+                <h3>Bagian Analitik</h3>
+                <p>
+                    Bagian yang memuat pangkat nol
+                    dan pangkat positif.
+                </p>
+                <div class="complex-equation small-equation">
+                    a₀ + a₁(z-a) + a₂(z-a)² + ...
+                </div>
+            </div>
+
+        </div>
+
+        <div class="complex-note">
+            <strong>Koefisien Deret Laurent</strong>
+
+            <div class="complex-equation">
+                aₙ = 1/(2πi) ∮
+                f(z)/(z-a)ⁿ⁺¹ dz
+            </div>
+
+            <p>
+                Integral diambil pada lintasan tertutup
+                yang berada dalam daerah anulus konvergensi
+                dan mengelilingi titik a.
+            </p>
+        </div>
+
+        <div class="complex-example">
+
+            <h3>Contoh 3 — Mengembangkan Deret Laurent</h3>
+
+            <p>Tentukan deret Laurent dari:</p>
+
+            <div class="complex-equation">
+                f(z) = 1/[z(1-z)]
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="laurentAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="laurentAnswer" hidden>
+
+                <p><strong>Langkah 1: Sederhanakan bentuk fungsi.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = 1/z × 1/(1-z)
+                </div>
+
+                <p>
+                    Gunakan deret geometri:
+                </p>
+
+                <div class="complex-equation">
+                    1/(1-z) = 1 + z + z² + z³ + ...
+                </div>
+
+                <p><strong>Langkah 2: Kalikan dengan 1/z.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = 1/z + 1 + z + z² + z³ + ...
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = Σ zⁿ⁻¹
+                </div>
+
+                <p>
+                    Deret ini merupakan deret Laurent
+                    di sekitar z = 0 dengan daerah
+                    konvergensi 0 &lt; |z| &lt; 1.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- TITIK SINGULAR -->
+    <section class="complex-section lesson-section" id="singularitas">
+
+        <span class="lesson-number">MATERI 04</span>
+        <h2>Titik Singular dan Jenis-Jenisnya</h2>
+
+        <p>
+            Titik singular merupakan titik tempat suatu
+            fungsi kompleks tidak analitik.
+        </p>
+
+        <p>
+            Pada deret Laurent, jenis singularitas
+            dapat ditentukan berdasarkan bentuk bagian
+            utama atau suku-suku berpangkat negatif.
+        </p>
+
+        <div class="complex-definition-grid">
+
+            <div>
+                <h3>Singularitas Dapat Dihilangkan</h3>
+
+                <p>
+                    Singularitas yang dapat dihilangkan
+                    dengan mendefinisikan ulang nilai fungsi
+                    pada titik tersebut.
+                </p>
+
+                <div class="complex-equation small-equation">
+                    f(z) = sin z / z
+                </div>
+
+                <p>
+                    Titik z = 0 merupakan singularitas
+                    yang dapat dihilangkan.
+                </p>
+            </div>
+
+            <div>
+                <h3>Kutub (Pole)</h3>
+
+                <p>
+                    Singularitas yang memiliki sejumlah
+                    berhingga suku berpangkat negatif
+                    dalam deret Laurent.
+                </p>
+
+                <div class="complex-equation small-equation">
+                    f(z) = 1/z²
+                </div>
+
+                <p>
+                    Titik z = 0 merupakan kutub orde dua.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="complex-note">
+
+            <strong>Singularitas Esensial</strong>
+
+            <p>
+                Singularitas esensial memiliki bagian
+                utama deret Laurent dengan tak berhingga
+                banyak suku berpangkat negatif.
+            </p>
+
+            <div class="complex-equation">
+                f(z) = e^(1/z)
+            </div>
+
+            <div class="complex-equation">
+                e^(1/z) = 1 + 1/z + 1/(2!z²)
+                + 1/(3!z³) + ...
+            </div>
+
+            <p>
+                Dengan demikian, z = 0 merupakan
+                singularitas esensial.
+            </p>
+
+        </div>
+
+        <div class="complex-example">
+
+            <h3>Contoh 4 — Menentukan Jenis Singularitas</h3>
+
+            <p>Perhatikan fungsi:</p>
+
+            <div class="complex-equation">
+                f(z) = 1/(z-2)³
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="singularAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="singularAnswer" hidden>
+
+                <p><strong>Langkah 1:</strong></p>
+
+                <p>
+                    Penyebut bernilai nol ketika:
+                </p>
+
+                <div class="complex-equation">
+                    (z-2)³ = 0
+                    <br>
+                    z = 2
+                </div>
+
+                <p><strong>Langkah 2:</strong></p>
+
+                <p>
+                    Perhatikan bentuk fungsi di sekitar
+                    z = 2.
+                </p>
+
+                <div class="complex-equation">
+                    f(z) = 1/(z-2)³
+                </div>
+
+                <p>
+                    Terdapat satu suku berpangkat negatif
+                    dengan pangkat tertinggi tiga.
+                </p>
+
+                <p><strong>Kesimpulan:</strong></p>
+
+                <div class="complex-equation">
+                    z = 2 adalah kutub orde tiga.
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- RESIDU -->
+    <section class="complex-section lesson-section" id="residu">
+
+        <span class="lesson-number">MATERI 05</span>
+        <h2>Residu Fungsi Kompleks</h2>
+
+        <p>
+            Residu merupakan koefisien dari suku
+            1/(z-a) dalam pengembangan deret Laurent
+            suatu fungsi di sekitar titik singular a.
+        </p>
+
+        <p>
+            Jika fungsi memiliki deret Laurent:
+        </p>
+
+        <div class="complex-equation">
+            f(z) = ...
+            + a₋₂/(z-a)²
+            + a₋₁/(z-a)
+            + a₀ + a₁(z-a) + ...
+        </div>
+
+        <p>
+            Maka residu fungsi pada titik z = a adalah:
+        </p>
+
+        <div class="complex-equation">
+            Res(f,a) = a₋₁
+        </div>
+
+        <div class="complex-note">
+
+            <strong>Metode Menghitung Residu</strong>
+
+            <p>Residu dapat dihitung menggunakan beberapa metode:</p>
+
+            <ul>
+                <li>Koefisien deret Laurent.</li>
+                <li>Limit untuk kutub sederhana.</li>
+                <li>Turunan untuk kutub orde lebih tinggi.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- KUTUB SEDERHANA -->
+        <div class="complex-example">
+
+            <h3>A. Residu pada Kutub Sederhana</h3>
+
+            <p>
+                Jika f(z) memiliki kutub sederhana
+                di z = a, maka residunya dapat dihitung
+                dengan rumus:
+            </p>
+
+            <div class="complex-equation">
+                Res(f,a) = lim(z→a) [(z-a)f(z)]
+            </div>
+
+            <p>
+                Jika fungsi berbentuk f(z) = g(z)/h(z),
+                dengan h(a) = 0 dan h'(a) tidak nol,
+                maka:
+            </p>
+
+            <div class="complex-equation">
+                Res(f,a) = g(a)/h'(a)
+            </div>
+
+            <h3>Contoh 5 — Residu Kutub Sederhana</h3>
+
+            <p>Tentukan residu fungsi:</p>
+
+            <div class="complex-equation">
+                f(z) = 1/(z²+1)
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="simpleResidueAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="simpleResidueAnswer" hidden>
+
+                <p><strong>Langkah 1: Faktorkan penyebut.</strong></p>
+
+                <div class="complex-equation">
+                    z² + 1 = (z-i)(z+i)
+                </div>
+
+                <p>
+                    Titik singularnya adalah z = i dan z = -i.
+                    Keduanya merupakan kutub sederhana.
+                </p>
+
+                <p><strong>Langkah 2: Hitung residu di z = i.</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,i) = lim(z→i)
+                    (z-i)/[(z-i)(z+i)]
+                    <br><br>
+                    = 1/(2i)
+                    <br><br>
+                    = -i/2
+                </div>
+
+                <p><strong>Langkah 3: Hitung residu di z = -i.</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,-i) = lim(z→-i)
+                    (z+i)/[(z-i)(z+i)]
+                    <br><br>
+                    = 1/(-2i)
+                    <br><br>
+                    = i/2
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,i) = -i/2
+                    <br>
+                    Res(f,-i) = i/2
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- KUTUB ORDE LEBIH TINGGI -->
+        <div class="complex-example">
+
+            <h3>B. Residu pada Kutub Orde Lebih Tinggi</h3>
+
+            <p>
+                Jika fungsi memiliki kutub orde m
+                di z = a, residu dapat dihitung
+                menggunakan rumus turunan:
+            </p>
+
+            <div class="complex-equation">
+                Res(f,a) =
+                1/(m-1)! ×
+                lim(z→a) d^(m-1)/dz^(m-1)
+                [(z-a)ᵐ f(z)]
+            </div>
+
+            <p>
+                Rumus ini digunakan untuk menghitung
+                koefisien (z-a)⁻¹ pada deret Laurent.
+            </p>
+
+            <h3>Contoh 6 — Residu Kutub Orde Dua</h3>
+
+            <p>Tentukan residu fungsi:</p>
+
+            <div class="complex-equation">
+                f(z) = eᶻ/z²
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="higherResidueAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="higherResidueAnswer" hidden>
+
+                <p><strong>Langkah 1: Tentukan orde kutub.</strong></p>
+
+                <p>
+                    Fungsi memiliki kutub orde dua
+                    di z = 0.
+                </p>
+
+                <p><strong>Langkah 2: Gunakan rumus residu.</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,0) =
+                    lim(z→0) d/dz [z² × eᶻ/z²]
+                </div>
+
+                <p><strong>Langkah 3: Sederhanakan.</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,0) =
+                    lim(z→0) d/dz [eᶻ]
+                    <br><br>
+                    = lim(z→0) eᶻ
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,0) = 1
+                </div>
+
+                <p>
+                    Residu pada kutub orde dua tersebut
+                    adalah satu.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TEOREMA RESIDU -->
+    <section class="complex-section lesson-section" id="teorema">
+
+        <span class="lesson-number">MATERI 06</span>
+        <h2>Teorema Residu</h2>
+
+        <p>
+            Teorema Residu merupakan salah satu teorema
+            penting dalam analisis kompleks yang digunakan
+            untuk menghitung integral fungsi kompleks
+            pada lintasan tertutup.
+        </p>
+
+        <p>
+            Jika f(z) analitik pada dan di dalam suatu
+            kontur tertutup sederhana C, kecuali pada
+            sejumlah berhingga titik singular a₁, a₂, ...,
+            aₙ di bagian dalam C, maka:
+        </p>
+
+        <div class="complex-equation">
+            ∮C f(z) dz =
+            2πi Σ Res(f,aₖ)
+        </div>
+
+        <p>
+            Atau dituliskan secara lengkap:
+        </p>
+
+        <div class="complex-equation">
+            ∮C f(z) dz =
+            2πi [Res(f,a₁) + Res(f,a₂) + ... + Res(f,aₙ)]
+        </div>
+
+        <div class="complex-note">
+
+            <strong>Keterangan:</strong>
+
+            <ul>
+                <li>C adalah lintasan atau kontur tertutup positif.</li>
+                <li>f(z) adalah fungsi kompleks yang diintegralkan.</li>
+                <li>aₖ adalah titik singular yang berada di dalam kontur.</li>
+                <li>Res(f,aₖ) adalah residu pada masing-masing titik singular.</li>
+                <li>i adalah satuan imajiner dengan i² = -1.</li>
+            </ul>
+
+        </div>
+
+        <p>
+            Teorema Residu menyederhanakan perhitungan
+            integral kontur karena integral dapat dihitung
+            melalui jumlah residu semua titik singular
+            yang berada di dalam lintasan.
+        </p>
+
+
+        <!-- CONTOH TEOREMA RESIDU -->
+        <div class="complex-example">
+
+            <h3>Contoh 7 — Penerapan Teorema Residu</h3>
+
+            <p>Hitung integral kontur berikut:</p>
+
+            <div class="complex-equation">
+                ∮C eᶻ/[z(z-1)] dz
+            </div>
+
+            <p>
+                Dengan C merupakan lingkaran |z| = 2
+                yang berorientasi positif.
+            </p>
+
+            <button class="complex-reveal-btn"
+                data-target="residueTheoremAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="residueTheoremAnswer" hidden>
+
+                <p><strong>Langkah 1: Tentukan titik singular.</strong></p>
+
+                <div class="complex-equation">
+                    z(z-1) = 0
+                    <br>
+                    z = 0 atau z = 1
+                </div>
+
+                <p>
+                    Kedua titik tersebut berada di dalam
+                    lingkaran |z| = 2.
+                </p>
+
+                <p><strong>Langkah 2: Hitung residu di z = 0.</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,0) =
+                    lim(z→0) z × eᶻ/[z(z-1)]
+                    <br><br>
+                    = lim(z→0) eᶻ/(z-1)
+                    <br><br>
+                    = -1
+                </div>
+
+                <p><strong>Langkah 3: Hitung residu di z = 1.</strong></p>
+
+                <div class="complex-equation">
+                    Res(f,1) =
+                    lim(z→1) (z-1) × eᶻ/[z(z-1)]
+                    <br><br>
+                    = lim(z→1) eᶻ/z
+                    <br><br>
+                    = e
+                </div>
+
+                <p><strong>Langkah 4: Gunakan Teorema Residu.</strong></p>
+
+                <div class="complex-equation">
+                    ∮C f(z) dz =
+                    2πi [Res(f,0) + Res(f,1)]
+                </div>
+
+                <div class="complex-equation">
+                    = 2πi(-1 + e)
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    ∮C eᶻ/[z(z-1)] dz =
+                    2πi(e-1)
+                </div>
+
+                <p>
+                    Jadi, nilai integral kontur diperoleh
+                    dengan menjumlahkan residu kedua
+                    titik singular yang berada di dalam C.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LATIHAN -->
+    <section class="complex-section quiz-section" id="latihan">
+
+        <div class="complex-section-heading">
+            <span class="complex-label">UJI PEMAHAMAN</span>
+            <h2>Latihan Deret dan Teorema Residu</h2>
+            <p>
+                Jawab lima pertanyaan berikut untuk menguji
+                pemahaman mengenai Deret Taylor, Deret Laurent,
+                residu, dan Teorema Residu.
+            </p>
+        </div>
+
+        <form id="residueQuiz">
+
+            <fieldset class="complex-question">
+
+                <legend>
+                    1. Deret Maclaurin merupakan bentuk khusus
+                    dari deret Taylor dengan titik pengembangan ...
+                </legend>
+
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    a = 1
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    a = 0
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    a = -1
+                </label>
+
+                <p class="question-feedback" id="fb1"></p>
+
+            </fieldset>
+
+
+            <fieldset class="complex-question">
+
+                <legend>
+                    2. Deret Laurent memiliki bentuk ...
+                </legend>
+
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    Hanya pangkat positif
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    Hanya pangkat negatif
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    Pangkat positif dan negatif
+                </label>
+
+                <p class="question-feedback" id="fb2"></p>
+
+            </fieldset>
+
+
+            <fieldset class="complex-question">
+
+                <legend>
+                    3. Residu merupakan koefisien dari ...
+                </legend>
+
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    (z-a)²
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    1/(z-a)
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    (z-a)³
+                </label>
+
+                <p class="question-feedback" id="fb3"></p>
+
+            </fieldset>
+
+
+            <fieldset class="complex-question">
+
+                <legend>
+                    4. Rumus residu untuk kutub sederhana di z = a adalah ...
+                </legend>
+
+                <label>
+                    <input type="radio" name="q4" value="a">
+                    lim(z→a) (z-a)f(z)
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="b">
+                    lim(z→a) f(z)
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="c">
+                    lim(z→a) (z+a)f(z)
+                </label>
+
+                <p class="question-feedback" id="fb4"></p>
+
+            </fieldset>
+
+
+            <fieldset class="complex-question">
+
+                <legend>
+                    5. Berdasarkan Teorema Residu,
+                    nilai integral kontur tertutup adalah ...
+                </legend>
+
+                <label>
+                    <input type="radio" name="q5" value="a">
+                    πi dikali jumlah turunan fungsi
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="b">
+                    2πi dikali jumlah residu di dalam kontur
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="c">
+                    2π dikali jumlah titik singular
+                </label>
+
+                <p class="question-feedback" id="fb5"></p>
+
+            </fieldset>
+
+
+            <button type="submit" class="complex-btn primary">
+                Periksa Jawaban
+            </button>
+
+            <button type="button" id="resetResidue"
+                class="complex-btn secondary">
+                Ulangi
+            </button>
+
+            <div id="residueResult"
+                class="complex-quiz-result"
+                role="status"
+                aria-live="polite">
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- PENUTUP -->
+    <section class="complex-finish">
+
+        <span class="complex-label">SELESAI BELAJAR</span>
+
+        <h2>Terus Berlatih!</h2>
+
+        <p>
+            Pahami pengembangan deret Taylor dan Laurent,
+            pelajari cara menentukan residu, serta latih
+            penerapan Teorema Residu dalam menyelesaikan
+            integral kontur.
+        </p>
+
+        <a href="materi.html" class="complex-btn primary">
+            ← Kembali ke Daftar Materi
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer class="complex-footer">
+
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+
+    <p>Media Pembelajaran Fisika Matematika 2</p>
+
+</footer>
+
+
+<script>
+
+    // TOMBOL BUKA DAN TUTUP PEMBAHASAN
+
+    document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const answer = document.getElementById(
+                button.dataset.target
+            );
+
+            answer.hidden = !answer.hidden;
+
+            button.setAttribute(
+                "aria-expanded",
+                String(!answer.hidden)
+            );
+
+            button.textContent = answer.hidden
+                ? "Lihat Pembahasan"
+                : "Sembunyikan Pembahasan";
+
+        });
+
+    });
+
+
+    // KUNCI JAWABAN DAN PEMBAHASAN KUIS
+
+    const residueAnswers = {
+
+        q1: {
+            answer: "b",
+            explanation:
+                "Deret Maclaurin merupakan deret Taylor dengan titik pengembangan a = 0."
+        },
+
+        q2: {
+            answer: "c",
+            explanation:
+                "Deret Laurent terdiri dari bagian utama dengan pangkat negatif dan bagian analitik dengan pangkat nol serta positif."
+        },
+
+        q3: {
+            answer: "b",
+            explanation:
+                "Residu merupakan koefisien dari suku (z-a)^(-1) dalam deret Laurent."
+        },
+
+        q4: {
+            answer: "a",
+            explanation:
+                "Untuk kutub sederhana, residu dihitung menggunakan limit Res(f,a) = lim(z→a) (z-a)f(z)."
+        },
+
+        q5: {
+            answer: "b",
+            explanation:
+                "Teorema Residu menyatakan bahwa integral kontur tertutup positif sama dengan 2πi dikalikan jumlah seluruh residu di dalam kontur."
+        }
+
+    };
+
+
+    // PROSES PEMERIKSAAN JAWABAN
+
+    document.getElementById("residueQuiz").addEventListener(
+        "submit",
+        event => {
+
+            event.preventDefault();
+
+            let score = 0;
+
+            for (let i = 1; i <= 5; i++) {
+
+                const name = `q${i}`;
+
+                const selected = document.querySelector(
+                    `input[name="${name}"]:checked`
+                );
+
+                const feedback = document.getElementById(`fb${i}`);
+
+                if (!selected) {
+
+                    feedback.textContent =
+                        "Pilih jawaban terlebih dahulu.";
+
+                    feedback.className =
+                        "question-feedback unanswered";
+
+                    continue;
+
+                }
+
+                const correct =
+                    selected.value === residueAnswers[name].answer;
+
+                if (correct) score++;
+
+                feedback.textContent =
+                    (correct ? "Benar! " : "Belum tepat. ") +
+                    residueAnswers[name].explanation;
+
+                feedback.className = correct
+                    ? "question-feedback correct"
+                    : "question-feedback incorrect";
+
+            }
+
+            document.getElementById("residueResult").textContent =
+                `Nilai kamu: ${score}/5 (${score * 20}/100).`;
+
+        }
+    );
+
+
+    // RESET KUIS
+
+    document.getElementById("resetResidue").addEventListener(
+        "click",
+        () => {
+
+            document.getElementById("residueQuiz").reset();
+
+            for (let i = 1; i <= 5; i++) {
+
+                const feedback = document.getElementById(`fb${i}`);
+
+                feedback.textContent = "";
+
+                feedback.className = "question-feedback";
+
+            }
+
+            document.getElementById("residueResult").textContent = "";
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

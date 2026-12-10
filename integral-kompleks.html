@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integral Kompleks | PhyMath Learn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="complex-page">
+
+<header class="navbar">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html" class="active">Materi</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="complex-hero">
+        <div class="complex-hero-content">
+            <span class="complex-label">FISIKA MATEMATIKA 2</span>
+            <h1>Integral <span>Kompleks</span></h1>
+            <p>
+                Pelajari integral fungsi kompleks, integral garis,
+                integral tentu, parameterisasi lintasan, serta
+                penerapannya pada fungsi trigonometri dan eksponensial kompleks.
+            </p>
+
+            <div class="complex-hero-actions">
+                <a href="#pengantar" class="complex-btn primary">
+                    Mulai Belajar →
+                </a>
+                <a href="#latihan" class="complex-btn secondary">
+                    Latihan Soal
+                </a>
+            </div>
+        </div>
+
+        <div class="complex-hero-formula">
+            <span class="formula-caption">BENTUK UMUM</span>
+            <div class="main-formula">
+                ∫<sub>C</sub> f(z) dz
+            </div>
+            <div class="formula-divider"></div>
+            <p>Integral fungsi kompleks</p>
+            <p>Sepanjang lintasan C pada bidang kompleks</p>
+        </div>
+    </section>
+
+    <!-- PETA MATERI -->
+    <section class="complex-section" id="pengantar">
+        <div class="complex-section-heading">
+            <span class="complex-label">PETA MATERI</span>
+            <h2>Pokok Bahasan</h2>
+            <p>
+                Kenali jenis integral dan pelajari cara
+                menyelesaikannya secara bertahap.
+            </p>
+        </div>
+
+        <div class="complex-topic-grid">
+            <a href="#konsep" class="complex-topic-card">
+                <span>01</span>
+                <div>
+                    <h3>Konsep Integral Kompleks</h3>
+                    <p>Pengertian fungsi kompleks dan lintasan integrasi.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#garis" class="complex-topic-card">
+                <span>02</span>
+                <div>
+                    <h3>Integral Garis</h3>
+                    <p>Parameterisasi lintasan dan perhitungan integral.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#tak-tentu" class="complex-topic-card">
+                <span>03</span>
+                <div>
+                    <h3>Integral Tak Tentu</h3>
+                    <p>Antiturunan fungsi kompleks.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#tentu" class="complex-topic-card">
+                <span>04</span>
+                <div>
+                    <h3>Integral Tentu</h3>
+                    <p>Integral dengan batas atau lintasan tertentu.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#trigonometri" class="complex-topic-card">
+                <span>05</span>
+                <div>
+                    <h3>Fungsi Trigonometri</h3>
+                    <p>Integral sin²z dan fungsi hiperbolik.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#eksponensial" class="complex-topic-card">
+                <span>06</span>
+                <div>
+                    <h3>Fungsi Eksponensial</h3>
+                    <p>Substitusi dan integral eksponensial kompleks.</p>
+                </div>
+                <b>↗</b>
+            </a>
+        </div>
+    </section>
+
+    <!-- KONSEP -->
+    <section class="complex-section lesson-section" id="konsep">
+        <span class="lesson-number">MATERI 01</span>
+        <h2>Konsep Integral Kompleks</h2>
+
+        <p>
+            Integral kompleks adalah integral dari fungsi bernilai
+            kompleks terhadap variabel kompleks z. Jika lintasan
+            integrasi dinyatakan dengan C, integral ditulis sebagai:
+        </p>
+
+        <div class="complex-equation">
+            ∫<sub>C</sub> f(z) dz
+        </div>
+
+        <p>
+            Berbeda dengan integral real pada interval, integral
+            kompleks dapat dihitung sepanjang lintasan pada bidang
+            kompleks.
+        </p>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Variabel Kompleks</h3>
+                <div class="complex-equation small-equation">
+                    z = x + iy
+                </div>
+                <p>
+                    x merupakan bagian real, y bagian imajiner,
+                    dan i² = −1.
+                </p>
+            </div>
+
+            <div>
+                <h3>Parameterisasi Lintasan</h3>
+                <div class="complex-equation small-equation">
+                    z = z(t)
+                </div>
+                <p>
+                    Lintasan ditulis menggunakan parameter real t
+                    pada interval tertentu.
+                </p>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Rumus penting</strong>
+            <div class="complex-equation">
+                dz = z'(t) dt
+            </div>
+            Jika lintasan C dinyatakan oleh z(t), dengan
+            a ≤ t ≤ b, maka:
+            <div class="complex-equation">
+                ∫<sub>C</sub> f(z) dz
+                = ∫<sub>a</sub><sup>b</sup>
+                f(z(t)) z'(t) dt
+            </div>
+        </div>
+    </section>
+
+    <!-- INTEGRAL GARIS -->
+    <section class="complex-section lesson-section" id="garis">
+        <span class="lesson-number">MATERI 02</span>
+        <h2>Integral Garis</h2>
+
+        <p>
+            Integral garis adalah integral fungsi kompleks yang
+            dihitung sepanjang lintasan tertentu. Nilainya dapat
+            bergantung pada fungsi dan lintasan yang dipilih.
+        </p>
+
+        <div class="complex-example">
+            <h3>Contoh 1 — Lintasan Garis Lurus</h3>
+            <p>Hitung integral berikut sepanjang lintasan dari z = 0 ke z = 1 + i:</p>
+
+            <div class="complex-equation">
+                ∫<sub>C</sub> z dz
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="lineAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="lineAnswer" hidden>
+                <p><strong>Langkah 1: Parameterisasi lintasan.</strong></p>
+                <div class="complex-equation">
+                    z(t) = (1 + i)t, 0 ≤ t ≤ 1
+                    <br>
+                    dz = (1 + i)dt
+                </div>
+
+                <p><strong>Langkah 2: Substitusi ke integral.</strong></p>
+                <div class="complex-equation">
+                    ∫₀¹ (1 + i)t(1 + i)dt
+                    <br>
+                    = (1 + i)² ∫₀¹ t dt
+                </div>
+
+                <p><strong>Langkah 3: Hitung hasilnya.</strong></p>
+                <div class="complex-equation">
+                    = 2i × 1/2
+                    <br>
+                    = i
+                </div>
+
+                <p>
+                    Jadi, nilai integral sepanjang lintasan
+                    tersebut adalah i.
+                </p>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Urutan pengerjaan</strong>
+            <ol>
+                <li>Tentukan lintasan C.</li>
+                <li>Tulis z sebagai fungsi parameter t.</li>
+                <li>Hitung dz.</li>
+                <li>Substitusikan z(t) dan dz ke integral.</li>
+                <li>Hitung integral real terhadap t.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- INTEGRAL TAK TENTU -->
+    <section class="complex-section lesson-section" id="tak-tentu">
+        <span class="lesson-number">MATERI 03</span>
+        <h2>Integral Tak Tentu</h2>
+
+        <p>
+            Integral tak tentu berkaitan dengan antiturunan
+            fungsi kompleks. Jika F'(z) = f(z), maka F(z)
+            merupakan antiturunan dari f(z).
+        </p>
+
+        <div class="complex-equation">
+            ∫ f(z) dz = F(z) + C
+        </div>
+
+        <p>
+            Pada fungsi kompleks, konstanta integrasi C juga
+            dapat berupa konstanta kompleks.
+        </p>
+
+        <div class="complex-example">
+            <h3>Contoh 2 — Integral Polinomial Kompleks</h3>
+
+            <div class="complex-equation">
+                ∫ (3z² + 2z) dz
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="indefiniteAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="indefiniteAnswer" hidden>
+                <p>Integralkan setiap suku:</p>
+
+                <div class="complex-equation">
+                    ∫ 3z² dz + ∫ 2z dz
+                    <br><br>
+                    = z³ + z² + C
+                </div>
+
+                <p>
+                    Dengan demikian, antiturunannya adalah
+                    F(z) = z³ + z² + C.
+                </p>
+
+                <p>
+                    Pemeriksaan: turunkan kembali F(z), sehingga
+                    F'(z) = 3z² + 2z.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTEGRAL TENTU -->
+    <section class="complex-section lesson-section" id="tentu">
+        <span class="lesson-number">MATERI 04</span>
+        <h2>Integral Tentu pada Lintasan Kompleks</h2>
+
+        <p>
+            Integral tentu memiliki lintasan atau batas tertentu.
+            Jika f(z) mempunyai antiturunan F(z) pada daerah yang
+            sesuai, integral dapat dihitung menggunakan:
+        </p>
+
+        <div class="complex-equation">
+            ∫<sub>C</sub> f(z) dz = F(z₂) − F(z₁)
+        </div>
+
+        <p>
+            Rumus tersebut berlaku jika lintasan berada dalam
+            daerah tempat F merupakan antiturunan f.
+        </p>
+
+        <div class="complex-example">
+            <h3>Contoh 3 — Integral Eksponensial</h3>
+
+            <div class="complex-equation">
+                ∫<sub>0</sub><sup>iπ</sup> e^z dz
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="definiteAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="definiteAnswer" hidden>
+                <p>Antiturunan e^z adalah e^z.</p>
+
+                <div class="complex-equation">
+                    ∫₀ⁱπ e^z dz = [e^z]₀ⁱπ
+                    <br><br>
+                    = e^(iπ) − e⁰
+                    <br><br>
+                    = −1 − 1
+                    <br><br>
+                    = −2
+                </div>
+
+                <p>
+                    Hasil ini berlaku untuk lintasan dari 0 ke iπ
+                    karena e^z mempunyai antiturunan global e^z.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRIGONOMETRI -->
+    <section class="complex-section lesson-section" id="trigonometri">
+        <span class="lesson-number">MATERI 05</span>
+        <h2>Integral Fungsi Trigonometri Kompleks</h2>
+
+        <p>
+            Fungsi trigonometri kompleks memiliki hubungan dengan
+            fungsi eksponensial. Identitas trigonometri juga dapat
+            digunakan untuk menyederhanakan integral.
+        </p>
+
+        <div class="complex-note">
+            <strong>Identitas penting</strong>
+            <div class="complex-equation">
+                sin²z = (1 − cos 2z)/2
+                <br><br>
+                sin z = (e^(iz) − e^(-iz))/(2i)
+                <br><br>
+                cos z = (e^(iz) + e^(-iz))/2
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 4 — Integral sin²z</h3>
+
+            <div class="complex-equation">
+                ∫ sin²z dz
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="trigAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="trigAnswer" hidden>
+                <p>Gunakan identitas:</p>
+
+                <div class="complex-equation">
+                    sin²z = (1 − cos 2z)/2
+                </div>
+
+                <p>Substitusikan ke integral:</p>
+
+                <div class="complex-equation">
+                    ∫ sin²z dz
+                    <br><br>
+                    = 1/2 ∫ (1 − cos 2z) dz
+                    <br><br>
+                    = z/2 − sin 2z/4 + C
+                </div>
+
+                <p>
+                    Jadi, antiturunannya adalah
+                    z/2 − sin 2z/4 + C.
+                </p>
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 5 — Integral Fungsi Hiperbolik</h3>
+
+            <div class="complex-equation">
+                ∫ sinh z dz
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="hyperAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="hyperAnswer" hidden>
+                <p>Karena turunan cosh z adalah sinh z:</p>
+
+                <div class="complex-equation">
+                    ∫ sinh z dz = cosh z + C
+                </div>
+
+                <p>Hubungan fungsi hiperbolik dengan eksponensial:</p>
+
+                <div class="complex-equation">
+                    sinh z = (e^z − e^(-z))/2
+                    <br><br>
+                    cosh z = (e^z + e^(-z))/2
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EKSPONENSIAL -->
+    <section class="complex-section lesson-section" id="eksponensial">
+        <span class="lesson-number">MATERI 06</span>
+        <h2>Integral Fungsi Eksponensial Kompleks</h2>
+
+        <p>
+            Integral yang mengandung fungsi eksponensial dapat
+            diselesaikan dengan aturan dasar integral atau
+            menggunakan substitusi.
+        </p>
+
+        <div class="complex-example">
+            <h3>Contoh 6 — Metode Substitusi</h3>
+
+            <div class="complex-equation">
+                ∫ 2z e^(z²) dz
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="expAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="expAnswer" hidden>
+                <p><strong>Langkah 1: Substitusi.</strong></p>
+
+                <div class="complex-equation">
+                    u = z²
+                    <br>
+                    du = 2z dz
+                </div>
+
+                <p><strong>Langkah 2: Ubah bentuk integral.</strong></p>
+
+                <div class="complex-equation">
+                    ∫ 2z e^(z²) dz = ∫ e^u du
+                </div>
+
+                <p><strong>Langkah 3: Integralkan.</strong></p>
+
+                <div class="complex-equation">
+                    = e^u + C
+                    <br><br>
+                    = e^(z²) + C
+                </div>
+
+                <p>
+                    Jadi, hasil integralnya adalah e^(z²) + C.
+                </p>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Hubungan dengan catatan kuliah</strong>
+            <p>
+                Pada integral sepanjang lintasan, substitusi
+                u = z² juga mengharuskan kita mengubah dz
+                menjadi du sesuai dengan turunan u terhadap z.
+                Batas integral perlu disesuaikan jika integral
+                ditulis menggunakan parameter atau batas tertentu.
+            </p>
+        </div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section class="complex-section quiz-section" id="latihan">
+        <div class="complex-section-heading">
+            <span class="complex-label">UJI PEMAHAMAN</span>
+            <h2>Latihan Integral Kompleks</h2>
+            <p>
+                Kerjakan lima soal berikut, lalu periksa jawabanmu.
+            </p>
+        </div>
+
+        <form id="integralQuiz">
+
+            <fieldset class="complex-question">
+                <legend>1. Jika z = x + iy, maka nilai i² adalah ...</legend>
+                <label><input type="radio" name="q1" value="a"> 1</label>
+                <label><input type="radio" name="q1" value="b"> −1</label>
+                <label><input type="radio" name="q1" value="c"> i</label>
+                <p class="question-feedback" id="fb1"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>2. Jika z = t + it, maka dz/dt adalah ...</legend>
+                <label><input type="radio" name="q2" value="a"> 1</label>
+                <label><input type="radio" name="q2" value="b"> i</label>
+                <label><input type="radio" name="q2" value="c"> 1 + i</label>
+                <p class="question-feedback" id="fb2"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>3. Hasil ∫ 2z e^(z²) dz adalah ...</legend>
+                <label><input type="radio" name="q3" value="a"> e^(z²) + C</label>
+                <label><input type="radio" name="q3" value="b"> 2e^z + C</label>
+                <label><input type="radio" name="q3" value="c"> z² + C</label>
+                <p class="question-feedback" id="fb3"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>4. Identitas yang benar untuk sin²z adalah ...</legend>
+                <label><input type="radio" name="q4" value="a"> (1 + cos 2z)/2</label>
+                <label><input type="radio" name="q4" value="b"> (1 − cos 2z)/2</label>
+                <label><input type="radio" name="q4" value="c"> 1 − sin 2z</label>
+                <p class="question-feedback" id="fb4"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>5. Jika F'(z) = f(z), maka integral sepanjang C adalah ...</legend>
+                <label><input type="radio" name="q5" value="a"> F(z₁) + F(z₂)</label>
+                <label><input type="radio" name="q5" value="b"> F(z₂) − F(z₁)</label>
+                <label><input type="radio" name="q5" value="c"> F'(z₂) − F'(z₁)</label>
+                <p class="question-feedback" id="fb5"></p>
+            </fieldset>
+
+            <button type="submit" class="complex-btn primary">
+                Periksa Jawaban
+            </button>
+
+            <button type="button" id="resetIntegral"
+                class="complex-btn secondary">
+                Ulangi
+            </button>
+
+            <div id="integralResult" class="complex-quiz-result"
+                role="status" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="complex-finish">
+        <span class="complex-label">SELESAI BELAJAR</span>
+        <h2>Terus Berlatih!</h2>
+        <p>
+            Pahami lintasan, parameterisasi, identitas fungsi,
+            dan aturan integrasi untuk menyelesaikan soal
+            integral kompleks.
+        </p>
+        <a href="materi.html" class="complex-btn primary">
+            ← Kembali ke Daftar Materi
+        </a>
+    </section>
+
+</main>
+
+<footer class="complex-footer">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <p>Media Pembelajaran Fisika Matematika 2</p>
+</footer>
+
+<script>
+    // Buka dan tutup pembahasan contoh soal
+    document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            const answer = document.getElementById(button.dataset.target);
+            answer.hidden = !answer.hidden;
+
+            button.setAttribute(
+                "aria-expanded",
+                String(!answer.hidden)
+            );
+
+            button.textContent = answer.hidden
+                ? "Lihat Pembahasan"
+                : "Sembunyikan Pembahasan";
+        });
+    });
+
+    // Kunci jawaban latihan
+    const integralAnswers = {
+        q1: {
+            answer: "b",
+            explanation: "Unit imajiner memenuhi i² = −1."
+        },
+        q2: {
+            answer: "c",
+            explanation: "Turunan z = t + it terhadap t adalah dz/dt = 1 + i."
+        },
+        q3: {
+            answer: "a",
+            explanation: "Dengan u = z² dan du = 2z dz, hasilnya e^(z²) + C."
+        },
+        q4: {
+            answer: "b",
+            explanation: "Identitas sudut ganda memberikan sin²z = (1 − cos 2z)/2."
+        },
+        q5: {
+            answer: "b",
+            explanation: "Teorema antiturunan memberikan F(z₂) − F(z₁) jika F merupakan antiturunan pada daerah yang sesuai."
+        }
+    };
+
+    document.getElementById("integralQuiz").addEventListener("submit", event => {
+        event.preventDefault();
+
+        let score = 0;
+
+        for (let i = 1; i <= 5; i++) {
+            const name = `q${i}`;
+            const selected = document.querySelector(
+                `input[name="${name}"]:checked`
+            );
+            const feedback = document.getElementById(`fb${i}`);
+
+            if (!selected) {
+                feedback.textContent = "Pilih jawaban terlebih dahulu.";
+                feedback.className = "question-feedback unanswered";
+                continue;
+            }
+
+            const correct =
+                selected.value === integralAnswers[name].answer;
+
+            if (correct) score++;
+
+            feedback.textContent =
+                (correct ? "Benar! " : "Belum tepat. ") +
+                integralAnswers[name].explanation;
+
+            feedback.className = correct
+                ? "question-feedback correct"
+                : "question-feedback incorrect";
+        }
+
+        document.getElementById("integralResult").textContent =
+            `Nilai kamu: ${score}/5 (${score * 20}/100).`;
+    });
+
+    document.getElementById("resetIntegral").addEventListener("click", () => {
+        document.getElementById("integralQuiz").reset();
+
+        for (let i = 1; i <= 5; i++) {
+            const feedback = document.getElementById(`fb${i}`);
+            feedback.textContent = "";
+            feedback.className = "question-feedback";
+        }
+
+        document.getElementById("integralResult").textContent = "";
+    });
+</script>
+
+</body>
+</html>

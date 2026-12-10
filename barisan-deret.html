@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barisan dan Deret | PhyMath Learn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="complex-page">
+
+<header class="navbar">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html" class="active">Materi</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="complex-hero">
+        <div class="complex-hero-content">
+            <span class="complex-label">FISIKA MATEMATIKA 2</span>
+            <h1>Barisan dan <span>Deret</span></h1>
+            <p>
+                Pelajari barisan dan deret bilangan kompleks,
+                konsep konvergensi dan divergensi, serta berbagai
+                uji konvergensi deret.
+            </p>
+            <div class="complex-hero-actions">
+                <a href="#barisan" class="complex-btn primary">
+                    Mulai Belajar →
+                </a>
+                <a href="#latihan" class="complex-btn secondary">
+                    Latihan Soal
+                </a>
+            </div>
+        </div>
+
+        <div class="complex-hero-formula">
+            <span class="formula-caption">BENTUK UMUM BARISAN</span>
+            <div class="main-formula">z₁, z₂, z₃, ...</div>
+            <div class="formula-divider"></div>
+            <p>Barisan bilangan kompleks</p>
+            <p>Konvergen atau divergen?</p>
+        </div>
+    </section>
+
+    <!-- PENGANTAR -->
+    <section class="complex-section">
+        <div class="complex-section-heading">
+            <span class="complex-label">PENGANTAR</span>
+            <h2>Apa yang Akan Dipelajari?</h2>
+            <p>
+                Materi mengikuti pokok bahasan pada catatan kuliah,
+                mulai dari barisan hingga uji konvergensi deret.
+            </p>
+        </div>
+
+        <div class="complex-topic-grid">
+            <a href="#barisan" class="complex-topic-card">
+                <span>01</span>
+                <div>
+                    <h3>Barisan Kompleks</h3>
+                    <p>Konvergensi dan divergensi barisan.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#divergensi" class="complex-topic-card">
+                <span>02</span>
+                <div>
+                    <h3>Uji Divergensi</h3>
+                    <p>Limit dan barisan berosilasi.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#deret" class="complex-topic-card">
+                <span>03</span>
+                <div>
+                    <h3>Deret Kompleks</h3>
+                    <p>Penjumlahan suku-suku barisan.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#uji-deret" class="complex-topic-card">
+                <span>04</span>
+                <div>
+                    <h3>Uji Konvergensi Deret</h3>
+                    <p>Mengenal beberapa jenis uji deret.</p>
+                </div>
+                <b>↗</b>
+            </a>
+        </div>
+    </section>
+
+    <!-- BARISAN -->
+    <section class="complex-section lesson-section" id="barisan">
+        <span class="lesson-number">MATERI 01</span>
+        <h2>Barisan Bilangan Kompleks</h2>
+
+        <p>
+            Barisan bilangan kompleks adalah urutan bilangan kompleks
+            yang disusun berdasarkan indeks tertentu.
+        </p>
+
+        <div class="complex-equation">
+            z₁, z₂, z₃, ... , zₙ, ...
+        </div>
+
+        <p>
+            Barisan dapat dinyatakan sebagai
+            <strong>{zₙ}</strong>, dengan setiap suku zₙ merupakan
+            bilangan kompleks.
+        </p>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Konvergen</h3>
+                <p>
+                    Barisan konvergen jika limitnya ada dan menuju
+                    suatu bilangan kompleks z.
+                </p>
+                <div class="complex-equation small-equation">
+                    lim zₙ = z
+                    <br>
+                    n → ∞
+                </div>
+            </div>
+
+            <div>
+                <h3>Divergen</h3>
+                <p>
+                    Barisan divergen jika tidak memiliki limit
+                    hingga yang sesuai.
+                </p>
+                <div class="complex-equation small-equation">
+                    lim zₙ tidak ada
+                    <br>
+                    n → ∞
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 1 — Barisan Konvergen</h3>
+            <p>Diberikan barisan:</p>
+            <div class="complex-equation">zₙ = iⁿ/n</div>
+
+            <button class="complex-reveal-btn"
+                data-target="barisanAnswer1"
+                aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="barisanAnswer1" hidden>
+                <p>
+                    Karena |i| = 1, maka |iⁿ| = 1 untuk setiap n.
+                </p>
+                <div class="complex-equation">
+                    |zₙ| = |iⁿ/n| = 1/n
+                </div>
+                <p>
+                    Ketika n menuju tak hingga, 1/n menuju 0.
+                    Dengan demikian, modulus zₙ menuju 0 sehingga
+                    barisan tersebut konvergen ke 0.
+                </p>
+                <div class="complex-equation">
+                    lim (iⁿ/n) = 0
+                    <br>
+                    n → ∞
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIVERGENSI -->
+    <section class="complex-section lesson-section" id="divergensi">
+        <span class="lesson-number">MATERI 02</span>
+        <h2>Uji Divergensi Barisan</h2>
+
+        <p>
+            Untuk memeriksa perilaku suatu barisan, kita dapat
+            mengamati limitnya ketika indeks n menuju tak hingga.
+        </p>
+
+        <div class="complex-note">
+            <strong>Prinsip utama</strong>
+            <p>
+                Jika suatu barisan memiliki limit hingga, barisan
+                tersebut konvergen. Jika limitnya tidak ada, barisan
+                tersebut divergen.
+            </p>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 2 — Barisan Divergen</h3>
+            <p>Diberikan barisan:</p>
+            <div class="complex-equation">
+                zₙ = n − 1/n
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="barisanAnswer2"
+                aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="barisanAnswer2" hidden>
+                <div class="complex-equation">
+                    lim (n − 1/n) = +∞
+                    <br>
+                    n → ∞
+                </div>
+                <p>
+                    Suku barisan bertambah tanpa batas. Oleh karena
+                    itu, barisan ini tidak memiliki limit hingga
+                    dan bersifat divergen.
+                </p>
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Barisan Berosilasi</h3>
+            <p>Perhatikan barisan:</p>
+            <div class="complex-equation">
+                zₙ = iⁿ
+            </div>
+
+            <p>
+                Beberapa sukunya adalah i, −1, −i, 1, dan berulang
+                kembali. Barisan tidak menuju satu nilai tertentu.
+            </p>
+
+            <button class="complex-reveal-btn"
+                data-target="barisanAnswer3"
+                aria-expanded="false">
+                Lihat Kesimpulan
+            </button>
+
+            <div class="complex-answer" id="barisanAnswer3" hidden>
+                <div class="complex-equation">
+                    i, −1, −i, 1, i, −1, ...
+                </div>
+                <p>
+                    Karena suku-sukunya berulang di antara empat
+                    nilai berbeda, barisan tersebut tidak konvergen.
+                    Jadi, barisan ini divergen.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DERET -->
+    <section class="complex-section lesson-section" id="deret">
+        <span class="lesson-number">MATERI 03</span>
+        <h2>Deret Bilangan Kompleks</h2>
+
+        <p>
+            Deret kompleks terbentuk dari penjumlahan suku-suku
+            suatu barisan bilangan kompleks.
+        </p>
+
+        <div class="complex-equation">
+            ∑ zₙ = z₁ + z₂ + z₃ + ...
+            <br>
+            n = 1 hingga ∞
+        </div>
+
+        <p>
+            Jumlah parsial atau partial sum menyatakan penjumlahan
+            sejumlah suku pertama deret.
+        </p>
+
+        <div class="complex-equation">
+            S₁ = z₁
+            <br>
+            S₂ = z₁ + z₂
+            <br>
+            S₃ = z₁ + z₂ + z₃
+        </div>
+
+        <p>
+            Secara umum, jumlah parsial ke-n adalah:
+        </p>
+
+        <div class="complex-equation">
+            Sₙ = z₁ + z₂ + ... + zₙ
+        </div>
+
+        <div class="complex-note">
+            <strong>Hubungan barisan dan deret</strong>
+            <p>
+                Deret dikatakan konvergen jika barisan jumlah
+                parsialnya memiliki limit hingga.
+            </p>
+            <div class="complex-equation">
+                lim Sₙ = S
+                <br>
+                n → ∞
+            </div>
+            <p>
+                Jika limit jumlah parsial tidak ada, deret
+                tersebut divergen.
+            </p>
+        </div>
+    </section>
+
+    <!-- UJI KONVERGENSI -->
+    <section class="complex-section lesson-section" id="uji-deret">
+        <span class="lesson-number">MATERI 04</span>
+        <h2>Uji Konvergensi Deret</h2>
+
+        <p>
+            Berikut daftar uji yang tercantum dalam catatan kuliah.
+            Pilih setiap topik untuk melihat gambaran singkatnya.
+        </p>
+
+        <div class="complex-operation-grid">
+
+            <article class="complex-operation-card">
+                <h3>1. Teorema Divergensi</h3>
+                <p>
+                    Jika suku umum deret tidak menuju nol,
+                    deret pasti divergen.
+                </p>
+                <div class="complex-equation small-equation">
+                    lim zₙ ≠ 0
+                    <br>
+                    n → ∞
+                </div>
+                <p>
+                    Syarat ini hanya dapat memastikan divergensi,
+                    bukan memastikan konvergensi.
+                </p>
+            </article>
+
+            <article class="complex-operation-card">
+                <h3>2. Uji Deret Ganti Tanda</h3>
+                <p>
+                    Digunakan untuk mempelajari deret dengan
+                    tanda suku yang bergantian.
+                </p>
+                <div class="complex-equation small-equation">
+                    a₁ − a₂ + a₃ − a₄ + ...
+                </div>
+                <p>
+                    Untuk bentuk real berselang-seling, periksa
+                    apakah besar suku menurun menuju nol.
+                </p>
+            </article>
+
+            <article class="complex-operation-card">
+                <h3>3. Uji Rasio</h3>
+                <p>
+                    Membandingkan besar suku berikutnya dengan
+                    besar suku saat ini.
+                </p>
+                <div class="complex-equation small-equation">
+                    L = lim |zₙ₊₁/zₙ|
+                    <br>
+                    n → ∞
+                </div>
+                <p>
+                    Jika L kurang dari 1, deret konvergen absolut.
+                    Jika L lebih dari 1, deret divergen.
+                </p>
+            </article>
+
+            <article class="complex-operation-card">
+                <h3>4. Uji Akar</h3>
+                <p>
+                    Menggunakan akar pangkat ke-n dari besar
+                    suku umum deret.
+                </p>
+                <div class="complex-equation small-equation">
+                    L = lim ⁿ√|zₙ|
+                    <br>
+                    n → ∞
+                </div>
+                <p>
+                    Jika L kurang dari 1, deret konvergen absolut.
+                    Jika L lebih dari 1, deret divergen.
+                </p>
+            </article>
+
+            <article class="complex-operation-card">
+                <h3>5. Uji Integral</h3>
+                <p>
+                    Membandingkan deret dengan integral fungsi
+                    positif, kontinu, dan menurun yang sesuai.
+                </p>
+                <div class="complex-equation small-equation">
+                    ∑ aₙ
+                    <br>
+                    dan
+                    <br>
+                    ∫ f(x) dx
+                </div>
+                <p>
+                    Uji integral standar berlaku untuk suku real
+                    positif dengan syarat yang sesuai.
+                </p>
+            </article>
+
+            <article class="complex-operation-card">
+                <h3>6. Uji Perbandingan</h3>
+                <p>
+                    Membandingkan besar suku deret dengan deret
+                    lain yang sifat konvergensinya telah diketahui.
+                </p>
+                <div class="complex-equation small-equation">
+                    0 ≤ aₙ ≤ bₙ
+                </div>
+                <p>
+                    Jika deret pembanding bₙ konvergen, maka
+                    deret aₙ juga konvergen.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="complex-note">
+            <strong>Catatan untuk bilangan kompleks</strong>
+            <p>
+                Uji integral dan uji perbandingan dalam bentuk
+                standarnya menggunakan deret real yang memenuhi
+                syarat tertentu. Untuk deret kompleks, beberapa
+                uji dapat diterapkan pada deret modulusnya untuk
+                memeriksa konvergensi absolut.
+            </p>
+        </div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section class="complex-section quiz-section" id="latihan">
+        <div class="complex-section-heading">
+            <span class="complex-label">UJI PEMAHAMAN</span>
+            <h2>Latihan Singkat</h2>
+            <p>Pilih jawaban yang paling tepat.</p>
+        </div>
+
+        <form id="sequenceQuiz">
+
+            <fieldset class="complex-question">
+                <legend>1. Barisan bilangan kompleks adalah ...</legend>
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    Penjumlahan semua suku
+                </label>
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    Urutan bilangan kompleks berdasarkan indeks
+                </label>
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    Hasil perkalian dua bilangan
+                </label>
+                <p class="question-feedback" id="feedback1"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>2. Limit dari iⁿ/n ketika n menuju tak hingga adalah ...</legend>
+                <label><input type="radio" name="q2" value="a"> 1</label>
+                <label><input type="radio" name="q2" value="b"> i</label>
+                <label><input type="radio" name="q2" value="c"> 0</label>
+                <p class="question-feedback" id="feedback2"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>3. Deret konvergen jika ...</legend>
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    Barisan jumlah parsialnya memiliki limit hingga
+                </label>
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    Semua sukunya sama
+                </label>
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    Suku pertamanya nol
+                </label>
+                <p class="question-feedback" id="feedback3"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>4. Jika limit suku umum deret bukan nol, maka deret ...</legend>
+                <label><input type="radio" name="q4" value="a"> Pasti konvergen</label>
+                <label><input type="radio" name="q4" value="b"> Pasti divergen</label>
+                <label><input type="radio" name="q4" value="c"> Selalu berosilasi</label>
+                <p class="question-feedback" id="feedback4"></p>
+            </fieldset>
+
+            <button type="submit" class="complex-btn primary">
+                Periksa Jawaban
+            </button>
+            <button type="button" id="resetSequenceQuiz"
+                class="complex-btn secondary">
+                Ulangi
+            </button>
+
+            <div id="sequenceResult" class="complex-quiz-result"
+                role="status" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <section class="complex-finish">
+        <span class="complex-label">SELESAI BELAJAR</span>
+        <h2>Sudah Memahami Konsep Dasarnya?</h2>
+        <p>
+            Pelajari kembali contoh dan uji konvergensi sesuai
+            pembahasan dosen di kelas.
+        </p>
+        <a href="materi.html" class="complex-btn primary">
+            ← Kembali ke Daftar Materi
+        </a>
+    </section>
+
+</main>
+
+<footer class="complex-footer">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <p>Media Pembelajaran Fisika Matematika 2</p>
+</footer>
+
+<script>
+    // Pembahasan yang dapat dibuka dan ditutup
+    document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            const answer = document.getElementById(button.dataset.target);
+            answer.hidden = !answer.hidden;
+
+            button.setAttribute(
+                "aria-expanded",
+                String(!answer.hidden)
+            );
+
+            button.textContent = answer.hidden
+                ? "Lihat Pembahasan"
+                : "Sembunyikan Pembahasan";
+        });
+    });
+
+    // Kunci dan pembahasan latihan
+    const sequenceAnswers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b"
+    };
+
+    const sequenceExplanations = {
+        q1: "Barisan merupakan urutan suku bilangan kompleks berdasarkan indeks.",
+        q2: "|iⁿ/n| = 1/n menuju nol, sehingga iⁿ/n juga menuju nol.",
+        q3: "Deret konvergen jika jumlah parsialnya memiliki limit hingga.",
+        q4: "Ini adalah teorema divergensi: suku umum yang tidak menuju nol memastikan deret divergen."
+    };
+
+    document.getElementById("sequenceQuiz")
+        .addEventListener("submit", event => {
+            event.preventDefault();
+
+            let score = 0;
+
+            for (let i = 1; i <= 4; i++) {
+                const name = `q${i}`;
+                const selected = document.querySelector(
+                    `input[name="${name}"]:checked`
+                );
+                const feedback = document.getElementById(`feedback${i}`);
+
+                if (!selected) {
+                    feedback.textContent = "Silakan pilih jawaban.";
+                    feedback.className = "question-feedback unanswered";
+                    continue;
+                }
+
+                if (selected.value === sequenceAnswers[name]) {
+                    score++;
+                    feedback.textContent =
+                        "Benar! " + sequenceExplanations[name];
+                    feedback.className = "question-feedback correct";
+                } else {
+                    feedback.textContent =
+                        "Belum tepat. " + sequenceExplanations[name];
+                    feedback.className = "question-feedback incorrect";
+                }
+            }
+
+            document.getElementById("sequenceResult").textContent =
+                `Nilai kamu: ${score}/4 (${score * 25}/100).`;
+        });
+
+    document.getElementById("resetSequenceQuiz")
+        .addEventListener("click", () => {
+            document.getElementById("sequenceQuiz").reset();
+
+            for (let i = 1; i <= 4; i++) {
+                const feedback = document.getElementById(`feedback${i}`);
+                feedback.textContent = "";
+                feedback.className = "question-feedback";
+            }
+
+            document.getElementById("sequenceResult").textContent = "";
+        });
+</script>
+
+</body>
+</html>

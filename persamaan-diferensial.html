@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persamaan Diferensial | PhyMath Learn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="complex-page">
+
+<header class="navbar">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html" class="active">Materi</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="complex-hero">
+        <div class="complex-hero-content">
+            <span class="complex-label">FISIKA MATEMATIKA 2</span>
+            <h1>Persamaan <span>Diferensial</span></h1>
+            <p>
+                Pelajari persamaan diferensial biasa dan parsial,
+                metode pemisahan variabel, persamaan eksak,
+                faktor integrasi, serta persamaan orde dua.
+            </p>
+
+            <div class="complex-hero-actions">
+                <a href="#pengantar" class="complex-btn primary">
+                    Mulai Belajar →
+                </a>
+                <a href="#latihan" class="complex-btn secondary">
+                    Latihan Soal
+                </a>
+            </div>
+        </div>
+
+        <div class="complex-hero-formula">
+            <span class="formula-caption">BENTUK UMUM</span>
+            <div class="main-formula">
+                dy/dx = f(x,y)
+            </div>
+            <div class="formula-divider"></div>
+            <p>Persamaan Diferensial Biasa</p>
+            <p>ODE — Ordinary Differential Equation</p>
+        </div>
+    </section>
+
+    <!-- PETA MATERI -->
+    <section class="complex-section" id="pengantar">
+        <div class="complex-section-heading">
+            <span class="complex-label">PETA MATERI</span>
+            <h2>Pokok Bahasan</h2>
+            <p>
+                Pelajari setiap metode secara bertahap berdasarkan
+                materi perkuliahan.
+            </p>
+        </div>
+
+        <div class="complex-topic-grid">
+            <a href="#konsep" class="complex-topic-card">
+                <span>01</span>
+                <div>
+                    <h3>Konsep dan Orde</h3>
+                    <p>Pengertian serta klasifikasi persamaan diferensial.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#separasi" class="complex-topic-card">
+                <span>02</span>
+                <div>
+                    <h3>Pemisahan Variabel</h3>
+                    <p>Menyelesaikan persamaan dengan memisahkan x dan y.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#linear" class="complex-topic-card">
+                <span>03</span>
+                <div>
+                    <h3>Persamaan Linear Orde Satu</h3>
+                    <p>Metode faktor integrasi.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#eksak" class="complex-topic-card">
+                <span>04</span>
+                <div>
+                    <h3>Persamaan Eksak</h3>
+                    <p>Syarat eksak dan fungsi potensial.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#orde-dua" class="complex-topic-card">
+                <span>05</span>
+                <div>
+                    <h3>Persamaan Orde Dua</h3>
+                    <p>Akar karakteristik dan solusi homogen.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#pdp" class="complex-topic-card">
+                <span>06</span>
+                <div>
+                    <h3>Persamaan Diferensial Parsial</h3>
+                    <p>Turunan parsial dan contoh persamaannya.</p>
+                </div>
+                <b>↗</b>
+            </a>
+        </div>
+    </section>
+
+    <!-- KONSEP -->
+    <section class="complex-section lesson-section" id="konsep">
+        <span class="lesson-number">MATERI 01</span>
+        <h2>Pengertian dan Orde Persamaan Diferensial</h2>
+
+        <p>
+            Persamaan diferensial adalah persamaan yang memuat
+            suatu fungsi yang belum diketahui beserta satu atau
+            lebih turunannya.
+        </p>
+
+        <div class="complex-equation">
+            dy/dx + y = 0
+        </div>
+
+        <p>
+            Persamaan diferensial dapat diklasifikasikan berdasarkan
+            jenis turunannya dan turunan tertinggi yang muncul.
+        </p>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Persamaan Diferensial Biasa (ODE)</h3>
+                <p>
+                    Melibatkan turunan biasa terhadap satu variabel
+                    bebas, misalnya x.
+                </p>
+                <div class="complex-equation small-equation">
+                    dy/dx + y = 0
+                </div>
+            </div>
+
+            <div>
+                <h3>Persamaan Diferensial Parsial (PDE)</h3>
+                <p>
+                    Melibatkan turunan parsial terhadap dua atau
+                    lebih variabel bebas.
+                </p>
+                <div class="complex-equation small-equation">
+                    ∂u/∂x + ∂u/∂t = 0
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Menentukan orde</strong>
+            <p>
+                Orde persamaan diferensial ditentukan oleh turunan
+                tertinggi yang muncul dalam persamaan.
+            </p>
+            <ul>
+                <li>dy/dx + y = 0 → orde satu.</li>
+                <li>d²y/dx² + y = 0 → orde dua.</li>
+                <li>∂²u/∂x² + ∂u/∂t = 0 → orde dua.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PEMISAHAN VARIABEL -->
+    <section class="complex-section lesson-section" id="separasi">
+        <span class="lesson-number">MATERI 02</span>
+        <h2>Metode Pemisahan Variabel</h2>
+
+        <p>
+            Metode ini digunakan ketika persamaan dapat ditulis
+            dengan seluruh suku yang memuat y berada di satu sisi
+            dan suku yang memuat x berada di sisi lainnya.
+        </p>
+
+        <div class="complex-equation">
+            dy/dx = g(x)h(y)
+        </div>
+
+        <p>Langkah penyelesaian:</p>
+        <ol>
+            <li>Pisahkan variabel x dan y.</li>
+            <li>Integralkan kedua sisi.</li>
+            <li>Tentukan konstanta integrasi.</li>
+            <li>Gunakan kondisi awal jika tersedia.</li>
+        </ol>
+
+        <div class="complex-example">
+            <h3>Contoh 1 — Pemisahan Variabel</h3>
+            <p>Selesaikan persamaan berikut:</p>
+
+            <div class="complex-equation">
+                dy/dx = xy
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="separasiAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="separasiAnswer" hidden>
+                <p><strong>Langkah 1: Pisahkan variabel.</strong></p>
+                <div class="complex-equation">
+                    dy/y = x dx
+                </div>
+
+                <p><strong>Langkah 2: Integralkan.</strong></p>
+                <div class="complex-equation">
+                    ∫ dy/y = ∫ x dx
+                    <br><br>
+                    ln|y| = x²/2 + C
+                </div>
+
+                <p><strong>Langkah 3: Nyatakan y.</strong></p>
+                <div class="complex-equation">
+                    y = Ae^(x²/2)
+                </div>
+
+                <p>
+                    A adalah konstanta integrasi. Solusi ini
+                    juga mencakup solusi y = 0 ketika A = 0.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINEAR ORDE SATU -->
+    <section class="complex-section lesson-section" id="linear">
+        <span class="lesson-number">MATERI 03</span>
+        <h2>Persamaan Diferensial Linear Orde Satu</h2>
+
+        <p>Bentuk standar persamaan linear orde satu adalah:</p>
+
+        <div class="complex-equation">
+            dy/dx + P(x)y = Q(x)
+        </div>
+
+        <p>
+            Salah satu metode penyelesaiannya adalah menggunakan
+            faktor integrasi.
+        </p>
+
+        <div class="complex-note">
+            <strong>Rumus faktor integrasi</strong>
+            <div class="complex-equation">
+                μ(x) = e^(∫P(x) dx)
+            </div>
+            Setelah dikalikan dengan faktor integrasi:
+            <div class="complex-equation">
+                d/dx [μ(x)y] = μ(x)Q(x)
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 2 — Faktor Integrasi</h3>
+            <p>Selesaikan:</p>
+
+            <div class="complex-equation">
+                dy/dx + 2y = 4
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="linearAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="linearAnswer" hidden>
+                <p><strong>Langkah 1: Tentukan P(x).</strong></p>
+                <div class="complex-equation">
+                    P(x) = 2
+                </div>
+
+                <p><strong>Langkah 2: Hitung faktor integrasi.</strong></p>
+                <div class="complex-equation">
+                    μ(x) = e^(∫2 dx) = e^(2x)
+                </div>
+
+                <p><strong>Langkah 3: Kalikan persamaan.</strong></p>
+                <div class="complex-equation">
+                    e^(2x)y' + 2e^(2x)y = 4e^(2x)
+                    <br><br>
+                    d/dx [e^(2x)y] = 4e^(2x)
+                </div>
+
+                <p><strong>Langkah 4: Integralkan.</strong></p>
+                <div class="complex-equation">
+                    e^(2x)y = 2e^(2x) + C
+                </div>
+
+                <p><strong>Solusi umum:</strong></p>
+                <div class="complex-equation">
+                    y = 2 + Ce^(-2x)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSAMAAN EKSAK -->
+    <section class="complex-section lesson-section" id="eksak">
+        <span class="lesson-number">MATERI 04</span>
+        <h2>Persamaan Diferensial Eksak</h2>
+
+        <p>
+            Persamaan diferensial dalam bentuk
+            M(x,y) dx + N(x,y) dy = 0 disebut eksak jika
+            terdapat fungsi F(x,y) sehingga:
+        </p>
+
+        <div class="complex-equation">
+            dF = M dx + N dy
+        </div>
+
+        <p>Dengan demikian:</p>
+
+        <div class="complex-equation">
+            ∂F/∂x = M
+            <br>
+            ∂F/∂y = N
+        </div>
+
+        <div class="complex-note">
+            <strong>Syarat persamaan eksak</strong>
+            <div class="complex-equation">
+                ∂M/∂y = ∂N/∂x
+            </div>
+            <p>
+                Syarat ini berlaku pada daerah yang sesuai dengan
+                turunan parsial yang kontinu.
+            </p>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 3 — Memeriksa Persamaan Eksak</h3>
+
+            <div class="complex-equation">
+                (2x + y) dx + (x + 2y) dy = 0
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="exactAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="exactAnswer" hidden>
+                <p>Tentukan:</p>
+                <div class="complex-equation">
+                    M = 2x + y
+                    <br>
+                    N = x + 2y
+                </div>
+
+                <p>Hitung turunan parsial:</p>
+                <div class="complex-equation">
+                    ∂M/∂y = 1
+                    <br>
+                    ∂N/∂x = 1
+                </div>
+
+                <p>
+                    Karena kedua turunan parsial sama, persamaan
+                    tersebut eksak.
+                </p>
+
+                <p><strong>Langkah berikutnya:</strong></p>
+                <div class="complex-equation">
+                    F = ∫(2x + y) dx
+                    <br>
+                    F = x² + xy + g(y)
+                </div>
+
+                <p>Turunkan terhadap y dan samakan dengan N:</p>
+                <div class="complex-equation">
+                    x + g'(y) = x + 2y
+                    <br>
+                    g'(y) = 2y
+                    <br>
+                    g(y) = y²
+                </div>
+
+                <p><strong>Solusi implisit:</strong></p>
+                <div class="complex-equation">
+                    x² + xy + y² = C
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDE DUA -->
+    <section class="complex-section lesson-section" id="orde-dua">
+        <span class="lesson-number">MATERI 05</span>
+        <h2>Persamaan Diferensial Orde Dua</h2>
+
+        <p>
+            Salah satu bentuk persamaan diferensial linear
+            homogen orde dua dengan koefisien konstan adalah:
+        </p>
+
+        <div class="complex-equation">
+            ay'' + by' + cy = 0
+        </div>
+
+        <p>
+            Penyelesaian dilakukan dengan membentuk persamaan
+            karakteristik:
+        </p>
+
+        <div class="complex-equation">
+            ar² + br + c = 0
+        </div>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Dua Akar Real Berbeda</h3>
+                <div class="complex-equation small-equation">
+                    r₁ ≠ r₂
+                </div>
+                <div class="complex-equation small-equation">
+                    y = C₁e^(r₁x) + C₂e^(r₂x)
+                </div>
+            </div>
+
+            <div>
+                <h3>Akar Real Kembar</h3>
+                <div class="complex-equation small-equation">
+                    r₁ = r₂ = r
+                </div>
+                <div class="complex-equation small-equation">
+                    y = (C₁ + C₂x)e^(rx)
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 4 — Akar Karakteristik Kompleks</h3>
+            <p>Selesaikan:</p>
+
+            <div class="complex-equation">
+                y'' + 2y' + 5y = 0
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="secondOrderAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="secondOrderAnswer" hidden>
+                <p><strong>Langkah 1: Bentuk persamaan karakteristik.</strong></p>
+                <div class="complex-equation">
+                    r² + 2r + 5 = 0
+                </div>
+
+                <p><strong>Langkah 2: Gunakan rumus kuadrat.</strong></p>
+                <div class="complex-equation">
+                    r = (-2 ± √(4 − 20))/2
+                    <br><br>
+                    r = -1 ± 2i
+                </div>
+
+                <p>
+                    Akar memiliki bagian real α = −1 dan
+                    bagian imajiner β = 2.
+                </p>
+
+                <p><strong>Solusi umum:</strong></p>
+                <div class="complex-equation">
+                    y = e^(-x)(C₁ cos 2x + C₂ sin 2x)
+                </div>
+
+                <p>
+                    Bentuk ini menunjukkan hubungan persamaan
+                    diferensial dengan bilangan kompleks.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PDP -->
+    <section class="complex-section lesson-section" id="pdp">
+        <span class="lesson-number">MATERI 06</span>
+        <h2>Persamaan Diferensial Parsial</h2>
+
+        <p>
+            Persamaan diferensial parsial (PDP) melibatkan turunan
+            parsial dari fungsi yang bergantung pada dua atau
+            lebih variabel bebas.
+        </p>
+
+        <div class="complex-equation">
+            u = u(x,y)
+        </div>
+
+        <p>Contoh bentuk PDP:</p>
+
+        <div class="complex-equation">
+            ∂²u/∂x² + ∂²u/∂y² = 0
+        </div>
+
+        <p>
+            Persamaan tersebut merupakan persamaan Laplace
+            dua dimensi, dengan u sebagai fungsi yang belum
+            diketahui.
+        </p>
+
+        <div class="complex-note">
+            <strong>Ingat perbedaannya</strong>
+            <ul>
+                <li>Turunan biasa: dy/dx.</li>
+                <li>Turunan parsial: ∂u/∂x.</li>
+                <li>
+                    Persamaan diferensial biasa menggunakan
+                    turunan terhadap satu variabel bebas.
+                </li>
+                <li>
+                    Persamaan diferensial parsial melibatkan
+                    turunan parsial terhadap beberapa variabel.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section class="complex-section quiz-section" id="latihan">
+        <div class="complex-section-heading">
+            <span class="complex-label">UJI PEMAHAMAN</span>
+            <h2>Latihan Persamaan Diferensial</h2>
+            <p>
+                Jawab lima pertanyaan berikut untuk menguji
+                pemahamanmu.
+            </p>
+        </div>
+
+        <form id="pdQuiz">
+
+            <fieldset class="complex-question">
+                <legend>1. Orde dari y'' + 3y' + 2y = 0 adalah ...</legend>
+                <label><input type="radio" name="q1" value="a"> Orde satu</label>
+                <label><input type="radio" name="q1" value="b"> Orde dua</label>
+                <label><input type="radio" name="q1" value="c"> Orde tiga</label>
+                <p class="question-feedback" id="fb1"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>2. Metode pemisahan variabel digunakan ketika ...</legend>
+                <label><input type="radio" name="q2" value="a"> Variabel dapat dipisahkan</label>
+                <label><input type="radio" name="q2" value="b"> Persamaan tidak memiliki turunan</label>
+                <label><input type="radio" name="q2" value="c"> Semua koefisien harus nol</label>
+                <p class="question-feedback" id="fb2"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>3. Faktor integrasi untuk y' + 2y = 0 adalah ...</legend>
+                <label><input type="radio" name="q3" value="a"> e^x</label>
+                <label><input type="radio" name="q3" value="b"> e^(2x)</label>
+                <label><input type="radio" name="q3" value="c"> 2x</label>
+                <p class="question-feedback" id="fb3"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>4. Syarat eksak untuk M dx + N dy = 0 adalah ...</legend>
+                <label><input type="radio" name="q4" value="a"> M = N</label>
+                <label><input type="radio" name="q4" value="b"> ∂M/∂x = ∂N/∂y</label>
+                <label><input type="radio" name="q4" value="c"> ∂M/∂y = ∂N/∂x</label>
+                <p class="question-feedback" id="fb4"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>5. Akar karakteristik kompleks pada persamaan orde dua menghasilkan solusi yang melibatkan ...</legend>
+                <label><input type="radio" name="q5" value="a"> Sinus dan kosinus</label>
+                <label><input type="radio" name="q5" value="b"> Hanya konstanta</label>
+                <label><input type="radio" name="q5" value="c"> Hanya polinomial</label>
+                <p class="question-feedback" id="fb5"></p>
+            </fieldset>
+
+            <button type="submit" class="complex-btn primary">
+                Periksa Jawaban
+            </button>
+
+            <button type="button" id="resetPD"
+                class="complex-btn secondary">
+                Ulangi
+            </button>
+
+            <div id="pdResult" class="complex-quiz-result"
+                role="status" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="complex-finish">
+        <span class="complex-label">SELESAI BELAJAR</span>
+        <h2>Terus Berlatih!</h2>
+        <p>
+            Pahami metode penyelesaian, perhatikan setiap langkah,
+            dan bandingkan hasilnya dengan catatan perkuliahan.
+        </p>
+        <a href="materi.html" class="complex-btn primary">
+            ← Kembali ke Daftar Materi
+        </a>
+    </section>
+
+</main>
+
+<footer class="complex-footer">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <p>Media Pembelajaran Fisika Matematika 2</p>
+</footer>
+
+<script>
+    // Tombol untuk membuka dan menutup pembahasan
+    document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            const answer = document.getElementById(button.dataset.target);
+            answer.hidden = !answer.hidden;
+
+            button.setAttribute(
+                "aria-expanded",
+                String(!answer.hidden)
+            );
+
+            button.textContent = answer.hidden
+                ? "Lihat Pembahasan"
+                : "Sembunyikan Pembahasan";
+        });
+    });
+
+    // Kunci jawaban dan pembahasan
+    const pdAnswers = {
+        q1: {
+            answer: "b",
+            explanation: "Turunan tertinggi adalah turunan kedua, sehingga orde persamaannya dua."
+        },
+        q2: {
+            answer: "a",
+            explanation: "Metode ini memisahkan variabel dependen dan independen agar dapat diintegralkan."
+        },
+        q3: {
+            answer: "b",
+            explanation: "Faktor integrasi adalah μ(x) = e^(∫2 dx) = e^(2x)."
+        },
+        q4: {
+            answer: "c",
+            explanation: "Syarat eksak adalah turunan parsial M terhadap y sama dengan turunan parsial N terhadap x."
+        },
+        q5: {
+            answer: "a",
+            explanation: "Akar α ± βi menghasilkan bentuk e^(αx)(C₁ cos βx + C₂ sin βx)."
+        }
+    };
+
+    document.getElementById("pdQuiz").addEventListener("submit", event => {
+        event.preventDefault();
+
+        let score = 0;
+
+        for (let i = 1; i <= 5; i++) {
+            const name = `q${i}`;
+            const selected = document.querySelector(
+                `input[name="${name}"]:checked`
+            );
+            const feedback = document.getElementById(`fb${i}`);
+
+            if (!selected) {
+                feedback.textContent = "Pilih jawaban terlebih dahulu.";
+                feedback.className = "question-feedback unanswered";
+                continue;
+            }
+
+            const correct = selected.value === pdAnswers[name].answer;
+
+            if (correct) score++;
+
+            feedback.textContent =
+                (correct ? "Benar! " : "Belum tepat. ") +
+                pdAnswers[name].explanation;
+
+            feedback.className = correct
+                ? "question-feedback correct"
+                : "question-feedback incorrect";
+        }
+
+        document.getElementById("pdResult").textContent =
+            `Nilai kamu: ${score}/5 (${score * 20}/100).`;
+    });
+
+    document.getElementById("resetPD").addEventListener("click", () => {
+        document.getElementById("pdQuiz").reset();
+
+        for (let i = 1; i <= 5; i++) {
+            const feedback = document.getElementById(`fb${i}`);
+            feedback.textContent = "";
+            feedback.className = "question-feedback";
+        }
+
+        document.getElementById("pdResult").textContent = "";
+    });
+</script>
+
+</body>
+</html>

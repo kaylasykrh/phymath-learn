@@ -1,0 +1,2557 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. COLOR PALETTE — PHY MATH LEARN
+========================================= */
+:root {
+    --primary: #6A8EAE;
+    --primary-dark: #527895;
+    --secondary: #D4C9B7;
+    --background: #F8F4ED;
+    --accent: #9EBBAF;
+    --text: #2F3437;
+    --text-light: #68737B;
+    --white: #FFFFFF;
+    --border: #E6E0D8;
+    --soft-blue: #EAF0F5;
+    --soft-green: #EAF1ED;
+    --shadow: 0 8px 24px rgba(47, 52, 55, 0.08);
+    --radius: 16px;
+}
+
+/* =========================================
+   2. RESET & GLOBAL
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+main {
+    width: 100%;
+}
+
+section {
+    padding: 64px 7%;
+}
+
+/* =========================================
+   3. NAVBAR
+========================================= */
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 16px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 1.3rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.navbar nav a {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--primary);
+}
+
+/* =========================================
+   4. BERANDA / HERO
+   Layout: judul dan deskripsi tidak menyebar
+========================================= */
+.hero {
+    min-height: 520px;
+    padding: 80px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    background: linear-gradient(
+        120deg,
+        var(--background) 0%,
+        #EAF0ED 100%
+    );
+}
+
+/* Jika HTML menggunakan pembungkus hero-content */
+.hero-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Judul utama */
+.hero h1 {
+    color: var(--text);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    max-width: 850px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+/* Deskripsi dan teks kecil */
+.hero p {
+    color: var(--text-light);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 28px;
+}
+
+.hero .eyebrow {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+/* Jika HTML hero berisi teks langsung tanpa hero-content,
+   susun menjadi dua kolom yang lebih teratur */
+.hero:not(:has(.hero-content)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+        "eyebrow description"
+        "title description"
+        "title button";
+    align-content: center;
+    align-items: center;
+    column-gap: 64px;
+    row-gap: 8px;
+}
+
+.hero:not(:has(.hero-content)) > .eyebrow {
+    grid-area: eyebrow;
+    align-self: end;
+}
+
+.hero:not(:has(.hero-content)) > h1 {
+    grid-area: title;
+    align-self: start;
+}
+
+.hero:not(:has(.hero-content)) > p:not(.eyebrow) {
+    grid-area: description;
+    align-self: center;
+}
+
+.hero:not(:has(.hero-content)) > .btn {
+    grid-area: button;
+    justify-self: start;
+    align-self: start;
+}
+
+/* =========================================
+   5. BUTTONS
+========================================= */
+.btn,
+button.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    background: var(--primary);
+    color: var(--white);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.btn:hover,
+button.btn:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* =========================================
+   6. PAGE HEADING
+========================================= */
+.page-heading {
+    text-align: center;
+    padding: 64px 7% 36px;
+}
+
+.page-heading h1 {
+    color: var(--text);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.page-heading p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--text-light);
+}
+
+/* =========================================
+   7. RUANG BELAJAR & GENERAL CARDS
+========================================= */
+#materi {
+    background: var(--background);
+}
+
+.card-container,
+.cards,
+.material-grid,
+.tutorial-grid,
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card,
+.material-card,
+.tutorial-card,
+.about-card,
+.team-card {
+    background: var(--white);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.material-card:hover,
+.tutorial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(47, 52, 55, 0.12);
+}
+
+.card h2,
+.card h3,
+.material-card h2,
+.material-card h3,
+.tutorial-card h2,
+.tutorial-card h3,
+.about-card h2,
+.about-card h3 {
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.card p,
+.material-card p,
+.tutorial-card p,
+.about-card p {
+    color: var(--text-light);
+}
+
+/* =========================================
+   8. MATERI PEMBELAJARAN
+========================================= */
+.material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.material-card {
+    border-top: 4px solid var(--primary);
+}
+
+.material-card:nth-child(even) {
+    border-top-color: var(--accent);
+}
+
+.material-card h2,
+.material-card h3 {
+    color: var(--text);
+}
+
+.material-card a {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.lesson-content {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.lesson-content h2,
+.lesson-content h3 {
+    margin: 24px 0 12px;
+}
+
+.lesson-content h2:first-child,
+.lesson-content h3:first-child {
+    margin-top: 0;
+}
+
+.lesson-content p {
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.lesson-content ul,
+.lesson-content ol {
+    margin: 12px 0 20px 24px;
+}
+
+.lesson-content li {
+    margin-bottom: 8px;
+}
+
+.formula {
+    margin: 20px 0;
+    padding: 18px;
+    background: var(--soft-blue);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    overflow-x: auto;
+}
+
+/* =========================================
+   9. SIMULASI
+========================================= */
+.simulation-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.simulation-container h2 {
+    margin-bottom: 16px;
+}
+
+.simulation-container p {
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.simulation-container label {
+    display: block;
+    margin: 16px 0 8px;
+    font-weight: 600;
+}
+
+.simulation-container input,
+.simulation-container select {
+    width: 100%;
+    padding: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.simulation-result {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--soft-green);
+    border-radius: 12px;
+}
+
+/* =========================================
+   10. TUTORIAL
+========================================= */
+.tutorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tutorial-card {
+    position: relative;
+}
+
+.tutorial-number {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: var(--text);
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+/* =========================================
+   11. TENTANG & TIM
+========================================= */
+.about-card {
+    max-width: 1000px;
+    margin: 0 auto 24px;
+}
+
+.about-card h2 {
+    color: var(--primary);
+}
+
+.team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 24px;
+}
+
+.team-card {
+    text-align: center;
+    padding: 22px;
+}
+
+.team-card h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.team-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   12. PLACEHOLDER & TAG
+========================================= */
+.placeholder {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 36px;
+    text-align: center;
+    background: var(--soft-green);
+    border: 1px dashed var(--accent);
+    border-radius: var(--radius);
+}
+
+.placeholder p {
+    color: var(--text-light);
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 4px;
+    background: var(--soft-green);
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   13. FOOTER
+========================================= */
+footer {
+    padding: 28px 7%;
+    margin-top: 48px;
+    background: #E7E1D7;
+    color: var(--text-light);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+/* =========================================
+   14. RESPONSIVE — TABLET
+========================================= */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 16px 5%;
+        gap: 16px;
+    }
+
+    .navbar nav {
+        gap: 16px;
+    }
+
+    .hero {
+        padding: 60px 5%;
+        gap: 32px;
+    }
+
+    .hero:not(:has(.hero-content)) {
+        column-gap: 32px;
+    }
+
+    section {
+        padding: 48px 5%;
+    }
+
+    .card-container,
+    .cards,
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   15. RESPONSIVE — MOBILE
+========================================= */
+@media (max-width: 600px) {
+    .navbar {
+        position: relative;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .navbar nav {
+        width: 100%;
+        gap: 10px 16px;
+    }
+
+    .navbar nav a {
+        font-size: 0.82rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 56px 6%;
+    }
+
+    .hero:not(:has(.hero-content)) {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "eyebrow"
+            "title"
+            "description"
+            "button";
+        row-gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    section {
+        padding: 40px 6%;
+    }
+
+    .page-heading {
+        padding: 48px 6% 24px;
+    }
+
+    .card-container,
+    .cards,
+    .material-grid,
+    .tutorial-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .material-card,
+    .tutorial-card,
+    .about-card,
+    .team-card {
+        padding: 22px;
+    }
+
+    .lesson-content,
+    .simulation-container,
+    .placeholder {
+        padding: 22px;
+    }
+
+    footer {
+        padding: 24px 6%;
+    }
+}
+
+/* =========================================
+   BERANDA — LAYOUT LAMA, WARNA BARU
+========================================= */
+
+.hero {
+    min-height: 520px;
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 0.7fr 1.8fr 1.5fr 0.6fr;
+    align-items: center;
+    gap: 32px;
+    background: linear-gradient(
+        120deg,
+        #F8F4ED 0%,
+        #EAF1ED 100%
+    );
+}
+
+/* Label kecil di sebelah kiri */
+.hero .eyebrow {
+    color: #6A8EAE;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+
+/* Judul besar */
+.hero h1 {
+    color: #2F3437;
+    font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+    line-height: 1.18;
+    font-weight: 800;
+    margin: 0;
+}
+
+.hero h1 span {
+    color: #6A8EAE;
+}
+
+/* Deskripsi di sisi kanan judul */
+.hero p:not(.eyebrow) {
+    color: #68737B;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* Tombol kembali berbentuk kotak */
+.hero .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 14px 22px;
+    background: #6A8EAE;
+    color: #FFFFFF;
+    border: 2px solid #6A8EAE;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.hero .btn:hover {
+    background: #527895;
+    border-color: #527895;
+    transform: translateY(-2px);
+}
+
+/* Tombol kedua jika ada */
+.hero .btn-outline {
+    background: transparent;
+    color: #6A8EAE;
+}
+
+.hero .btn-outline:hover {
+    background: #6A8EAE;
+    color: #FFFFFF;
+}
+
+/* Ruang Belajar */
+#materi {
+    background: #F8F4ED;
+}
+
+#materi .card {
+    background: #FFFFFF;
+    border: 1px solid #E6E0D8;
+    border-radius: 16px;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr 2fr;
+        gap: 24px;
+        padding: 60px 5%;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 48px 6%;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero .btn {
+        white-space: normal;
+    }
+}
+
+/* TOMBOL BERANDA PHY MATH LEARN */
+.hero a.btn,
+.hero a[href="materi.html"],
+.hero a[href="tentang.html"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 14px 24px;
+    background-color: #6A8EAE !important;
+    color: #FFFFFF !important;
+    border: 2px solid #6A8EAE !important;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.hero a.btn:hover,
+.hero a[href="materi.html"]:hover,
+.hero a[href="tentang.html"]:hover {
+    background-color: #527895 !important;
+    border-color: #527895 !important;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   BERANDA — LAYOUT LAMA, WARNA BARU
+========================================= */
+
+.hero {
+    min-height: 520px;
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 0.7fr 1.8fr 1.5fr 0.6fr;
+    align-items: center;
+    gap: 32px;
+    background: linear-gradient(
+        120deg,
+        #F8F4ED 0%,
+        #EAF1ED 100%
+    );
+}
+
+/* Label kecil di sebelah kiri */
+.hero .eyebrow {
+    color: #6A8EAE;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+
+/* Judul besar */
+.hero h1 {
+    color: #2F3437;
+    font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+    line-height: 1.18;
+    font-weight: 800;
+    margin: 0;
+}
+
+.hero h1 span {
+    color: #6A8EAE;
+}
+
+/* Deskripsi di sisi kanan judul */
+.hero p:not(.eyebrow) {
+    color: #68737B;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* Tombol kembali berbentuk kotak */
+.hero .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 14px 22px;
+    background: #6A8EAE;
+    color: #FFFFFF;
+    border: 2px solid #6A8EAE;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.hero .btn:hover {
+    background: #527895;
+    border-color: #527895;
+    transform: translateY(-2px);
+}
+
+/* Tombol kedua jika ada */
+.hero .btn-outline {
+    background: transparent;
+    color: #6A8EAE;
+}
+
+.hero .btn-outline:hover {
+    background: #6A8EAE;
+    color: #FFFFFF;
+}
+
+/* Ruang Belajar */
+#materi {
+    background: #F8F4ED;
+}
+
+#materi .card {
+    background: #FFFFFF;
+    border: 1px solid #E6E0D8;
+    border-radius: 16px;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr 2fr;
+        gap: 24px;
+        padding: 60px 5%;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 48px 6%;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero .btn {
+        white-space: normal;
+    }
+}
+
+/* TOMBOL BERANDA PHY MATH LEARN */
+.hero a.btn,
+.hero a[href="materi.html"],
+.hero a[href="tentang.html"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 14px 24px;
+    background-color: #6A8EAE !important;
+    color: #FFFFFF !important;
+    border: 2px solid #6A8EAE !important;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.hero a.btn:hover,
+.hero a[href="materi.html"]:hover,
+.hero a[href="tentang.html"]:hover {
+    background-color: #527895 !important;
+    border-color: #527895 !important;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   PHY MATH LEARN - HALAMAN BILANGAN KOMPLEKS
+   Palet: Dusty Blue, Warm Beige,
+   Warm White, Sage Green
+========================================= */
+
+.complex-page {
+    --complex-blue: #6A8EAE;
+    --complex-beige: #D4C9B7;
+    --complex-white: #F8F4ED;
+    --complex-sage: #9EBBAF;
+    --complex-dark: #344650;
+    --complex-muted: #68777B;
+    --complex-border: #E5DED3;
+
+    margin: 0;
+    background: var(--complex-white);
+    color: var(--complex-dark);
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    line-height: 1.7;
+}
+
+.complex-page * {
+    box-sizing: border-box;
+}
+
+.complex-page a {
+    text-decoration: none;
+}
+
+.complex-page .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 7%;
+    background: rgba(248, 244, 237, 0.97);
+    border-bottom: 1px solid var(--complex-border);
+    backdrop-filter: blur(12px);
+}
+
+.complex-page .logo {
+    color: var(--complex-blue);
+    font-size: 1.15rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.complex-page .navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.complex-page .navbar nav a {
+    color: var(--complex-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.complex-page .navbar nav a:hover,
+.complex-page .navbar nav a.active {
+    color: var(--complex-blue);
+}
+
+.complex-page .complex-hero {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    align-items: center;
+    gap: 48px;
+    padding: 90px 9%;
+    background: linear-gradient(
+        135deg,
+        #F8F4ED 0%,
+        #F1E9DD 58%,
+        #E3EBE5 100%
+    );
+}
+
+.complex-page .complex-hero-content {
+    max-width: 650px;
+}
+
+.complex-page .complex-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--complex-blue);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.complex-page .complex-hero h1 {
+    margin: 0 0 20px;
+    font-size: clamp(2.5rem, 5vw, 4.4rem);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.complex-page .complex-hero h1 span {
+    color: var(--complex-blue);
+}
+
+.complex-page .complex-hero-content > p {
+    max-width: 560px;
+    margin-bottom: 28px;
+    color: var(--complex-muted);
+    font-size: 1.05rem;
+}
+
+.complex-page .complex-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.complex-page .complex-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border: 1px solid var(--complex-blue);
+    border-radius: 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.complex-page .complex-btn:hover {
+    transform: translateY(-2px);
+}
+
+.complex-page .complex-btn.primary {
+    background: var(--complex-blue);
+    color: white;
+}
+
+.complex-page .complex-btn.primary:hover {
+    background: #527B9C;
+}
+
+.complex-page .complex-btn.secondary {
+    background: transparent;
+    color: var(--complex-blue);
+}
+
+.complex-page .complex-btn.secondary:hover {
+    background: #E8EDF0;
+}
+
+.complex-page .complex-hero-formula {
+    padding: 38px;
+    border: 1px solid rgba(106, 142, 174, 0.18);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 18px 45px rgba(52, 70, 80, 0.08);
+    text-align: center;
+}
+
+.complex-page .formula-caption {
+    color: var(--complex-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.complex-page .main-formula {
+    margin: 18px 0;
+    color: var(--complex-blue);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+}
+
+.complex-page .formula-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: var(--complex-border);
+}
+
+.complex-page .complex-hero-formula p {
+    margin: 7px 0;
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-section {
+    padding: 75px 9%;
+    scroll-margin-top: 90px;
+}
+
+.complex-page .complex-section-heading {
+    max-width: 680px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.complex-page .complex-section-heading h2,
+.complex-page .lesson-section h2,
+.complex-page .complex-summary h2,
+.complex-page .complex-finish h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.3;
+}
+
+.complex-page .complex-section-heading p {
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-goal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.complex-page .complex-goal-card {
+    padding: 25px 22px;
+    border: 1px solid var(--complex-border);
+    border-radius: 18px;
+    background: white;
+}
+
+.complex-page .complex-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #E7EFEB;
+    color: #426B60;
+    font-weight: 800;
+}
+
+.complex-page .complex-goal-card h3,
+.complex-page .complex-operation-card h3 {
+    margin: 0 0 9px;
+    font-size: 1.03rem;
+}
+
+.complex-page .complex-goal-card p,
+.complex-page .complex-operation-card p {
+    margin: 0 0 9px;
+    color: var(--complex-muted);
+    font-size: 0.9rem;
+}
+
+.complex-page #materi-kompleks {
+    background: #F0EBE2;
+}
+
+.complex-page .complex-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.complex-page .complex-topic-card {
+    display: grid;
+    grid-template-columns: 42px 1fr 20px;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--complex-border);
+    border-radius: 16px;
+    background: white;
+    color: var(--complex-dark);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.complex-page .complex-topic-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(52, 70, 80, 0.07);
+}
+
+.complex-page .complex-topic-card > span {
+    color: var(--complex-blue);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.complex-page .complex-topic-card h3 {
+    margin: 0 0 5px;
+    font-size: 1rem;
+}
+
+.complex-page .complex-topic-card p {
+    margin: 0;
+    color: var(--complex-muted);
+    font-size: 0.84rem;
+}
+
+.complex-page .complex-topic-card b {
+    color: var(--complex-blue);
+}
+
+.complex-page .lesson-section {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.complex-page .lesson-number {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: #E5ECE8;
+    color: #426B60;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.complex-page .lesson-section > p {
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-equation {
+    margin: 22px 0;
+    padding: 22px 18px;
+    overflow-wrap: anywhere;
+    border: 1px solid #D9E3E8;
+    border-radius: 14px;
+    background: #EDF2F5;
+    color: #426B60;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+.complex-page .small-equation {
+    padding: 14px 12px;
+    font-size: 1rem;
+}
+
+.complex-page .complex-definition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.complex-page .complex-definition-grid > div {
+    padding: 22px;
+    border-left: 4px solid var(--complex-sage);
+    border-radius: 10px;
+    background: #F0F3EF;
+}
+
+.complex-page .complex-definition-grid h3 {
+    margin: 0 0 8px;
+}
+
+.complex-page .complex-definition-grid p {
+    margin: 5px 0;
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-note {
+    margin: 25px 0;
+    padding: 20px 24px;
+    border-left: 4px solid var(--complex-blue);
+    border-radius: 10px;
+    background: #EEF2F5;
+}
+
+.complex-page .complex-note strong {
+    color: var(--complex-blue);
+}
+
+.complex-page .complex-note p {
+    margin: 6px 0;
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-example {
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid var(--complex-border);
+    border-radius: 16px;
+    background: white;
+}
+
+.complex-page .complex-example h3 {
+    margin-top: 0;
+}
+
+.complex-page .complex-example > p {
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-reveal-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--complex-blue);
+    border-radius: 9px;
+    background: white;
+    color: var(--complex-blue);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.complex-page .complex-reveal-btn:hover {
+    background: #EDF2F5;
+}
+
+.complex-page .complex-answer {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid var(--complex-border);
+}
+
+.complex-page .complex-answer p {
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-operation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.complex-page .complex-operation-card {
+    padding: 24px;
+    border: 1px solid var(--complex-border);
+    border-radius: 16px;
+    background: white;
+}
+
+.complex-page .complex-operation-card strong {
+    color: #426B60;
+}
+
+.complex-page .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+.complex-page .fraction span:first-child {
+    width: 100%;
+    padding: 0 10px 5px;
+    border-bottom: 1px solid currentColor;
+}
+
+.complex-page .fraction span:last-child {
+    padding-top: 4px;
+}
+
+.complex-page .complex-visualizer {
+    margin: 32px 0;
+    padding: 28px;
+    border: 1px solid var(--complex-border);
+    border-radius: 20px;
+    background: white;
+}
+
+.complex-page .visualizer-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.complex-page .visualizer-heading h3 {
+    margin: 0 0 6px;
+}
+
+.complex-page .visualizer-heading p {
+    margin: 0;
+    color: var(--complex-muted);
+    font-size: 0.9rem;
+}
+
+.complex-page .visualizer-tag {
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #E5ECE8;
+    color: #426B60;
+    font-size: 0.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.complex-page .complex-slider-control {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.complex-page .complex-slider-control label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.complex-page .complex-slider-control input {
+    width: 100%;
+    accent-color: var(--complex-blue);
+    cursor: pointer;
+}
+
+.complex-page .complex-slider-control output {
+    color: var(--complex-blue);
+    font-weight: 800;
+    text-align: center;
+}
+
+.complex-page .complex-plane-wrap {
+    width: min(100%, 420px);
+    margin: 25px auto;
+}
+
+.complex-page #complexPlane {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--complex-border);
+    border-radius: 14px;
+    background: #FFFEFC;
+}
+
+.complex-page .complex-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.complex-page .complex-result-grid > div {
+    min-width: 0;
+    padding: 16px 12px;
+    border-radius: 12px;
+    background: #F0F3EF;
+    text-align: center;
+}
+
+.complex-page .complex-result-grid span,
+.complex-page .complex-result-grid strong {
+    display: block;
+}
+
+.complex-page .complex-result-grid span {
+    margin-bottom: 7px;
+    color: var(--complex-muted);
+    font-size: 0.78rem;
+}
+
+.complex-page .complex-result-grid strong {
+    overflow-wrap: anywhere;
+    color: #426B60;
+    font-size: 0.95rem;
+}
+
+.complex-page .complex-small-note {
+    margin-bottom: 0;
+    color: var(--complex-muted);
+    font-size: 0.8rem;
+}
+
+.complex-page .complex-summary {
+    background: #F0EBE2;
+}
+
+.complex-page .complex-summary-list {
+    max-width: 850px;
+    margin: 28px auto 0;
+}
+
+.complex-page .complex-summary-list > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--complex-beige);
+}
+
+.complex-page .complex-summary-list > div:last-child {
+    border-bottom: 0;
+}
+
+.complex-page .complex-summary-list span {
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-summary-list strong {
+    color: #426B60;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    text-align: right;
+}
+
+.complex-page .quiz-section {
+    background: #F8F4ED;
+}
+
+.complex-page .complex-question {
+    max-width: 850px;
+    margin: 0 auto 18px;
+    padding: 24px;
+    border: 1px solid var(--complex-border);
+    border-radius: 15px;
+    background: white;
+}
+
+.complex-page .complex-question legend {
+    padding: 0 5px;
+    font-weight: 700;
+}
+
+.complex-page .complex-question label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #E9E4DC;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.complex-page .complex-question label:hover {
+    background: #F0F3EF;
+}
+
+.complex-page .complex-question input {
+    accent-color: var(--complex-blue);
+}
+
+.complex-page .question-feedback {
+    margin-bottom: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.complex-page .question-feedback:empty {
+    display: none;
+}
+
+.complex-page .question-feedback.correct {
+    color: #347456;
+}
+
+.complex-page .question-feedback.incorrect {
+    color: #B44848;
+}
+
+.complex-page .question-feedback.unanswered {
+    color: #9A7335;
+}
+
+.complex-page #complexQuiz > .complex-btn {
+    margin: 8px 8px 0 0;
+}
+
+.complex-page .complex-quiz-result {
+    max-width: 850px;
+    margin: 24px auto 0;
+    color: var(--complex-blue);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.complex-page .complex-finish {
+    padding: 70px 9%;
+    background: #E7EFEB;
+    text-align: center;
+}
+
+.complex-page .complex-finish > p {
+    max-width: 620px;
+    margin: 0 auto 25px;
+    color: var(--complex-muted);
+}
+
+.complex-page .complex-footer {
+    padding: 35px 7%;
+    border-top: 1px solid var(--complex-border);
+    background: #F0EBE2;
+    text-align: center;
+}
+
+.complex-page .complex-footer p {
+    margin: 6px 0;
+    color: var(--complex-muted);
+    font-size: 0.85rem;
+}
+
+.complex-page .complex-footer .logo {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 1000px) {
+    .complex-page .navbar {
+        padding: 15px 4%;
+    }
+
+    .complex-page .navbar nav {
+        gap: 14px;
+    }
+
+    .complex-page .complex-hero,
+    .complex-page .complex-section,
+    .complex-page .complex-finish {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .complex-page .complex-goal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .complex-page .navbar {
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .complex-page .navbar nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    .complex-page .navbar nav a {
+        font-size: 0.82rem;
+    }
+
+    .complex-page .complex-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .complex-page .complex-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .complex-page .complex-hero-formula {
+        padding: 26px;
+    }
+
+    .complex-page .complex-section,
+    .complex-page .complex-finish {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .complex-page .complex-topic-grid,
+    .complex-page .complex-operation-grid,
+    .complex-page .complex-definition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .complex-page .complex-topic-card {
+        gap: 10px;
+        padding: 18px 14px;
+    }
+
+    .complex-page .complex-visualizer {
+        padding: 18px 14px;
+    }
+
+    .complex-page .visualizer-heading {
+        flex-direction: column;
+    }
+
+    .complex-page .complex-slider-control {
+        grid-template-columns: 1fr 35px;
+        gap: 8px 12px;
+    }
+
+    .complex-page .complex-slider-control label {
+        grid-column: 1 / -1;
+    }
+
+    .complex-page .complex-slider-control input {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .complex-page .complex-slider-control output {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .complex-page .complex-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .complex-page .complex-result-grid > div {
+        text-align: left;
+    }
+
+    .complex-page .complex-summary-list > div {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+        padding: 15px 5px;
+    }
+
+    .complex-page .complex-summary-list strong {
+        text-align: left;
+    }
+
+    .complex-page .complex-question {
+        padding: 18px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .complex-page *,
+    .complex-page *::before,
+    .complex-page *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* ===== INTEGRAL CAUCHY ===== */
+.cauchy-page {
+    --cauchy-accent: #4d62d8;
+    --cauchy-soft: #eef0ff;
+    --cauchy-text: #242b43;
+    --cauchy-muted: #6d7488;
+}
+
+.cauchy-hero {
+    padding: 85px 8%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 48px;
+    background: linear-gradient(135deg, #f4f2ff, #edf6ff);
+}
+
+.cauchy-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.12;
+    margin: 18px 0;
+    color: var(--cauchy-text);
+}
+
+.cauchy-hero h1 span {
+    color: var(--cauchy-accent);
+}
+
+.cauchy-hero p,
+.cauchy-section > p,
+.cauchy-example > p {
+    line-height: 1.85;
+    color: var(--cauchy-muted);
+}
+
+.cauchy-tag {
+    color: var(--cauchy-accent);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.cauchy-formula-card,
+.cauchy-card,
+.cauchy-example {
+    background: #fff;
+    border: 1px solid #e8eaf4;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(37, 48, 92, 0.05);
+}
+
+.cauchy-formula-card {
+    text-align: center;
+    padding: 42px 28px;
+}
+
+.cauchy-formula-card > span {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: var(--cauchy-muted);
+    font-weight: 700;
+}
+
+.cauchy-formula {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--cauchy-accent);
+    margin: 25px 0;
+}
+
+.cauchy-section {
+    padding: 70px 8%;
+    scroll-margin-top: 90px;
+}
+
+.cauchy-section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin: 15px 0;
+    color: var(--cauchy-text);
+}
+
+.cauchy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.cauchy-card h3,
+.cauchy-example h3 {
+    color: var(--cauchy-text);
+    margin-top: 0;
+}
+
+.cauchy-card p {
+    color: var(--cauchy-muted);
+    line-height: 1.8;
+}
+
+.cauchy-note {
+    padding: 24px;
+    background: var(--cauchy-soft);
+    border-radius: 16px;
+    margin-top: 25px;
+    line-height: 1.8;
+    color: var(--cauchy-text);
+}
+
+.cauchy-note strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cauchy-accent);
+}
+
+.cauchy-equation {
+    padding: 23px;
+    margin: 22px 0;
+    background: #f7f8ff;
+    border: 1px solid #e4e7ff;
+    border-radius: 14px;
+    text-align: center;
+    color: #3549b6;
+    font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.cauchy-example {
+    margin-top: 25px;
+}
+
+.cauchy-btn,
+.cauchy-toggle {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid var(--cauchy-accent);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cauchy-btn {
+    background: var(--cauchy-accent);
+    color: #fff;
+}
+
+.cauchy-toggle {
+    background: #fff;
+    color: var(--cauchy-accent);
+}
+
+.cauchy-btn:hover,
+.cauchy-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(77, 98, 216, 0.16);
+}
+
+.cauchy-answer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid #e8eaf4;
+    line-height: 1.85;
+    color: var(--cauchy-muted);
+}
+
+.cauchy-answer[hidden] {
+    display: none;
+}
+
+.cauchy-question {
+    border: 1px solid #e8eaf4;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 18px 0;
+}
+
+.cauchy-question legend {
+    padding: 0 6px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--cauchy-text);
+}
+
+.cauchy-question label {
+    display: block;
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--cauchy-muted);
+}
+
+.cauchy-question input {
+    margin-right: 8px;
+    accent-color: var(--cauchy-accent);
+}
+
+#cauchyResult {
+    font-weight: 700;
+    color: var(--cauchy-accent);
+    margin-top: 20px;
+}
+
+.cauchy-finish {
+    padding: 65px 8%;
+    text-align: center;
+    background: #f4f2ff;
+}
+
+.cauchy-finish h2 {
+    color: var(--cauchy-text);
+}
+
+.cauchy-finish p {
+    max-width: 650px;
+    margin: 16px auto 25px;
+    color: var(--cauchy-muted);
+    line-height: 1.8;
+}
+
+.cauchy-footer {
+    padding: 30px 8%;
+    text-align: center;
+}
+
+.cauchy-footer p {
+    color: var(--cauchy-muted);
+}
+
+@media (max-width: 800px) {
+    .cauchy-hero {
+        grid-template-columns: 1fr;
+        padding: 55px 6%;
+    }
+
+    .cauchy-section {
+        padding: 50px 6%;
+    }
+
+    .cauchy-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== SIMULASI INTERAKTIF ===== */
+
+.simulation-section {
+    padding-top: 20px;
+}
+
+.simulation-intro {
+    max-width: 760px;
+    margin-bottom: 28px;
+}
+
+.simulation-intro h2,
+.explanation-card h2 {
+    margin-bottom: 12px;
+}
+
+.simulation-intro > p:last-child,
+.explanation-card > p:not(.eyebrow) {
+    line-height: 1.8;
+}
+
+.simulation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.simulation-panel,
+.simulation-controls,
+.explanation-card {
+    min-width: 0;
+    padding: 24px;
+}
+
+.simulation-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.simulation-card-heading h3,
+.simulation-controls h3 {
+    margin: 4px 0;
+}
+
+.simulation-tag {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #E4ECE6;
+    color: #496B5C;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.complex-chart-wrap {
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #F8F4ED;
+}
+
+#complexCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.chart-caption {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #68736E;
+}
+
+.control-description {
+    margin: 10px 0 26px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.control-group {
+    margin-bottom: 28px;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.control-label label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.control-label output {
+    min-width: 42px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #E7EDF2;
+    color: #496D8A;
+    text-align: center;
+    font-weight: 700;
+}
+
+.control-group input[type="range"] {
+    display: block;
+    width: 100%;
+    accent-color: #6A8EAE;
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #7B827F;
+}
+
+.complex-result {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px;
+    margin-top: 8px;
+    border-radius: 14px;
+    background: #F0F3EF;
+}
+
+.complex-result span,
+.result-item span {
+    font-size: 12px;
+    color: #65716B;
+}
+
+.complex-result strong {
+    font-size: 23px;
+    color: #496D8A;
+    overflow-wrap: anywhere;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 15px 12px;
+    border: 1px solid #E2E7E2;
+    border-radius: 12px;
+}
+
+.result-item strong {
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.simulation-reset {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px 16px;
+    border: 1px solid #6A8EAE;
+    border-radius: 10px;
+    background: transparent;
+    color: #496D8A;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.simulation-reset:hover {
+    background: #6A8EAE;
+    color: #FFFFFF;
+}
+
+.explanation-card {
+    margin-top: 8px;
+}
+
+.formula-box {
+    padding: 18px;
+    margin-top: 16px;
+    border-left: 4px solid #9EBBAF;
+    border-radius: 8px;
+    background: #F8F4ED;
+}
+
+.formula-box h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.formula-box p {
+    margin: 7px 0;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.formula-note {
+    font-size: 13px;
+}
+
+.simulation-note {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #EAF0EC;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Tampilan tablet dan HP */
+
+@media (max-width: 900px) {
+    .simulation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .complex-chart-wrap {
+        height: 330px;
+    }
+}
+
+@media (max-width: 520px) {
+    .simulation-panel,
+    .simulation-controls,
+    .explanation-card {
+        padding: 18px;
+    }
+
+    .complex-chart-wrap {
+        height: 280px;
+    }
+
+    .simulation-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .complex-result strong {
+        font-size: 20px;
+    }
+
+    .result-grid {
+        gap: 8px;
+    }
+}
+
+/* =====================================
+   KATALOG DAN SECTION SIMULASI
+   ===================================== */
+
+.simulation-menu {
+    padding-top: 20px;
+}
+
+.simulation-intro {
+    max-width: 720px;
+    margin-bottom: 26px;
+}
+
+.simulation-intro h2 {
+    margin: 8px 0 12px;
+}
+
+.simulation-intro > p:last-child {
+    line-height: 1.8;
+}
+
+.simulation-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.simulation-topic {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #E2E7E2;
+    border-radius: 16px;
+    background: #FFFFFF;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.simulation-topic:hover {
+    transform: translateY(-3px);
+    border-color: #9EBBAF;
+    box-shadow: 0 8px 24px rgba(65, 86, 75, 0.08);
+}
+
+.topic-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #E8EEF2;
+    color: #496D8A;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.topic-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.topic-content strong {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.topic-content small {
+    color: #748078;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.topic-arrow {
+    flex-shrink: 0;
+    color: #6A8EAE;
+    font-size: 20px;
+}
+
+.simulation-detail {
+    padding-top: 36px;
+    scroll-margin-top: 90px;
+}
+
+.simulation-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.simulation-section-heading .topic-number {
+    width: 52px;
+    height: 52px;
+    font-size: 16px;
+}
+
+.simulation-section-heading h2 {
+    margin: 5px 0 0;
+    line-height: 1.4;
+}
+
+.simulation-description {
+    max-width: 800px;
+    margin: 0 0 24px;
+    line-height: 1.8;
+    color: #68736E;
+}
+
+.simulation-detail .simulation-layout {
+    margin-bottom: 24px;
+}
+
+.simulation-detail .explanation-card {
+    margin-top: 24px;
+}
+
+.simulation-detail .card {
+    min-width: 0;
+}
+
+.simulation-detail .complex-chart-wrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.simulation-detail .control-group input[type="range"] {
+    accent-color: #6A8EAE;
+}
+
+.simulation-detail .formula-box h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.simulation-detail .simulation-note {
+    line-height: 1.8;
+}
+
+/* Responsif untuk tablet dan HP */
+
+@media (max-width: 760px) {
+    .simulation-topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .simulation-detail {
+        padding-top: 26px;
+    }
+
+    .simulation-section-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .simulation-section-heading .topic-number {
+        width: 42px;
+        height: 42px;
+    }
+
+    .simulation-section-heading h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .simulation-topic {
+        padding: 15px;
+        gap: 11px;
+    }
+
+    .topic-content strong {
+        font-size: 13px;
+    }
+
+    .topic-content small {
+        font-size: 11px;
+    }
+
+    .simulation-detail .complex-chart-wrap {
+        height: 260px;
+    }
+}
+
+/* PERBAIKAN UKURAN GRAFIK SIMULASI */
+.simulation-panel,
+.simulation-detail,
+.simulation-detail .card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.simulation-panel canvas,
+.simulation-detail canvas {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: 320px;
+    box-sizing: border-box;
+}
+
+.complex-chart-wrap,
+.simulation-detail .chart-wrap,
+.simulation-detail .canvas-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .simulation-panel canvas,
+    .simulation-detail canvas {
+        height: 260px;
+    }
+}
+
+/* Ukuran grafik yang responsif */
+canvas {
+    display: block;
+    width: 100%;
+    height: 320px;
+    max-width: 100%;
+}
+
+.simulation-panel,
+.simulation-detail,
+.simulation-detail .card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.simulation-panel canvas,
+.simulation-detail canvas {
+    width: 100%;
+    height: 320px;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .simulation-panel canvas,
+    .simulation-detail canvas {
+        height: 260px;
+    }
+}

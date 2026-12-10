@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Media pembelajaran Fisika Matematika 2 tentang bilangan kompleks, operasi, modulus, bentuk polar, dan teorema De Moivre.">
+    <title>Bilangan Kompleks | PhyMath Learn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="complex-page">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="materi.html" class="active">Materi</a>
+            <a href="simulasi.html">Simulasi</a>
+            <a href="tutorial.html">Tutorial</a>
+            <a href="tentang.html">Tentang</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="complex-hero">
+            <div class="complex-hero-content">
+                <span class="complex-label">FISIKA MATEMATIKA 2</span>
+                <h1>Bilangan <span>Kompleks</span></h1>
+                <p>
+                    Kenali konsep bilangan kompleks, pahami rumusnya,
+                    dan pelajari penyelesaian soal melalui contoh
+                    dan latihan interaktif.
+                </p>
+
+                <div class="complex-hero-actions">
+                    <a href="#materi-kompleks" class="complex-btn primary">
+                        Mulai Belajar →
+                    </a>
+                    <a href="#latihan-kompleks" class="complex-btn secondary">
+                        Coba Latihan
+                    </a>
+                </div>
+            </div>
+
+            <div class="complex-hero-formula">
+                <span class="formula-caption">BENTUK UMUM</span>
+                <div class="main-formula">z = a + bi</div>
+                <div class="formula-divider"></div>
+                <p>a = bagian real</p>
+                <p>b = koefisien imajiner</p>
+                <p>i² = −1</p>
+            </div>
+        </section>
+
+        <!-- TUJUAN PEMBELAJARAN -->
+        <section class="complex-section learning-goals">
+            <div class="complex-section-heading">
+                <span class="complex-label">SEBELUM MEMULAI</span>
+                <h2>Tujuan Pembelajaran</h2>
+                <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+            </div>
+
+            <div class="complex-goal-grid">
+                <article class="complex-goal-card">
+                    <span class="complex-icon">01</span>
+                    <h3>Memahami Konsep</h3>
+                    <p>Mengidentifikasi bagian real dan imajiner suatu bilangan kompleks.</p>
+                </article>
+
+                <article class="complex-goal-card">
+                    <span class="complex-icon">02</span>
+                    <h3>Menghitung Operasi</h3>
+                    <p>Menyelesaikan penjumlahan, pengurangan, perkalian, dan pembagian.</p>
+                </article>
+
+                <article class="complex-goal-card">
+                    <span class="complex-icon">03</span>
+                    <h3>Memahami Representasi</h3>
+                    <p>Menentukan konjugat, modulus, argumen, dan bentuk polar.</p>
+                </article>
+
+                <article class="complex-goal-card">
+                    <span class="complex-icon">04</span>
+                    <h3>Menerapkan Rumus</h3>
+                    <p>Menggunakan bentuk eksponensial dan Teorema De Moivre.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- DAFTAR ISI -->
+        <section class="complex-section" id="materi-kompleks">
+            <div class="complex-section-heading">
+                <span class="complex-label">PETA MATERI</span>
+                <h2>Jelajahi Materi</h2>
+                <p>Pilih subbab untuk langsung menuju pembahasannya.</p>
+            </div>
+
+            <div class="complex-topic-grid">
+                <a href="#konsep" class="complex-topic-card">
+                    <span>01</span>
+                    <div>
+                        <h3>Konsep Dasar</h3>
+                        <p>Bentuk umum dan bagian bilangan kompleks.</p>
+                    </div>
+                    <b>↗</b>
+                </a>
+
+                <a href="#operasi" class="complex-topic-card">
+                    <span>02</span>
+                    <div>
+                        <h3>Operasi Bilangan Kompleks</h3>
+                        <p>Penjumlahan, pengurangan, perkalian, pembagian.</p>
+                    </div>
+                    <b>↗</b>
+                </a>
+
+                <a href="#konjugat" class="complex-topic-card">
+                    <span>03</span>
+                    <div>
+                        <h3>Konjugat</h3>
+                        <p>Mengenali pasangan konjugat kompleks.</p>
+                    </div>
+                    <b>↗</b>
+                </a>
+
+                <a href="#modulus" class="complex-topic-card">
+                    <span>04</span>
+                    <div>
+                        <h3>Modulus dan Argumen</h3>
+                        <p>Menghitung besar dan sudut bilangan kompleks.</p>
+                    </div>
+                    <b>↗</b>
+                </a>
+
+                <a href="#polar" class="complex-topic-card">
+                    <span>05</span>
+                    <div>
+                        <h3>Bentuk Polar</h3>
+                        <p>Representasi menggunakan modulus dan sudut.</p>
+                    </div>
+                    <b>↗</b>
+                </a>
+
+                <a href="#de-moivre" class="complex-topic-card">
+                    <span>06</span>
+                    <div>
+                        <h3>Teorema De Moivre</h3>
+                        <p>Menghitung pangkat bilangan kompleks.</p>
+                    </div>
+                    <b>↗</b>
+                </a>
+            </div>
+        </section>
+
+        <!-- MATERI 1 -->
+        <section class="complex-section lesson-section" id="konsep">
+            <div class="lesson-number">MATERI 01</div>
+            <h2>Konsep Dasar Bilangan Kompleks</h2>
+
+            <p>
+                Bilangan kompleks adalah bilangan yang dapat dinyatakan
+                dalam bentuk umum:
+            </p>
+
+            <div class="complex-equation">z = a + bi</div>
+
+            <div class="complex-definition-grid">
+                <div>
+                    <h3>Bagian real</h3>
+                    <p><strong>Re(z) = a</strong></p>
+                    <p>Bagian yang tidak memuat satuan imajiner i.</p>
+                </div>
+                <div>
+                    <h3>Bagian imajiner</h3>
+                    <p><strong>Im(z) = b</strong></p>
+                    <p>Koefisien dari satuan imajiner i.</p>
+                </div>
+            </div>
+
+            <div class="complex-note">
+                <strong>Ingat!</strong>
+                <p>Dalam bilangan kompleks, satuan imajiner memenuhi i² = −1.</p>
+                <p>Contoh: jika z = 3 + 2i, maka Re(z) = 3 dan Im(z) = 2.</p>
+            </div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 1</h3>
+                <p>Diketahui z = 5 − 4i. Tentukan bagian real dan imajinernya!</p>
+                <button class="complex-reveal-btn" data-target="answer1"
+                    aria-expanded="false">Lihat Pembahasan</button>
+                <div class="complex-answer" id="answer1" hidden>
+                    <p>Bentuk umum: z = a + bi.</p>
+                    <p>Dengan membandingkan z = 5 − 4i, diperoleh:</p>
+                    <div class="complex-equation small-equation">
+                        Re(z) = 5
+                    </div>
+                    <div class="complex-equation small-equation">
+                        Im(z) = −4
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERI 2 -->
+        <section class="complex-section lesson-section" id="operasi">
+            <div class="lesson-number">MATERI 02</div>
+            <h2>Operasi Bilangan Kompleks</h2>
+
+            <p>
+                Misalkan z₁ = a + bi dan z₂ = c + di.
+                Operasi dilakukan dengan menggabungkan bagian real
+                dan bagian imajiner sesuai aturan aljabar.
+            </p>
+
+            <div class="complex-operation-grid">
+                <article class="complex-operation-card">
+                    <h3>1. Penjumlahan</h3>
+                    <div class="complex-equation small-equation">
+                        z₁ + z₂ = (a+c) + (b+d)i
+                    </div>
+                    <p>Contoh: (2 + 3i) + (4 − i)</p>
+                    <p>= (2 + 4) + (3 − 1)i</p>
+                    <strong>= 6 + 2i</strong>
+                </article>
+
+                <article class="complex-operation-card">
+                    <h3>2. Pengurangan</h3>
+                    <div class="complex-equation small-equation">
+                        z₁ − z₂ = (a−c) + (b−d)i
+                    </div>
+                    <p>Contoh: (5 + 4i) − (2 + i)</p>
+                    <p>= (5 − 2) + (4 − 1)i</p>
+                    <strong>= 3 + 3i</strong>
+                </article>
+
+                <article class="complex-operation-card">
+                    <h3>3. Perkalian</h3>
+                    <div class="complex-equation small-equation">
+                        z₁z₂ = (ac−bd) + (ad+bc)i
+                    </div>
+                    <p>Contoh: (2 + i)(3 + 2i)</p>
+                    <p>= 6 + 4i + 3i + 2i²</p>
+                    <p>= 6 + 7i − 2</p>
+                    <strong>= 4 + 7i</strong>
+                </article>
+
+                <article class="complex-operation-card">
+                    <h3>4. Pembagian</h3>
+                    <div class="complex-equation small-equation">
+                        <span class="fraction">
+                            <span>z₁</span>
+                            <span>z₂</span>
+                        </span>
+                        dengan z₂ ≠ 0
+                    </div>
+                    <p>Kalikan pembilang dan penyebut dengan konjugat penyebut.</p>
+                    <p>Contoh: (3 + i)/(1 − i)</p>
+                    <p>= ((3 + i)(1 + i))/((1 − i)(1 + i))</p>
+                    <strong>= (2 + 4i)/2 = 1 + 2i</strong>
+                </article>
+            </div>
+
+            <div class="complex-note">
+                <strong>Tips mengerjakan soal</strong>
+                <p>
+                    Untuk perkalian, jangan lupa i² = −1. Untuk pembagian,
+                    gunakan konjugat penyebut agar penyebut menjadi bilangan real.
+                </p>
+            </div>
+        </section>
+
+        <!-- MATERI 3 -->
+        <section class="complex-section lesson-section" id="konjugat">
+            <div class="lesson-number">MATERI 03</div>
+            <h2>Konjugat Bilangan Kompleks</h2>
+
+            <p>
+                Jika z = a + bi, konjugatnya ditulis z̄ dan didefinisikan
+                dengan mengubah tanda bagian imajiner.
+            </p>
+
+            <div class="complex-equation">z = a + bi &nbsp; → &nbsp; z̄ = a − bi</div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 2</h3>
+                <p>Tentukan konjugat dari z = 3 − 2i!</p>
+                <button class="complex-reveal-btn" data-target="answer2"
+                    aria-expanded="false">Lihat Pembahasan</button>
+                <div class="complex-answer" id="answer2" hidden>
+                    <p>Bilangan awal: z = 3 − 2i.</p>
+                    <p>Tanda bagian imajiner diubah menjadi positif.</p>
+                    <div class="complex-equation">z̄ = 3 + 2i</div>
+                </div>
+            </div>
+
+            <div class="complex-note">
+                <strong>Sifat penting</strong>
+                <p>(a + bi)(a − bi) = a² + b².</p>
+                <p>Hasil perkalian bilangan kompleks dengan konjugatnya selalu real dan tidak negatif.</p>
+            </div>
+        </section>
+
+        <!-- MATERI 4 -->
+        <section class="complex-section lesson-section" id="modulus">
+            <div class="lesson-number">MATERI 04</div>
+            <h2>Modulus dan Argumen</h2>
+
+            <p>
+                Bilangan kompleks z = a + bi dapat direpresentasikan
+                sebagai titik (a, b) pada bidang kompleks.
+            </p>
+
+            <div class="complex-equation">|z| = √(a² + b²)</div>
+
+            <p>
+                Modulus adalah jarak titik (a, b) ke titik asal (0, 0).
+                Argumen adalah sudut yang dibentuk oleh garis dari titik
+                asal ke titik z terhadap sumbu real positif.
+            </p>
+
+            <div class="complex-visualizer">
+                <div class="visualizer-heading">
+                    <div>
+                        <h3>Eksplorasi Bidang Kompleks</h3>
+                        <p>Geser nilai a dan b untuk melihat perubahan titik.</p>
+                    </div>
+                    <span class="visualizer-tag">INTERAKTIF</span>
+                </div>
+
+                <div class="complex-slider-control">
+                    <label for="realValue">Bagian real (a)</label>
+                    <input id="realValue" type="range" min="-5" max="5"
+                        step="1" value="3">
+                    <output id="realOutput" for="realValue">3</output>
+                </div>
+
+                <div class="complex-slider-control">
+                    <label for="imagValue">Koefisien imajiner (b)</label>
+                    <input id="imagValue" type="range" min="-5" max="5"
+                        step="1" value="2">
+                    <output id="imagOutput" for="imagValue">2</output>
+                </div>
+
+                <div class="complex-plane-wrap">
+                    <svg id="complexPlane" viewBox="0 0 320 320"
+                        role="img" aria-label="Bidang kompleks interaktif dengan titik a dan b">
+                        <defs>
+                            <pattern id="complexGrid" x="20" y="20"
+                                width="28" height="28" patternUnits="userSpaceOnUse">
+                                <path d="M 28 0 L 0 0 0 28" fill="none"
+                                    stroke="#D4C9B7" stroke-width="0.7"/>
+                            </pattern>
+                        </defs>
+                        <rect x="20" y="20" width="280" height="280"
+                            fill="url(#complexGrid)"/>
+                        <line x1="20" y1="160" x2="300" y2="160"
+                            stroke="#6A8EAE" stroke-width="1.5"/>
+                        <line x1="160" y1="20" x2="160" y2="300"
+                            stroke="#6A8EAE" stroke-width="1.5"/>
+                        <path id="complexVector" d="M 160 160 L 244 104"
+                            stroke="#6A8EAE" stroke-width="2.5"/>
+                        <circle cx="160" cy="160" r="3" fill="#6A8EAE"/>
+                        <circle id="complexPoint" cx="244" cy="104" r="6"
+                            fill="#9EBBAF" stroke="#426B60" stroke-width="2"/>
+                        <text x="286" y="151" fill="#426B60" font-size="11">Re</text>
+                        <text x="169" y="32" fill="#426B60" font-size="11">Im</text>
+                        <text id="complexPointLabel" x="251" y="97"
+                            fill="#426B60" font-size="12" font-weight="bold">(3, 2)</text>
+                    </svg>
+                </div>
+
+                <div class="complex-result-grid">
+                    <div>
+                        <span>Bentuk kompleks</span>
+                        <strong id="complexZ">z = 3 + 2i</strong>
+                    </div>
+                    <div>
+                        <span>Modulus</span>
+                        <strong id="complexModulus">|z| = √13 ≈ 3,61</strong>
+                    </div>
+                    <div>
+                        <span>Argumen utama</span>
+                        <strong id="complexArgument">θ ≈ 33,69°</strong>
+                    </div>
+                </div>
+                <p class="complex-small-note">
+                    Argumen ditampilkan dalam derajat pada rentang −180° hingga 180°.
+                    Untuk z = 0, argumen tidak terdefinisi.
+                </p>
+            </div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 3</h3>
+                <p>Tentukan modulus z = 3 + 4i!</p>
+                <button class="complex-reveal-btn" data-target="answer3"
+                    aria-expanded="false">Lihat Pembahasan</button>
+                <div class="complex-answer" id="answer3" hidden>
+                    <p>Gunakan rumus modulus:</p>
+                    <div class="complex-equation">|z| = √(3² + 4²)</div>
+                    <div class="complex-equation">|z| = √(9 + 16) = √25</div>
+                    <div class="complex-equation">|z| = 5</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERI 5 -->
+        <section class="complex-section lesson-section" id="polar">
+            <div class="lesson-number">MATERI 05</div>
+            <h2>Bentuk Polar dan Eksponensial</h2>
+
+            <p>
+                Selain bentuk aljabar z = a + bi, bilangan kompleks dapat
+                dinyatakan menggunakan modulus r dan argumen θ.
+            </p>
+
+            <div class="complex-equation">
+                z = r(cos θ + i sin θ)
+            </div>
+
+            <p>Hubungan antara bentuk aljabar dan bentuk polar adalah:</p>
+
+            <div class="complex-equation">
+                a = r cos θ &nbsp; dan &nbsp; b = r sin θ
+            </div>
+
+            <p>Dengan modulus:</p>
+            <div class="complex-equation">r = √(a² + b²)</div>
+
+            <p>
+                Berdasarkan rumus Euler, bentuk polar juga dapat ditulis
+                dalam bentuk eksponensial:
+            </p>
+
+            <div class="complex-equation">z = re<sup>iθ</sup></div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 4</h3>
+                <p>Nyatakan z = 1 + i dalam bentuk polar!</p>
+                <button class="complex-reveal-btn" data-target="answer4"
+                    aria-expanded="false">Lihat Pembahasan</button>
+                <div class="complex-answer" id="answer4" hidden>
+                    <p>Langkah 1: tentukan modulus.</p>
+                    <div class="complex-equation">r = √(1² + 1²) = √2</div>
+                    <p>Langkah 2: tentukan argumen. Karena titik (1, 1) berada di kuadran I:</p>
+                    <div class="complex-equation">θ = tan⁻¹(1/1) = 45°</div>
+                    <p>Langkah 3: tuliskan bentuk polar.</p>
+                    <div class="complex-equation">
+                        z = √2(cos 45° + i sin 45°)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERI 6 -->
+        <section class="complex-section lesson-section" id="de-moivre">
+            <div class="lesson-number">MATERI 06</div>
+            <h2>Teorema De Moivre</h2>
+
+            <p>
+                Teorema De Moivre digunakan untuk menentukan pangkat
+                bilangan kompleks yang ditulis dalam bentuk polar.
+            </p>
+
+            <div class="complex-equation">
+                [r(cos θ + i sin θ)]ⁿ
+                = rⁿ(cos nθ + i sin nθ)
+            </div>
+
+            <p>
+                Artinya, modulus dipangkatkan dengan n, sedangkan argumen
+                dikalikan dengan n.
+            </p>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 5</h3>
+                <p>Tentukan (1 + i)² menggunakan bentuk polar!</p>
+                <button class="complex-reveal-btn" data-target="answer5"
+                    aria-expanded="false">Lihat Pembahasan</button>
+                <div class="complex-answer" id="answer5" hidden>
+                    <p>Dari contoh sebelumnya, 1 + i = √2(cos 45° + i sin 45°).</p>
+                    <p>Gunakan Teorema De Moivre:</p>
+                    <div class="complex-equation">
+                        (1 + i)² = (√2)²(cos 90° + i sin 90°)
+                    </div>
+                    <div class="complex-equation">
+                        = 2(0 + i)
+                    </div>
+                    <div class="complex-equation">= 2i</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RINGKASAN -->
+        <section class="complex-section complex-summary">
+            <span class="complex-label">RINGKASAN</span>
+            <h2>Rumus Penting</h2>
+
+            <div class="complex-summary-list">
+                <div><span>Bentuk aljabar</span><strong>z = a + bi</strong></div>
+                <div><span>Satuan imajiner</span><strong>i² = −1</strong></div>
+                <div><span>Konjugat</span><strong>z̄ = a − bi</strong></div>
+                <div><span>Modulus</span><strong>|z| = √(a² + b²)</strong></div>
+                <div><span>Bentuk polar</span><strong>z = r(cos θ + i sin θ)</strong></div>
+                <div><span>Bentuk eksponensial</span><strong>z = re<sup>iθ</sup></strong></div>
+                <div><span>De Moivre</span><strong>zⁿ = rⁿ(cos nθ + i sin nθ)</strong></div>
+            </div>
+        </section>
+
+        <!-- LATIHAN INTERAKTIF -->
+        <section class="complex-section quiz-section" id="latihan-kompleks">
+            <div class="complex-section-heading">
+                <span class="complex-label">UJI PEMAHAMAN</span>
+                <h2>Latihan Bilangan Kompleks</h2>
+                <p>Pilih satu jawaban pada setiap soal, lalu periksa hasilnya.</p>
+            </div>
+
+            <form id="complexQuiz">
+                <fieldset class="complex-question">
+                    <legend>1. Jika z = 4 − 3i, berapakah Re(z)?</legend>
+                    <label><input type="radio" name="q1" value="a"> −3</label>
+                    <label><input type="radio" name="q1" value="b"> 4</label>
+                    <label><input type="radio" name="q1" value="c"> 3</label>
+                    <p class="question-feedback" id="feedback1" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>2. Hasil dari (2 + i) + (3 + 4i) adalah ...</legend>
+                    <label><input type="radio" name="q2" value="a"> 5 + 5i</label>
+                    <label><input type="radio" name="q2" value="b"> 5 + 3i</label>
+                    <label><input type="radio" name="q2" value="c"> 6 + 4i</label>
+                    <p class="question-feedback" id="feedback2" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>3. Konjugat dari z = 2 + 5i adalah ...</legend>
+                    <label><input type="radio" name="q3" value="a"> −2 + 5i</label>
+                    <label><input type="radio" name="q3" value="b"> 2 − 5i</label>
+                    <label><input type="radio" name="q3" value="c"> −2 − 5i</label>
+                    <p class="question-feedback" id="feedback3" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>4. Modulus dari z = 3 + 4i adalah ...</legend>
+                    <label><input type="radio" name="q4" value="a"> 7</label>
+                    <label><input type="radio" name="q4" value="b"> 1</label>
+                    <label><input type="radio" name="q4" value="c"> 5</label>
+                    <p class="question-feedback" id="feedback4" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>5. Nilai dari (1 + i)² adalah ...</legend>
+                    <label><input type="radio" name="q5" value="a"> 2i</label>
+                    <label><input type="radio" name="q5" value="b"> 2 + i</label>
+                    <label><input type="radio" name="q5" value="c"> 1 + 2i</label>
+                    <p class="question-feedback" id="feedback5" aria-live="polite"></p>
+                </fieldset>
+
+                <button type="submit" class="complex-btn primary">
+                    Periksa Jawaban
+                </button>
+                <button type="button" id="resetQuiz" class="complex-btn secondary">
+                    Ulangi Latihan
+                </button>
+
+                <div id="quizResult" class="complex-quiz-result"
+                    role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <!-- PENUTUP -->
+        <section class="complex-finish">
+            <span class="complex-label">SELESAI BELAJAR?</span>
+            <h2>Terus Latih Pemahamanmu!</h2>
+            <p>
+                Ulangi contoh soal dan gunakan visualisasi untuk memahami
+                hubungan bilangan kompleks dengan bidang kompleks.
+            </p>
+            <a href="materi.html" class="complex-btn primary">
+                ← Kembali ke Daftar Materi
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="complex-footer">
+        <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+        <p>Media Pembelajaran Fisika Matematika 2</p>
+        <p>Belajar konsep, pahami rumus, selesaikan masalah.</p>
+    </footer>
+
+    <script>
+        // Buka dan tutup pembahasan contoh soal
+        document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+            button.addEventListener("click", () => {
+                const answer = document.getElementById(button.dataset.target);
+                const isHidden = answer.hidden;
+
+                answer.hidden = !isHidden;
+                button.setAttribute("aria-expanded", String(isHidden));
+                button.textContent = isHidden
+                    ? "Sembunyikan Pembahasan"
+                    : "Lihat Pembahasan";
+            });
+        });
+
+        // Visualisasi bidang kompleks
+        const realSlider = document.getElementById("realValue");
+        const imagSlider = document.getElementById("imagValue");
+
+        function updateComplexPlane() {
+            const a = Number(realSlider.value);
+            const b = Number(imagSlider.value);
+
+            document.getElementById("realOutput").textContent = a;
+            document.getElementById("imagOutput").textContent = b;
+
+            // Skala 28 piksel per satu satuan
+            const x = 160 + a * 28;
+            const y = 160 - b * 28;
+
+            document.getElementById("complexPoint").setAttribute("cx", x);
+            document.getElementById("complexPoint").setAttribute("cy", y);
+
+            document.getElementById("complexVector").setAttribute(
+                "d", `M 160 160 L ${x} ${y}`
+            );
+
+            const label = document.getElementById("complexPointLabel");
+            label.setAttribute("x", Math.max(22, Math.min(260, x + 8)));
+            label.setAttribute("y", Math.max(16, Math.min(294, y - 8)));
+            label.textContent = `(${a}, ${b})`;
+
+            const sign = b < 0 ? "−" : "+";
+            document.getElementById("complexZ").textContent =
+                `z = ${a} ${sign} ${Math.abs(b)}i`;
+
+            const modulus = Math.sqrt(a * a + b * b);
+            document.getElementById("complexModulus").textContent =
+                `|z| = ${modulus.toFixed(2).replace(".", ",")}`;
+
+            if (a === 0 && b === 0) {
+                document.getElementById("complexArgument").textContent =
+                    "Tidak terdefinisi";
+            } else {
+                const angle = Math.atan2(b, a) * 180 / Math.PI;
+                document.getElementById("complexArgument").textContent =
+                    `θ ≈ ${angle.toFixed(2).replace(".", ",")}°`;
+            }
+        }
+
+        realSlider.addEventListener("input", updateComplexPlane);
+        imagSlider.addEventListener("input", updateComplexPlane);
+        updateComplexPlane();
+
+        // Kunci jawaban latihan
+        const correctAnswers = {
+            q1: "b",
+            q2: "a",
+            q3: "b",
+            q4: "c",
+            q5: "a"
+        };
+
+        const explanations = {
+            q1: "Bagian real adalah koefisien tanpa i, yaitu 4.",
+            q2: "Jumlahkan bagian real dan imajiner: (2 + 3) + (1 + 4)i = 5 + 5i.",
+            q3: "Konjugat mengubah tanda bagian imajiner: 2 + 5i menjadi 2 − 5i.",
+            q4: "|z| = √(3² + 4²) = √25 = 5.",
+            q5: "(1 + i)² = 1 + 2i + i² = 1 + 2i − 1 = 2i."
+        };
+
+        document.getElementById("complexQuiz").addEventListener("submit", event => {
+            event.preventDefault();
+
+            let score = 0;
+
+            for (let i = 1; i <= 5; i++) {
+                const questionName = `q${i}`;
+                const selected = document.querySelector(
+                    `input[name="${questionName}"]:checked`
+                );
+                const feedback = document.getElementById(`feedback${i}`);
+
+                if (!selected) {
+                    feedback.textContent = "Belum dijawab.";
+                    feedback.className = "question-feedback unanswered";
+                    continue;
+                }
+
+                if (selected.value === correctAnswers[questionName]) {
+                    score++;
+                    feedback.textContent = `Benar! ${explanations[questionName]}`;
+                    feedback.className = "question-feedback correct";
+                } else {
+                    feedback.textContent = `Belum tepat. ${explanations[questionName]}`;
+                    feedback.className = "question-feedback incorrect";
+                }
+            }
+
+            const result = document.getElementById("quizResult");
+            result.textContent = `Nilai kamu: ${score} dari 5 (${score * 20}/100). ${
+                score === 5
+                    ? "Hebat! Semua jawaban benar."
+                    : score >= 3
+                        ? "Bagus! Pelajari kembali soal yang belum tepat."
+                        : "Yuk, baca kembali materi dan coba lagi."
+            }`;
+            result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        // Reset latihan
+        document.getElementById("resetQuiz").addEventListener("click", () => {
+            document.getElementById("complexQuiz").reset();
+
+            for (let i = 1; i <= 5; i++) {
+                const feedback = document.getElementById(`feedback${i}`);
+                feedback.textContent = "";
+                feedback.className = "question-feedback";
+            }
+
+            document.getElementById("quizResult").textContent = "";
+        });
+    </script>
+
+</body>
+</html>

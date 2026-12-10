@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integral Cauchy | PhyMath Learn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="complex-page">
+
+<header class="navbar">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html" class="active">Materi</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="complex-hero">
+        <div class="complex-hero-content">
+            <span class="complex-label">FISIKA MATEMATIKA 2</span>
+            <h1>Integral <span>Cauchy</span></h1>
+            <p>
+                Pelajari integral kontur, teorema integral Cauchy,
+                rumus integral Cauchy, titik singular, serta
+                penerapannya dalam menyelesaikan integral kompleks.
+            </p>
+
+            <div class="complex-hero-actions">
+                <a href="#pengantar" class="complex-btn primary">
+                    Mulai Belajar →
+                </a>
+                <a href="#latihan" class="complex-btn secondary">
+                    Latihan Soal
+                </a>
+            </div>
+        </div>
+
+        <div class="complex-hero-formula">
+            <span class="formula-caption">RUMUS UTAMA</span>
+            <div class="main-formula">
+                ∮<sub>C</sub> f(z)/(z − a) dz
+            </div>
+            <div class="formula-divider"></div>
+            <p>Rumus Integral Cauchy</p>
+            <p>Analisis Kompleks</p>
+        </div>
+    </section>
+
+    <!-- PETA MATERI -->
+    <section class="complex-section" id="pengantar">
+        <div class="complex-section-heading">
+            <span class="complex-label">PETA MATERI</span>
+            <h2>Pokok Bahasan</h2>
+            <p>
+                Pelajari konsep integral Cauchy secara bertahap,
+                mulai dari integral kontur hingga penerapan rumusnya.
+            </p>
+        </div>
+
+        <div class="complex-topic-grid">
+            <a href="#konsep" class="complex-topic-card">
+                <span>01</span>
+                <div>
+                    <h3>Konsep Integral Kontur</h3>
+                    <p>Pengertian dan bentuk integral pada bidang kompleks.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#teorema" class="complex-topic-card">
+                <span>02</span>
+                <div>
+                    <h3>Teorema Integral Cauchy</h3>
+                    <p>Syarat analitik dan integral pada kontur tertutup.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#rumus" class="complex-topic-card">
+                <span>03</span>
+                <div>
+                    <h3>Rumus Integral Cauchy</h3>
+                    <p>Menghitung integral dengan nilai fungsi di suatu titik.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#turunan" class="complex-topic-card">
+                <span>04</span>
+                <div>
+                    <h3>Turunan Fungsi</h3>
+                    <p>Rumus integral Cauchy untuk turunan ke-n.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#singular" class="complex-topic-card">
+                <span>05</span>
+                <div>
+                    <h3>Titik Singular</h3>
+                    <p>Mengidentifikasi titik tempat fungsi tidak analitik.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#contoh" class="complex-topic-card">
+                <span>06</span>
+                <div>
+                    <h3>Contoh Penyelesaian</h3>
+                    <p>Penerapan teorema dan rumus integral Cauchy.</p>
+                </div>
+                <b>↗</b>
+            </a>
+        </div>
+    </section>
+
+    <!-- KONSEP DASAR -->
+    <section class="complex-section lesson-section" id="konsep">
+        <span class="lesson-number">MATERI 01</span>
+        <h2>Pengertian Integral Kontur</h2>
+
+        <p>
+            Integral kontur adalah integral fungsi kompleks yang
+            dihitung sepanjang lintasan tertentu pada bidang kompleks.
+            Lintasan tersebut dapat berupa garis, kurva, atau kontur tertutup.
+        </p>
+
+        <div class="complex-equation">
+            ∫<sub>C</sub> f(z) dz
+        </div>
+
+        <p>
+            Jika lintasan C dinyatakan dengan parameter z(t),
+            untuk a ≤ t ≤ b, integral kontur dapat dituliskan sebagai:
+        </p>
+
+        <div class="complex-equation">
+            ∫<sub>C</sub> f(z) dz
+            = ∫<sub>a</sub><sup>b</sup> f(z(t)) z′(t) dt
+        </div>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Lintasan Terbuka</h3>
+                <p>
+                    Lintasan yang memiliki titik awal dan titik akhir
+                    berbeda.
+                </p>
+                <div class="complex-equation small-equation">
+                    z(a) ≠ z(b)
+                </div>
+            </div>
+
+            <div>
+                <h3>Lintasan Tertutup</h3>
+                <p>
+                    Lintasan yang titik awal dan titik akhirnya sama.
+                </p>
+                <div class="complex-equation small-equation">
+                    z(a) = z(b)
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Hal yang perlu diperhatikan</strong>
+            <p>
+                Nilai integral kontur bergantung pada fungsi kompleks,
+                lintasan yang digunakan, serta orientasi lintasan.
+            </p>
+        </div>
+    </section>
+
+    <!-- TEOREMA CAUCHY -->
+    <section class="complex-section lesson-section" id="teorema">
+        <span class="lesson-number">MATERI 02</span>
+        <h2>Teorema Integral Cauchy</h2>
+
+        <p>
+            Teorema integral Cauchy menyatakan bahwa integral fungsi
+            analitik pada kontur tertutup bernilai nol, apabila fungsi
+            analitik pada domain yang memuat kontur beserta daerah di dalamnya.
+        </p>
+
+        <div class="complex-equation">
+            ∮<sub>C</sub> f(z) dz = 0
+        </div>
+
+        <p>Syarat penggunaan teorema:</p>
+
+        <ol>
+            <li>Fungsi f(z) analitik pada domain yang sesuai.</li>
+            <li>Kontur C merupakan lintasan tertutup.</li>
+            <li>Fungsi analitik pada dan di dalam kontur tersebut.</li>
+        </ol>
+
+        <div class="complex-note">
+            <strong>Inti teorema</strong>
+            <p>
+                Jika semua syarat terpenuhi, integral sepanjang
+                kontur tertutup tidak perlu dihitung secara langsung
+                karena nilainya sama dengan nol.
+            </p>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 1 — Teorema Integral Cauchy</h3>
+
+            <p>Hitung integral berikut:</p>
+
+            <div class="complex-equation">
+                ∮<sub>C</sub> (z² + 2z + 1) dz
+            </div>
+
+            <p>
+                Diketahui C merupakan kontur tertutup sederhana
+                dan fungsi analitik pada daerah yang dibatasi C.
+            </p>
+
+            <button class="complex-reveal-btn"
+                data-target="teoremaAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="teoremaAnswer" hidden>
+                <p><strong>Langkah 1: Identifikasi fungsi.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = z² + 2z + 1
+                </div>
+
+                <p>
+                    Fungsi tersebut merupakan polinomial sehingga
+                    analitik di seluruh bidang kompleks.
+                </p>
+
+                <p><strong>Langkah 2: Gunakan teorema Cauchy.</strong></p>
+
+                <div class="complex-equation">
+                    ∮<sub>C</sub> f(z) dz = 0
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    <strong>0</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RUMUS INTEGRAL CAUCHY -->
+    <section class="complex-section lesson-section" id="rumus">
+        <span class="lesson-number">MATERI 03</span>
+        <h2>Rumus Integral Cauchy</h2>
+
+        <p>
+            Rumus integral Cauchy digunakan untuk menghitung integral
+            fungsi analitik yang memiliki penyebut berbentuk z − a,
+            dengan titik a berada di dalam kontur tertutup C.
+        </p>
+
+        <div class="complex-equation">
+            ∮<sub>C</sub> f(z)/(z − a) dz = 2πi f(a)
+        </div>
+
+        <p>Keterangan:</p>
+
+        <ul>
+            <li>f(z) adalah fungsi yang analitik pada dan di dalam kontur.</li>
+            <li>a adalah titik yang berada di dalam kontur C.</li>
+            <li>C berorientasi positif, yaitu berlawanan arah jarum jam.</li>
+            <li>i adalah satuan imajiner dengan i² = −1.</li>
+        </ul>
+
+        <div class="complex-note">
+            <strong>Strategi cepat</strong>
+            <p>
+                Identifikasi fungsi f(z), tentukan nilai a dari
+                penyebut z − a, kemudian substitusikan a ke dalam f(z).
+                Hasilnya dikalikan dengan 2πi.
+            </p>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 2 — Menggunakan Rumus Cauchy</h3>
+
+            <p>Tentukan nilai integral:</p>
+
+            <div class="complex-equation">
+                ∮<sub>C</sub> e<sup>z</sup>/(z − 1) dz
+            </div>
+
+            <p>
+                Kontur C adalah lingkaran berorientasi positif
+                yang mengelilingi titik z = 1.
+            </p>
+
+            <button class="complex-reveal-btn"
+                data-target="rumusAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="rumusAnswer" hidden>
+                <p><strong>Langkah 1: Tentukan fungsi dan titik a.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = e<sup>z</sup>, &nbsp; a = 1
+                </div>
+
+                <p>
+                    Fungsi eksponensial e<sup>z</sup> analitik
+                    di seluruh bidang kompleks.
+                </p>
+
+                <p><strong>Langkah 2: Terapkan rumus Cauchy.</strong></p>
+
+                <div class="complex-equation">
+                    ∮<sub>C</sub> f(z)/(z − a) dz = 2πi f(a)
+                </div>
+
+                <p><strong>Langkah 3: Substitusi a = 1.</strong></p>
+
+                <div class="complex-equation">
+                    = 2πi e<sup>1</sup>
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    <strong>2πie</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TURUNAN -->
+    <section class="complex-section lesson-section" id="turunan">
+        <span class="lesson-number">MATERI 04</span>
+        <h2>Rumus Integral Cauchy untuk Turunan</h2>
+
+        <p>
+            Rumus integral Cauchy dapat diperluas untuk menentukan
+            turunan ke-n dari suatu fungsi analitik pada titik a.
+        </p>
+
+        <div class="complex-equation">
+            ∮<sub>C</sub>
+            f(z)/(z − a)<sup>n+1</sup> dz
+            = (2πi/n!) f<sup>(n)</sup>(a)
+        </div>
+
+        <p>
+            Untuk menggunakan rumus tersebut, fungsi f(z) harus
+            analitik pada dan di dalam kontur C, dengan a berada
+            di dalam kontur dan C berorientasi positif.
+        </p>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Turunan Pertama</h3>
+                <div class="complex-equation small-equation">
+                    ∮<sub>C</sub> f(z)/(z − a)² dz
+                    = 2πi f′(a)
+                </div>
+            </div>
+
+            <div>
+                <h3>Turunan Kedua</h3>
+                <div class="complex-equation small-equation">
+                    ∮<sub>C</sub> f(z)/(z − a)³ dz
+                    = πi f″(a)
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 3 — Menentukan Turunan Fungsi</h3>
+
+            <p>Hitung integral berikut:</p>
+
+            <div class="complex-equation">
+                ∮<sub>C</sub> z²/(z − 1)² dz
+            </div>
+
+            <p>
+                Kontur C mengelilingi z = 1 dan fungsi z²
+                analitik pada dan di dalam kontur.
+            </p>
+
+            <button class="complex-reveal-btn"
+                data-target="turunanAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="turunanAnswer" hidden>
+                <p><strong>Langkah 1: Identifikasi fungsi.</strong></p>
+
+                <div class="complex-equation">
+                    f(z) = z², &nbsp; a = 1
+                </div>
+
+                <p>
+                    Penyebut memiliki pangkat dua, sehingga
+                    digunakan rumus turunan pertama.
+                </p>
+
+                <p><strong>Langkah 2: Turunkan fungsi.</strong></p>
+
+                <div class="complex-equation">
+                    f′(z) = 2z
+                </div>
+
+                <p><strong>Langkah 3: Hitung f′(1).</strong></p>
+
+                <div class="complex-equation">
+                    f′(1) = 2
+                </div>
+
+                <p><strong>Langkah 4: Gunakan rumus Cauchy.</strong></p>
+
+                <div class="complex-equation">
+                    ∮<sub>C</sub> z²/(z − 1)² dz
+                    = 2πi f′(1)
+                    = 4πi
+                </div>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    <strong>4πi</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TITIK SINGULAR -->
+    <section class="complex-section lesson-section" id="singular">
+        <span class="lesson-number">MATERI 05</span>
+        <h2>Titik Singular Fungsi Kompleks</h2>
+
+        <p>
+            Titik singular adalah titik tempat suatu fungsi
+            tidak analitik, meskipun fungsi dapat analitik
+            pada daerah di sekitarnya.
+        </p>
+
+        <div class="complex-equation">
+            f(z) = 1/(z² + 4)
+        </div>
+
+        <p>
+            Untuk fungsi rasional, kandidat titik singular dapat
+            ditemukan dengan mencari nilai z yang membuat penyebut nol.
+        </p>
+
+        <div class="complex-note">
+            <strong>Langkah mengidentifikasi titik singular</strong>
+            <ol>
+                <li>Tentukan penyebut fungsi.</li>
+                <li>Samakan penyebut dengan nol.</li>
+                <li>Selesaikan persamaan kompleksnya.</li>
+                <li>Periksa sifat fungsi di setiap titik tersebut.</li>
+            </ol>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 4 — Menentukan Titik Singular</h3>
+
+            <p>Tentukan kandidat titik singular fungsi berikut:</p>
+
+            <div class="complex-equation">
+                f(z) = 1/(z² + 4)
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="singularAnswer" aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="singularAnswer" hidden>
+                <p><strong>Langkah 1: Samakan penyebut dengan nol.</strong></p>
+
+                <div class="complex-equation">
+                    z² + 4 = 0
+                </div>
+
+                <p><strong>Langkah 2: Selesaikan persamaan.</strong></p>
+
+                <div class="complex-equation">
+                    z² = −4
+                    <br><br>
+                    z = ±2i
+                </div>
+
+                <p>
+                    Kedua titik tersebut merupakan titik singular
+                    fungsi karena fungsi tidak terdefinisi di sana.
+                </p>
+
+                <p><strong>Hasil akhir:</strong></p>
+
+                <div class="complex-equation">
+                    <strong>z = 2i dan z = −2i</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RINGKASAN CONTOH -->
+    <section class="complex-section lesson-section" id="contoh">
+        <span class="lesson-number">MATERI 06</span>
+        <h2>Ringkasan Materi Integral Cauchy</h2>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Teorema Integral Cauchy</h3>
+                <div class="complex-equation small-equation">
+                    ∮<sub>C</sub> f(z) dz = 0
+                </div>
+                <p>
+                    Digunakan saat fungsi analitik pada dan
+                    di dalam kontur tertutup.
+                </p>
+            </div>
+
+            <div>
+                <h3>Rumus Integral Cauchy</h3>
+                <div class="complex-equation small-equation">
+                    ∮<sub>C</sub> f(z)/(z − a) dz = 2πi f(a)
+                </div>
+                <p>
+                    Digunakan saat penyebut berbentuk z − a
+                    dan a berada di dalam kontur.
+                </p>
+            </div>
+
+            <div>
+                <h3>Rumus Turunan Cauchy</h3>
+                <div class="complex-equation small-equation">
+                    ∮<sub>C</sub> f(z)/(z − a)² dz = 2πi f′(a)
+                </div>
+                <p>
+                    Digunakan untuk menghitung turunan pertama
+                    fungsi di titik a.
+                </p>
+            </div>
+
+            <div>
+                <h3>Titik Singular</h3>
+                <div class="complex-equation small-equation">
+                    Penyebut = 0
+                </div>
+                <p>
+                    Menjadi langkah awal untuk menemukan
+                    kandidat titik singular fungsi rasional.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section class="complex-section quiz-section" id="latihan">
+        <div class="complex-section-heading">
+            <span class="complex-label">UJI PEMAHAMAN</span>
+            <h2>Latihan Integral Cauchy</h2>
+            <p>
+                Jawab lima pertanyaan berikut untuk menguji
+                pemahamanmu tentang integral kompleks.
+            </p>
+        </div>
+
+        <form id="cauchyQuiz">
+
+            <fieldset class="complex-question">
+                <legend>1. Menurut teorema integral Cauchy, jika f(z) analitik pada dan di dalam kontur tertutup C, maka integralnya adalah ...</legend>
+                <label><input type="radio" name="q1" value="a"> 2πi</label>
+                <label><input type="radio" name="q1" value="b"> 0</label>
+                <label><input type="radio" name="q1" value="c"> πi</label>
+                <p class="question-feedback" id="fb1"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>2. Dalam rumus integral Cauchy, titik a harus berada ...</legend>
+                <label><input type="radio" name="q2" value="a"> Di dalam kontur C</label>
+                <label><input type="radio" name="q2" value="b"> Di luar kontur C</label>
+                <label><input type="radio" name="q2" value="c"> Tepat pada kontur C</label>
+                <p class="question-feedback" id="fb2"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>3. Nilai ∮C eᶻ/(z − 1) dz jika C mengelilingi z = 1 secara positif adalah ...</legend>
+                <label><input type="radio" name="q3" value="a"> 2πi</label>
+                <label><input type="radio" name="q3" value="b"> 2πie</label>
+                <label><input type="radio" name="q3" value="c"> 0</label>
+                <p class="question-feedback" id="fb3"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>4. Titik singular dari f(z) = 1/(z − 3) adalah ...</legend>
+                <label><input type="radio" name="q4" value="a"> z = 0</label>
+                <label><input type="radio" name="q4" value="b"> z = −3</label>
+                <label><input type="radio" name="q4" value="c"> z = 3</label>
+                <p class="question-feedback" id="fb4"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>5. Nilai ∮C z²/(z − 1)² dz jika C mengelilingi z = 1 secara positif adalah ...</legend>
+                <label><input type="radio" name="q5" value="a"> 2πi</label>
+                <label><input type="radio" name="q5" value="b"> 4πi</label>
+                <label><input type="radio" name="q5" value="c"> 0</label>
+                <p class="question-feedback" id="fb5"></p>
+            </fieldset>
+
+            <button type="submit" class="complex-btn primary">
+                Periksa Jawaban
+            </button>
+
+            <button type="button" id="resetCauchy"
+                class="complex-btn secondary">
+                Ulangi
+            </button>
+
+            <div id="cauchyResult" class="complex-quiz-result"
+                role="status" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="complex-finish">
+        <span class="complex-label">SELESAI BELAJAR</span>
+        <h2>Terus Berlatih!</h2>
+        <p>
+            Pahami syarat setiap teorema, identifikasi titik singular,
+            dan gunakan rumus yang tepat untuk menyelesaikan
+            integral kompleks.
+        </p>
+        <a href="materi.html" class="complex-btn primary">
+            ← Kembali ke Daftar Materi
+        </a>
+    </section>
+
+</main>
+
+<footer class="complex-footer">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <p>Media Pembelajaran Fisika Matematika 2</p>
+</footer>
+
+<script>
+    // Tombol untuk membuka dan menutup pembahasan
+    document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            const answer = document.getElementById(button.dataset.target);
+            answer.hidden = !answer.hidden;
+
+            button.setAttribute(
+                "aria-expanded",
+                String(!answer.hidden)
+            );
+
+            button.textContent = answer.hidden
+                ? "Lihat Pembahasan"
+                : "Sembunyikan Pembahasan";
+        });
+    });
+
+    // Kunci jawaban dan pembahasan
+    const cauchyAnswers = {
+        q1: {
+            answer: "b",
+            explanation: "Teorema integral Cauchy menyatakan integral fungsi analitik pada kontur tertutup yang memenuhi syarat bernilai nol."
+        },
+        q2: {
+            answer: "a",
+            explanation: "Titik a harus berada di dalam kontur C, sedangkan fungsi f(z) harus analitik pada dan di dalam kontur."
+        },
+        q3: {
+            answer: "b",
+            explanation: "Rumus Cauchy memberikan 2πi f(1) = 2πi e."
+        },
+        q4: {
+            answer: "c",
+            explanation: "Penyebut z − 3 sama dengan nol ketika z = 3."
+        },
+        q5: {
+            answer: "b",
+            explanation: "Rumus turunan pertama Cauchy menghasilkan 2πi f′(1). Karena f′(z) = 2z, hasilnya 4πi."
+        }
+    };
+
+    document.getElementById("cauchyQuiz").addEventListener("submit", event => {
+        event.preventDefault();
+
+        let score = 0;
+
+        for (let i = 1; i <= 5; i++) {
+            const name = `q${i}`;
+            const selected = document.querySelector(
+                `input[name="${name}"]:checked`
+            );
+            const feedback = document.getElementById(`fb${i}`);
+
+            if (!selected) {
+                feedback.textContent = "Pilih jawaban terlebih dahulu.";
+                feedback.className = "question-feedback unanswered";
+                continue;
+            }
+
+            const correct = selected.value === cauchyAnswers[name].answer;
+
+            if (correct) score++;
+
+            feedback.textContent =
+                (correct ? "Benar! " : "Belum tepat. ") +
+                cauchyAnswers[name].explanation;
+
+            feedback.className = correct
+                ? "question-feedback correct"
+                : "question-feedback incorrect";
+        }
+
+        document.getElementById("cauchyResult").textContent =
+            `Nilai kamu: ${score}/5 (${score * 20}/100).`;
+    });
+
+    document.getElementById("resetCauchy").addEventListener("click", () => {
+        document.getElementById("cauchyQuiz").reset();
+
+        for (let i = 1; i <= 5; i++) {
+            const feedback = document.getElementById(`fb${i}`);
+            feedback.textContent = "";
+            feedback.className = "question-feedback";
+        }
+
+        document.getElementById("cauchyResult").textContent = "";
+    });
+</script>
+
+</body>
+</html>

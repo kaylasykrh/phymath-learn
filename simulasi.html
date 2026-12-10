@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhyMath Learn | Simulasi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html">Materi</a>
+        <a href="simulasi.html" aria-current="page">Simulasi</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HEADER HALAMAN -->
+    <section class="page-heading">
+        <p class="eyebrow">EXPLORE • EXPERIMENT • UNDERSTAND</p>
+        <h1>Simulasi Interaktif</h1>
+        <p>
+            Pelajari konsep Fisika Matematika II melalui visualisasi,
+            eksplorasi parameter, dan perhitungan interaktif.
+        </p>
+    </section>
+
+    <!-- NAVIGASI SUBBAB -->
+    <section class="section simulation-menu">
+        <div class="simulation-intro">
+            <p class="eyebrow">DAFTAR SIMULASI</p>
+            <h2>Pilih Subbab Pembelajaran</h2>
+            <p>
+                Pilih topik yang ingin kamu eksplorasi.
+                Setiap subbab memiliki simulasi sesuai konsep fisika matematikanya.
+            </p>
+        </div>
+
+        <div class="simulation-topic-grid">
+
+            <a href="#sim-kompleks" class="simulation-topic">
+                <span class="topic-number">01</span>
+                <span class="topic-content">
+                    <strong>Bilangan Kompleks</strong>
+                    <small>Bidang kompleks, modulus, dan argumen</small>
+                </span>
+                <span class="topic-arrow">↗</span>
+            </a>
+
+            <a href="#sim-barisan" class="simulation-topic">
+                <span class="topic-number">02</span>
+                <span class="topic-content">
+                    <strong>Barisan dan Deret</strong>
+                    <small>Pola suku dan konvergensi</small>
+                </span>
+                <span class="topic-arrow">↗</span>
+            </a>
+
+            <a href="#sim-turunan" class="simulation-topic">
+                <span class="topic-number">03</span>
+                <span class="topic-content">
+                    <strong>Turunan Fungsi Analitik</strong>
+                    <small>Fungsi kompleks dan turunannya</small>
+                </span>
+                <span class="topic-arrow">↗</span>
+            </a>
+
+            <a href="#sim-cauchy" class="simulation-topic">
+                <span class="topic-number">04</span>
+                <span class="topic-content">
+                    <strong>Integral Cauchy</strong>
+                    <small>Kontur dan integral kompleks</small>
+                </span>
+                <span class="topic-arrow">↗</span>
+            </a>
+
+            <a href="#sim-integrasi" class="simulation-topic">
+                <span class="topic-number">05</span>
+                <span class="topic-content">
+                    <strong>Integrasi Kompleks</strong>
+                    <small>Lintasan dan integral garis</small>
+                </span>
+                <span class="topic-arrow">↗</span>
+            </a>
+
+            <a href="#sim-pd" class="simulation-topic">
+                <span class="topic-number">06</span>
+                <span class="topic-content">
+                    <strong>Persamaan Diferensial</strong>
+                    <small>Grafik dan solusi persamaan</small>
+                </span>
+                <span class="topic-arrow">↗</span>
+            </a>
+
+            <a href="#sim-residu" class="simulation-topic">
+                <span class="topic-number">07</span>
+                <span class="topic-content">
+                    <strong>Teorema Residu</strong>
+                    <small>Pole, residu, dan kontur</small>
+                </span>
+                <span class="topic-arrow">↗</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- 01. BILANGAN KOMPLEKS -->
+    <section class="section simulation-detail" id="sim-kompleks">
+
+        <div class="simulation-section-heading">
+            <span class="topic-number">01</span>
+            <div>
+                <p class="eyebrow">SIMULASI BILANGAN KOMPLEKS</p>
+                <h2>Visualisasi Bidang Kompleks</h2>
+            </div>
+        </div>
+
+        <p class="simulation-description">
+            Ubah bagian real dan imajiner untuk melihat posisi
+            z = a + bi, modulus, dan argumennya.
+        </p>
+
+        <div class="simulation-layout">
+
+            <article class="card simulation-panel">
+                <div class="simulation-card-heading">
+                    <div>
+                        <p class="eyebrow">VISUALISASI</p>
+                        <h3>Bidang Kompleks</h3>
+                    </div>
+                    <span class="simulation-tag">Re(z) &amp; Im(z)</span>
+                </div>
+
+                <div class="complex-chart-wrap">
+                    <canvas id="complexCanvas" role="img"
+                        aria-label="Grafik bilangan kompleks"></canvas>
+                </div>
+
+                <p class="chart-caption">
+                    Sumbu horizontal menunjukkan bagian real dan
+                    sumbu vertikal menunjukkan bagian imajiner.
+                </p>
+            </article>
+
+            <article class="card simulation-controls">
+                <p class="eyebrow">KONTROL SIMULASI</p>
+                <h3>Ubah Parameter</h3>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <label for="realSlider">Bagian Real (a)</label>
+                        <output id="realValue">2</output>
+                    </div>
+                    <input type="range" id="realSlider"
+                        min="-4" max="4" step="0.5" value="2">
+                    <div class="range-labels">
+                        <span>-4</span><span>0</span><span>4</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <label for="imagSlider">Bagian Imajiner (b)</label>
+                        <output id="imagValue">3</output>
+                    </div>
+                    <input type="range" id="imagSlider"
+                        min="-4" max="4" step="0.5" value="3">
+                    <div class="range-labels">
+                        <span>-4</span><span>0</span><span>4</span>
+                    </div>
+                </div>
+
+                <div class="complex-result">
+                    <span>Bilangan kompleks</span>
+                    <strong id="complexValue">z = 2 + 3i</strong>
+                </div>
+
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span>Modulus |z|</span>
+                        <strong id="modulusValue">3.61</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Argumen θ</span>
+                        <strong id="argumentValue">56.31°</strong>
+                    </div>
+                </div>
+
+                <button type="button" class="simulation-reset"
+                    id="resetSimulation">Atur Ulang</button>
+            </article>
+        </div>
+
+        <article class="card explanation-card">
+            <p class="eyebrow">PEMBAHASAN MATEMATIS</p>
+            <h3>Bagaimana Hasilnya Dihitung?</h3>
+
+            <div class="formula-box">
+                <h4>Bentuk bilangan kompleks</h4>
+                <p id="formulaComplex">z = 2 + 3i</p>
+            </div>
+
+            <div class="formula-box">
+                <h4>Modulus</h4>
+                <p>|z| = √(a² + b²)</p>
+                <p id="formulaModulus">|z| = √(2² + 3²) = 3.61</p>
+            </div>
+
+            <div class="formula-box">
+                <h4>Argumen</h4>
+                <p>θ = atan2(b, a)</p>
+                <p id="formulaArgument">θ = atan2(3, 2) = 56.31°</p>
+            </div>
+        </article>
+    </section>
+
+    <!-- 02. BARISAN DAN DERET -->
+    <section class="section simulation-detail" id="sim-barisan">
+
+        <div class="simulation-section-heading">
+            <span class="topic-number">02</span>
+            <div>
+                <p class="eyebrow">SIMULASI BARISAN DAN DERET</p>
+                <h2>Visualisasi Barisan Geometri</h2>
+            </div>
+        </div>
+
+        <p class="simulation-description">
+            Amati perubahan suku-suku barisan geometri ketika
+            suku pertama, rasio, dan jumlah suku diubah.
+        </p>
+
+        <article class="card simulation-panel">
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="sequenceA">Suku pertama (a)</label>
+                    <output id="sequenceAValue">1</output>
+                </div>
+                <input type="range" id="sequenceA"
+                    min="-5" max="5" step="1" value="1">
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="sequenceR">Rasio (r)</label>
+                    <output id="sequenceRValue">0.5</output>
+                </div>
+                <input type="range" id="sequenceR"
+                    min="-2" max="2" step="0.25" value="0.5">
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="sequenceN">Jumlah suku (n)</label>
+                    <output id="sequenceNValue">8</output>
+                </div>
+                <input type="range" id="sequenceN"
+                    min="3" max="12" step="1" value="8">
+            </div>
+
+            <div class="complex-chart-wrap">
+                <canvas id="sequenceCanvas" role="img"
+                    aria-label="Grafik suku barisan geometri"></canvas>
+            </div>
+
+            <div class="complex-result">
+                <span>Rumus suku ke-n</span>
+                <strong id="sequenceFormula">Uₙ = 1 × (0.5)ⁿ⁻¹</strong>
+                <span id="sequenceTerms">Suku akan ditampilkan di sini.</span>
+            </div>
+
+            <div class="complex-result">
+                <span>Jumlah n suku pertama</span>
+                <strong id="sequenceSum">1.99</strong>
+                <span id="sequenceExplanation"></span>
+            </div>
+        </article>
+    </section>
+
+    <!-- 03. TURUNAN FUNGSI ANALITIK -->
+    <section class="section simulation-detail" id="sim-turunan">
+
+        <div class="simulation-section-heading">
+            <span class="topic-number">03</span>
+            <div>
+                <p class="eyebrow">SIMULASI TURUNAN</p>
+                <h2>Turunan Fungsi Analitik</h2>
+            </div>
+        </div>
+
+        <p class="simulation-description">
+            Eksplorasi fungsi kompleks f(z) = z² dan turunannya
+            f′(z) = 2z dengan mengubah bagian real dan imajiner z.
+        </p>
+
+        <article class="card simulation-panel">
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="derivativeX">Bagian real z</label>
+                    <output id="derivativeXValue">1</output>
+                </div>
+                <input type="range" id="derivativeX"
+                    min="-3" max="3" step="0.5" value="1">
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="derivativeY">Bagian imajiner z</label>
+                    <output id="derivativeYValue">1</output>
+                </div>
+                <input type="range" id="derivativeY"
+                    min="-3" max="3" step="0.5" value="1">
+            </div>
+
+            <div class="result-grid">
+                <div class="result-item">
+                    <span>Nilai z</span>
+                    <strong id="derivativeZ">1 + i</strong>
+                </div>
+                <div class="result-item">
+                    <span>f(z) = z²</span>
+                    <strong id="derivativeF">2i</strong>
+                </div>
+                <div class="result-item">
+                    <span>f′(z) = 2z</span>
+                    <strong id="derivativeResult">2 + 2i</strong>
+                </div>
+            </div>
+
+            <div class="simulation-note">
+                Untuk f(z) = z², turunannya adalah f′(z) = 2z.
+            </div>
+        </article>
+    </section>
+
+    <!-- 04. INTEGRAL CAUCHY -->
+    <section class="section simulation-detail" id="sim-cauchy">
+
+        <div class="simulation-section-heading">
+            <span class="topic-number">04</span>
+            <div>
+                <p class="eyebrow">SIMULASI INTEGRAL KOMPLEKS</p>
+                <h2>Integral pada Kontur Lingkaran</h2>
+            </div>
+        </div>
+
+        <p class="simulation-description">
+            Ubah jari-jari kontur untuk melihat perubahan ukuran
+            lintasan pada bidang kompleks.
+        </p>
+
+        <article class="card simulation-panel">
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="cauchyRadius">Jari-jari kontur</label>
+                    <output id="cauchyRadiusValue">2</output>
+                </div>
+
+                <input type="range" id="cauchyRadius"
+                    min="0.5" max="4" step="0.5" value="2">
+
+                <div class="range-labels">
+                    <span>0.5</span><span>2</span><span>4</span>
+                </div>
+            </div>
+
+            <div class="complex-chart-wrap">
+                <canvas id="cauchyCanvas" role="img"
+                    aria-label="Kontur lingkaran pada bidang kompleks"></canvas>
+            </div>
+
+            <div class="complex-result">
+                <span>Integral kontur</span>
+                <strong id="cauchyIntegralResult">∮ dz/z = 2πi</strong>
+                <span>
+                    Untuk kontur lingkaran berorientasi positif yang
+                    mengelilingi singularitas z = 0, integralnya 2πi.
+                </span>
+            </div>
+        </article>
+    </section>
+
+    <!-- 05. INTEGRASI KOMPLEKS -->
+    <section class="section simulation-detail" id="sim-integrasi">
+
+        <div class="simulation-section-heading">
+            <span class="topic-number">05</span>
+            <div>
+                <p class="eyebrow">SIMULASI INTEGRASI KOMPLEKS</p>
+                <h2>Lintasan Integral Kompleks</h2>
+            </div>
+        </div>
+
+        <p class="simulation-description">
+            Amati lintasan garis dari z = 0 menuju z = 1 + i
+            dan perubahan nilai integral sepanjang lintasan.
+        </p>
+
+        <article class="card simulation-panel">
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="pathProgress">Posisi pada lintasan</label>
+                    <output id="pathProgressValue">50%</output>
+                </div>
+                <input type="range" id="pathProgress"
+                    min="0" max="100" step="5" value="50">
+            </div>
+
+            <div class="complex-chart-wrap">
+                <canvas id="pathCanvas" role="img"
+                    aria-label="Lintasan garis pada bidang kompleks"></canvas>
+            </div>
+
+            <div class="complex-result">
+                <span>Posisi titik</span>
+                <strong id="pathPoint">z(t) = 0.5 + 0.5i</strong>
+                <span>z(t) = t(1 + i), dengan 0 ≤ t ≤ 1.</span>
+            </div>
+
+            <div class="complex-result">
+                <span>Integral dari 0 ke z(t)</span>
+                <strong id="pathIntegral">0.25i</strong>
+                <span>∫ z dz = z²/2 = it².</span>
+            </div>
+        </article>
+    </section>
+
+    <!-- 06. PERSAMAAN DIFERENSIAL -->
+    <section class="section simulation-detail" id="sim-pd">
+
+        <div class="simulation-section-heading">
+            <span class="topic-number">06</span>
+            <div>
+                <p class="eyebrow">SIMULASI PERSAMAAN DIFERENSIAL</p>
+                <h2>Model Peluruhan Eksponensial</h2>
+            </div>
+        </div>
+
+        <p class="simulation-description">
+            Pelajari solusi dy/dt = −ky dengan mengubah
+            konstanta peluruhan k dan nilai awal y₀.
+        </p>
+
+        <article class="card simulation-panel">
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="decayK">Konstanta peluruhan (k)</label>
+                    <output id="decayKValue">0.5</output>
+                </div>
+                <input type="range" id="decayK"
+                    min="0.1" max="1.5" step="0.1" value="0.5">
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="decayY0">Nilai awal (y₀)</label>
+                    <output id="decayY0Value">10</output>
+                </div>
+                <input type="range" id="decayY0"
+                    min="1" max="20" step="1" value="10">
+            </div>
+
+            <div class="complex-chart-wrap">
+                <canvas id="decayCanvas" role="img"
+                    aria-label="Grafik peluruhan eksponensial"></canvas>
+            </div>
+
+            <div class="complex-result">
+                <span>Solusi persamaan diferensial</span>
+                <strong id="decayFormula">y(t) = 10e^(-0.5t)</strong>
+                <span id="decayAtFive">Nilai y pada t = 5 akan ditampilkan di sini.</span>
+            </div>
+        </article>
+    </section>
+
+    <!-- 07. TEOREMA RESIDU -->
+    <section class="section simulation-detail" id="sim-residu">
+
+        <div class="simulation-section-heading">
+            <span class="topic-number">07</span>
+            <div>
+                <p class="eyebrow">SIMULASI TEOREMA RESIDU</p>
+                <h2>Residu Fungsi Kompleks</h2>
+            </div>
+        </div>
+
+        <p class="simulation-description">
+            Amati perubahan posisi pole f(z) = 1/(z − a)
+            terhadap kontur lingkaran berpusat di titik asal.
+        </p>
+
+        <article class="card simulation-panel">
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="residueA">Posisi pole a (real)</label>
+                    <output id="residueAValue">1</output>
+                </div>
+
+                <input type="range" id="residueA"
+                    min="-4" max="4" step="0.5" value="1">
+
+                <div class="range-labels">
+                    <span>-4</span><span>0</span><span>4</span>
+                </div>
+            </div>
+
+            <div class="complex-chart-wrap">
+                <canvas id="residueCanvas" role="img"
+                    aria-label="Posisi pole dan kontur lingkaran"></canvas>
+            </div>
+
+            <div class="complex-result">
+                <span>Residu di z = a</span>
+                <strong id="residueValue">Res(f, a) = 1</strong>
+                <span id="residueExplanation">
+                    Residu fungsi 1/(z − a) pada pole sederhana a adalah 1.
+                </span>
+            </div>
+
+            <div class="simulation-note">
+                Integral kontur positif adalah 2πi kali jumlah residu
+                pole yang berada di dalam kontur.
+            </div>
+        </article>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 PhyMath Learn</p>
+</footer>
+
+</body>
+</html>
