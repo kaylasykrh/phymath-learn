@@ -1,316 +1,47 @@
+/* FIX: Tata letak halaman Fungsi Analitik */
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* Area hero */
+.complex-page .complex-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    align-items: center;
+    gap: 48px;
+}
 
-    <title>Turunan Fungsi Analitik | PhyMath Learn</title>
+/* Kartu rumus: cegah rumus terpotong */
+.complex-page .complex-hero > div:last-child {
+    min-width: 0;
+}
 
-    <link rel="stylesheet" href="style.css">
+/* Rumus di dalam kartu hero */
+.complex-page .complex-hero .complex-equation {
+    max-width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+/* Ukuran teks rumus */
+.complex-page .complex-hero .complex-equation,
+.complex-page .complex-hero .equation {
+    font-size: clamp(1.25rem, 2.5vw, 2.5rem);
+    line-height: 1.5;
+}
 
-    <style>
-        .analytic-page {
-            max-width: 1050px;
-            margin: auto;
-            padding: 35px 22px 70px;
-        }
+/* Ringkasan materi */
+.complex-page .complex-summary {
+    width: 100%;
+    box-sizing: border-box;
+}
 
-        .analytic-hero {
-            padding: 38px;
-            border-radius: 24px;
-            background: linear-gradient(135deg, #eaf1ed, #eaf0f5);
-            margin-bottom: 30px;
-        }
+.complex-page .complex-summary > * {
+    min-width: 0;
+    box-sizing: border-box;
+}
 
-        .analytic-hero .eyebrow {
-            color: #527895;
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-        }
-
-        .analytic-hero h1 {
-            color: #2f3437;
-            font-size: clamp(1.8rem, 4vw, 2.7rem);
-            line-height: 1.25;
-            margin: 12px 0;
-        }
-
-        .analytic-hero p {
-            color: #596675;
-            line-height: 1.8;
-            max-width: 750px;
-        }
-
-        .analytic-section {
-            margin-top: 28px;
-        }
-
-        .analytic-section h2 {
-            color: #2f3437;
-            font-size: 1.45rem;
-            margin-bottom: 14px;
-        }
-
-        .analytic-card {
-            background: #ffffff;
-            border: 1px solid #e6e0d8;
-            border-radius: 18px;
-            padding: 25px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 24px rgba(47, 52, 55, 0.05);
-        }
-
-        .analytic-card h3 {
-            color: #527895;
-            margin-top: 0;
-            margin-bottom: 12px;
-        }
-
-        .analytic-card p,
-        .analytic-card li {
-            color: #596675;
-            line-height: 1.85;
-        }
-
-        .formula {
-            background: #eaf1ed;
-            border-radius: 12px;
-            padding: 18px;
-            margin: 15px 0;
-            text-align: center;
-            color: #2f3437;
-            font-size: 1.08rem;
-            font-weight: 700;
-            overflow-wrap: anywhere;
-        }
-
-        .example {
-            background: #f8f4ed;
-            border-left: 4px solid #9ebbaF;
-            padding: 18px;
-            border-radius: 8px;
-            color: #46515b;
-            line-height: 1.9;
-        }
-
-        .back-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 20px;
-            background: #6a8eae;
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 700;
-        }
-
-        .back-button:hover {
-            background: #527895;
-        }
-
-        @media (max-width: 560px) {
-            .analytic-page {
-                padding: 25px 15px 45px;
-            }
-
-            .analytic-hero,
-            .analytic-card {
-                padding: 22px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <header class="navbar">
-        <a href="index.html" class="logo">⚛ PhyMath Learn</a>
-
-        <nav>
-            <a href="index.html">Beranda</a>
-            <a href="materi.html" class="active" aria-current="page">Materi</a>
-            <a href="simulasi.html">Simulasi</a>
-            <a href="tutorial.html">Tutorial</a>
-            <a href="tentang.html">Tentang</a>
-        </nav>
-    </header>
-
-    <main class="analytic-page">
-
-        <section class="analytic-hero">
-            <div class="eyebrow">MATERI FISIKA MATEMATIKA II</div>
-
-            <h1>Turunan Fungsi Analitik</h1>
-
-            <p>
-                Pelajari konsep fungsi analitik, persamaan
-                Cauchy–Riemann, dan turunan fungsi kompleks.
-                Materi ini membantu memahami bagaimana perubahan
-                fungsi kompleks dianalisis secara matematis.
-            </p>
-        </section>
-
-        <section class="analytic-section">
-            <h2>01. Pengertian Fungsi Analitik</h2>
-
-            <article class="analytic-card">
-                <p>
-                    Fungsi kompleks dituliskan dalam bentuk
-                    f(z), dengan z = x + iy. Fungsi tersebut
-                    dapat dinyatakan sebagai gabungan bagian real
-                    dan bagian imajiner.
-                </p>
-
-                <div class="formula">
-                    f(z) = u(x,y) + iv(x,y)
-                </div>
-
-                <p>
-                    Fungsi disebut analitik pada suatu daerah
-                    apabila fungsi tersebut memiliki turunan
-                    kompleks di setiap titik pada daerah tersebut.
-                    Dalam pembahasan dasar, persamaan
-                    Cauchy–Riemann digunakan untuk memeriksa
-                    syarat diferensiabilitas fungsi kompleks.
-                </p>
-            </article>
-        </section>
-
-        <section class="analytic-section">
-            <h2>02. Persamaan Cauchy–Riemann</h2>
-
-            <article class="analytic-card">
-                <p>
-                    Jika f(z) = u(x,y) + iv(x,y), maka persamaan
-                    Cauchy–Riemann adalah:
-                </p>
-
-                <div class="formula">
-                    ∂u/∂x = ∂v/∂y
-                </div>
-
-                <div class="formula">
-                    ∂u/∂y = −∂v/∂x
-                </div>
-
-                <p>
-                    Jika turunan parsial yang terlibat kontinu
-                    di sekitar titik dan kedua persamaan tersebut
-                    terpenuhi, fungsi memiliki turunan kompleks
-                    di titik itu.
-                </p>
-            </article>
-        </section>
-
-        <section class="analytic-section">
-            <h2>03. Turunan Fungsi Kompleks</h2>
-
-            <article class="analytic-card">
-                <p>
-                    Turunan fungsi kompleks didefinisikan sebagai
-                    limit perubahan nilai fungsi terhadap
-                    perubahan variabel kompleks.
-                </p>
-
-                <div class="formula">
-                    f′(z) = lim h→0 [f(z+h) − f(z)] / h
-                </div>
-
-                <p>
-                    Limit harus memberikan hasil yang sama
-                    ketika h mendekati nol dari berbagai arah
-                    pada bidang kompleks.
-                </p>
-            </article>
-        </section>
-
-        <section class="analytic-section">
-            <h2>04. Contoh Soal</h2>
-
-            <article class="analytic-card">
-                <h3>Menentukan turunan fungsi</h3>
-
-                <p>
-                    Diketahui fungsi kompleks:
-                </p>
-
-                <div class="formula">
-                    f(z) = z²
-                </div>
-
-                <p><strong>Penyelesaian:</strong></p>
-
-                <div class="example">
-                    <p>
-                        Gunakan definisi turunan:
-                    </p>
-
-                    <p>
-                        f′(z) = lim h→0 [(z+h)² − z²] / h
-                    </p>
-
-                    <p>
-                        Kembangkan bentuk kuadrat:
-                    </p>
-
-                    <p>
-                        f′(z) = lim h→0 [z² + 2zh + h² − z²] / h
-                    </p>
-
-                    <p>
-                        Sederhanakan:
-                    </p>
-
-                    <p>
-                        f′(z) = lim h→0 (2z + h)
-                    </p>
-
-                    <p>
-                        Karena h mendekati nol, diperoleh:
-                    </p>
-
-                    <p>
-                        <strong>f′(z) = 2z</strong>
-                    </p>
-                </div>
-            </article>
-        </section>
-
-        <section class="analytic-section">
-            <h2>05. Penerapan dalam Fisika</h2>
-
-            <article class="analytic-card">
-                <p>
-                    Konsep fungsi analitik dan turunan kompleks
-                    digunakan dalam berbagai bidang, seperti
-                    analisis potensial, elektromagnetisme,
-                    dan kajian aliran fluida ideal.
-                </p>
-
-                <p>
-                    Dalam fisika matematika, metode ini membantu
-                    menghubungkan fungsi kompleks dengan
-                    besaran fisika yang dapat dianalisis
-                    melalui persamaan matematis.
-                </p>
-            </article>
-        </section>
-
-        <a href="materi.html" class="back-button">
-            ← Kembali ke Daftar Materi
-        </a>
-
-    </main>
-
-    <footer class="footer">
-        <p>© 2026 PhyMath Learn</p>
-    </footer>
-
-</body>
-</html>
+/* Tampilan layar kecil */
+@media (max-width: 768px) {
+    .complex-page .complex-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
