@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Referensi | PhyMath Learn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .reference-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .reference-card {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+            padding: 30px;
+            background: var(--white, #FFFFFF);
+            border: 1px solid var(--border, #E6E0D8);
+            border-radius: var(--radius, 16px);
+            box-shadow: var(--shadow, 0 8px 24px rgba(47,52,55,.08));
+        }
+
+        .book-cover {
+            min-height: 300px;
+            padding: 24px 20px;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #527895, #2F526D);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 24px rgba(47,52,55,.15);
+        }
+
+        .book-cover .series {
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .book-cover h2 {
+            color: white;
+            font-size: 27px;
+            line-height: 1.35;
+            margin: 24px 0;
+        }
+
+        .book-cover .math-symbols {
+            padding: 16px 0;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 5px;
+            border-top: 1px solid rgba(255,255,255,.4);
+            border-bottom: 1px solid rgba(255,255,255,.4);
+        }
+
+        .book-cover p {
+            color: #EAF0F5;
+            font-size: 12px;
+        }
+
+        .reference-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: var(--soft-blue, #EAF0F5);
+            color: var(--primary-dark, #527895);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .book-info h2 {
+            margin-top: 0;
+            color: var(--text, #2F3437);
+        }
+
+        .book-info p {
+            line-height: 1.8;
+            color: var(--text-light, #68737B);
+        }
+
+        .book-note {
+            padding: 14px;
+            margin: 20px 0;
+            border-radius: 10px;
+            background: var(--soft-green, #EAF1ED);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .reference-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 26px;
+            color: var(--primary-dark, #527895);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .reference-card {
+                grid-template-columns: 1fr;
+                padding: 22px;
+            }
+
+            .book-cover {
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+    <header class="navbar">
+        <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="materi.html" class="active">Materi</a>
+            <a href="simulasi.html">Simulasi</a>
+            <a href="tutorial.html">Tutorial</a>
+            <a href="tentang.html">Tentang</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- JUDUL HALAMAN -->
+        <section class="page-heading">
+            <p class="eyebrow">SUMBER BELAJAR</p>
+            <h1>Referensi Buku</h1>
+            <p>
+                Temukan buku pendamping untuk memperdalam
+                pemahaman Fisika Matematika II.
+            </p>
+        </section>
+
+        <!-- KARTU REFERENSI -->
+        <section class="section">
+            <div class="reference-container">
+
+                <article class="reference-card">
+
+                    <!-- ILUSTRASI SAMPUL -->
+                    <div class="book-cover">
+                        <div class="series">SCHAUM'S OUTLINE</div>
+
+                        <div>
+                            <h2>Mathematical Methods</h2>
+                            <div class="math-symbols">∫ ∑ ℂ</div>
+                        </div>
+
+                        <p>PHY MATH LEARN</p>
+                    </div>
+
+                    <!-- INFORMASI BUKU -->
+                    <div class="book-info">
+                        <span class="reference-tag">BUKU REFERENSI</span>
+
+                        <h2>Schaum's Outline</h2>
+
+                        <p>
+                            Buku pendamping belajar untuk membantu
+                            memahami konsep matematika, mempelajari
+                            contoh penyelesaian, dan berlatih mengerjakan soal.
+                        </p>
+
+                        <div class="book-note">
+                            <strong>Tips belajar</strong>
+                            <p>
+                                Pelajari materi di PhyMath Learn terlebih dahulu,
+                                lalu gunakan buku referensi untuk memperdalam
+                                pemahaman dan mengerjakan latihan soal.
+                            </p>
+                        </div>
+
+                        <div class="reference-actions">
+                            <a
+                                href="buku/schaums.pdf"
+                                class="btn"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                📖 Buka PDF
+                            </a>
+
+                            <button type="button" class="btn" onclick="downloadSchaums()">
+    ⬇ Download Buku
+</button>
+                        </div>
+                    </div>
+
+                </article>
+
+                <a href="materi.html" class="back-link">
+                    ← Kembali ke Ruang Materi
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 PhyMath Learn</p>
+    </footer>
+<script>
+async function downloadSchaums() {
+    const url = "buku/schaums.pdf";
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("File PDF tidak ditemukan.");
+        }
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = "Schaums.pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    } catch (error) {
+        alert(
+            "PDF gagal diunduh. Periksa apakah file buku/schaums.pdf sudah diunggah ke website."
+        );
+        console.error(error);
+    }
+}
+</script>
+</body>
+</html>
