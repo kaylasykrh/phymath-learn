@@ -3244,3 +3244,50 @@ pre {
         padding: 16px;
     }
 }
+/* FIX: Tata letak halaman Fungsi Analitik */
+
+/* Area hero */
+.complex-page .complex-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    align-items: center;
+    gap: 48px;
+}
+
+/* Kartu rumus: cegah rumus terpotong */
+.complex-page .complex-hero > div:last-child {
+    min-width: 0;
+}
+
+/* Rumus di dalam kartu hero */
+.complex-page .complex-hero .complex-equation {
+    max-width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* Ukuran teks rumus */
+.complex-page .complex-hero .complex-equation,
+.complex-page .complex-hero .equation {
+    font-size: clamp(1.25rem, 2.5vw, 2.5rem);
+    line-height: 1.5;
+}
+
+/* Ringkasan materi */
+.complex-page .complex-summary {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.complex-page .complex-summary > * {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 768px) {
+    .complex-page .complex-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
