@@ -1,47 +1,983 @@
-/* FIX: Tata letak halaman Fungsi Analitik */
 
-/* Area hero */
-.complex-page .complex-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-    align-items: center;
-    gap: 48px;
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fungsi Analitik | PhyMath Learn</title>
+    <meta name="description" content="Pelajari fungsi analitik, fungsi kompleks, persamaan Cauchy-Riemann, turunan kompleks, dan fungsi harmonik dalam Fisika Matematika 2.">
+    <link rel="stylesheet" href="style.css">
+</head>
 
-/* Kartu rumus: cegah rumus terpotong */
-.complex-page .complex-hero > div:last-child {
-    min-width: 0;
-}
+<body class="complex-page">
 
-/* Rumus di dalam kartu hero */
-.complex-page .complex-hero .complex-equation {
-    max-width: 100%;
-    overflow-wrap: normal;
-    word-break: normal;
-}
+<header class="navbar">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html" class="active">Materi</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="tentang.html">Tentang</a>
+    </nav>
+</header>
 
-/* Ukuran teks rumus */
-.complex-page .complex-hero .complex-equation,
-.complex-page .complex-hero .equation {
-    font-size: clamp(1.25rem, 2.5vw, 2.5rem);
-    line-height: 1.5;
-}
+<main>
 
-/* Ringkasan materi */
-.complex-page .complex-summary {
-    width: 100%;
-    box-sizing: border-box;
-}
+    <!-- HERO -->
+    <section class="complex-hero">
+        <div class="complex-hero-content">
+            <span class="complex-label">FISIKA MATEMATIKA 2</span>
+            <h1>Fungsi <span>Analitik</span></h1>
+            <p>
+                Pelajari konsep fungsi analitik dalam bilangan kompleks,
+                mulai dari turunan kompleks, persamaan Cauchy-Riemann,
+                hingga hubungan fungsi analitik dengan fungsi harmonik.
+                Lengkapi pembelajaran dengan contoh soal dan latihan interaktif.
+            </p>
 
-.complex-page .complex-summary > * {
-    min-width: 0;
-    box-sizing: border-box;
-}
+            <div class="complex-hero-actions">
+                <a href="#pengertian" class="complex-btn primary">
+                    Mulai Belajar →
+                </a>
+                <a href="#latihan" class="complex-btn secondary">
+                    Latihan Soal
+                </a>
+            </div>
+        </div>
 
-/* Tampilan layar kecil */
-@media (max-width: 768px) {
-    .complex-page .complex-hero {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-}
+        <div class="complex-hero-formula">
+            <span class="formula-caption">SYARAT CAUCHY-RIEMANN</span>
+            <div class="main-formula">
+                ∂u/∂x = ∂v/∂y
+                <br><br>
+                ∂u/∂y = −∂v/∂x
+            </div>
+            <div class="formula-divider"></div>
+            <p>Fungsi kompleks f(z) = u + iv</p>
+            <p>Apakah fungsi tersebut analitik?</p>
+        </div>
+    </section>
+
+    <!-- PENGANTAR -->
+    <section class="complex-section">
+        <div class="complex-section-heading">
+            <span class="complex-label">PENGANTAR</span>
+            <h2>Apa yang Akan Dipelajari?</h2>
+            <p>
+                Kenali konsep fungsi analitik secara bertahap,
+                dari pengertian dasar hingga penerapan persamaan
+                Cauchy-Riemann untuk memeriksa suatu fungsi kompleks.
+            </p>
+        </div>
+
+        <div class="complex-topic-grid">
+            <a href="#pengertian" class="complex-topic-card">
+                <span>01</span>
+                <div>
+                    <h3>Fungsi Kompleks</h3>
+                    <p>Bagian real dan imajiner suatu fungsi.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#turunan" class="complex-topic-card">
+                <span>02</span>
+                <div>
+                    <h3>Turunan Kompleks</h3>
+                    <p>Definisi turunan menggunakan limit.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#cauchy-riemann" class="complex-topic-card">
+                <span>03</span>
+                <div>
+                    <h3>Persamaan Cauchy-Riemann</h3>
+                    <p>Syarat keterdiferensialan kompleks.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#fungsi-analitik" class="complex-topic-card">
+                <span>04</span>
+                <div>
+                    <h3>Fungsi Analitik</h3>
+                    <p>Pengertian dan contoh fungsi analitik.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#fungsi-harmonik" class="complex-topic-card">
+                <span>05</span>
+                <div>
+                    <h3>Fungsi Harmonik</h3>
+                    <p>Hubungan dengan persamaan Laplace.</p>
+                </div>
+                <b>↗</b>
+            </a>
+
+            <a href="#contoh" class="complex-topic-card">
+                <span>06</span>
+                <div>
+                    <h3>Contoh dan Pembahasan</h3>
+                    <p>Menguji fungsi menggunakan Cauchy-Riemann.</p>
+                </div>
+                <b>↗</b>
+            </a>
+        </div>
+    </section>
+
+    <!-- MATERI 1 -->
+    <section class="complex-section lesson-section" id="pengertian">
+        <span class="lesson-number">MATERI 01</span>
+        <h2>Pengertian Fungsi Kompleks</h2>
+
+        <p>
+            Fungsi kompleks adalah fungsi yang memetakan suatu bilangan
+            kompleks ke bilangan kompleks lainnya. Variabel kompleks
+            biasanya dinyatakan sebagai z, dengan bentuk umum:
+        </p>
+
+        <div class="complex-equation">
+            z = x + iy
+        </div>
+
+        <p>
+            Dengan x merupakan bagian real, y merupakan bagian imajiner,
+            dan i adalah satuan imajiner yang memenuhi i² = −1.
+            Fungsi kompleks f(z) dapat diuraikan menjadi bagian real
+            dan bagian imajiner.
+        </p>
+
+        <div class="complex-equation">
+            f(z) = u(x,y) + iv(x,y)
+        </div>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Bagian Real</h3>
+                <p>
+                    Fungsi u(x,y) merupakan bagian real dari f(z).
+                    Bagian ini menyatakan komponen tanpa faktor i.
+                </p>
+                <div class="complex-equation small-equation">
+                    Re[f(z)] = u(x,y)
+                </div>
+            </div>
+
+            <div>
+                <h3>Bagian Imajiner</h3>
+                <p>
+                    Fungsi v(x,y) merupakan koefisien dari i
+                    pada bagian imajiner fungsi kompleks.
+                </p>
+                <div class="complex-equation small-equation">
+                    Im[f(z)] = v(x,y)
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 1 — Menguraikan Fungsi Kompleks</h3>
+            <p>Diberikan fungsi:</p>
+            <div class="complex-equation">
+                f(z) = z²
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="analyticAnswer1"
+                aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="analyticAnswer1" hidden>
+                <p>Substitusikan z = x + iy ke dalam fungsi.</p>
+
+                <div class="complex-equation">
+                    f(z) = (x + iy)²
+                    <br>
+                    = x² + 2ixy + i²y²
+                    <br>
+                    = x² − y² + i(2xy)
+                </div>
+
+                <p>
+                    Dengan membandingkan hasilnya dengan bentuk
+                    f(z) = u(x,y) + iv(x,y), diperoleh:
+                </p>
+
+                <div class="complex-equation">
+                    u(x,y) = x² − y²
+                    <br>
+                    v(x,y) = 2xy
+                </div>
+
+                <p>
+                    Jadi, bagian real fungsi adalah x² − y²,
+                    sedangkan bagian imajinernya adalah 2xy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERI 2 -->
+    <section class="complex-section lesson-section" id="turunan">
+        <span class="lesson-number">MATERI 02</span>
+        <h2>Turunan Fungsi Kompleks</h2>
+
+        <p>
+            Turunan kompleks menyatakan laju perubahan fungsi terhadap
+            variabel kompleks z. Konsep ini didefinisikan menggunakan
+            limit, mirip dengan turunan fungsi real.
+        </p>
+
+        <div class="complex-equation">
+            f′(z) = lim [f(z + Δz) − f(z)] / Δz
+            <br>
+            Δz → 0
+        </div>
+
+        <p>
+            Perbedaan pentingnya adalah Δz dapat mendekati nol melalui
+            berbagai arah pada bidang kompleks. Agar turunan kompleks
+            ada, limit tersebut harus memberikan nilai yang sama
+            untuk setiap arah pendekatan.
+        </p>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Turunan Ada</h3>
+                <p>
+                    Limit hasil bagi selisih memiliki nilai yang sama
+                    untuk semua arah pendekatan menuju titik tersebut.
+                </p>
+                <div class="complex-equation small-equation">
+                    f′(z₀) = L
+                </div>
+            </div>
+
+            <div>
+                <h3>Turunan Tidak Ada</h3>
+                <p>
+                    Limit tidak ada atau memberikan hasil berbeda
+                    ketika variabel mendekati titik dari arah berbeda.
+                </p>
+                <div class="complex-equation small-equation">
+                    f′(z₀) tidak ada
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Perhatikan:</strong>
+            <p>
+                Fungsi yang terdiferensialkan secara kompleks di satu
+                titik belum tentu analitik. Analitik mensyaratkan fungsi
+                terdiferensialkan pada setiap titik dalam suatu lingkungan.
+            </p>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 2 — Menentukan Turunan f(z) = z²</h3>
+            <p>Gunakan definisi turunan kompleks untuk menentukan f′(z).</p>
+
+            <button class="complex-reveal-btn"
+                data-target="analyticAnswer2"
+                aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="analyticAnswer2" hidden>
+                <p>Gunakan definisi turunan:</p>
+
+                <div class="complex-equation">
+                    f′(z) = lim [(z + Δz)² − z²] / Δz
+                    <br>
+                    Δz → 0
+                </div>
+
+                <p>Kembangkan bentuk kuadratnya.</p>
+
+                <div class="complex-equation">
+                    (z + Δz)² = z² + 2zΔz + (Δz)²
+                </div>
+
+                <p>Substitusikan dan sederhanakan.</p>
+
+                <div class="complex-equation">
+                    f′(z) = lim [2zΔz + (Δz)²] / Δz
+                    <br>
+                    Δz → 0
+                    <br><br>
+                    = lim (2z + Δz)
+                    <br>
+                    Δz → 0
+                    <br><br>
+                    = 2z
+                </div>
+
+                <p>
+                    Dengan demikian, turunan fungsi f(z) = z² adalah
+                    f′(z) = 2z.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERI 3 -->
+    <section class="complex-section lesson-section" id="cauchy-riemann">
+        <span class="lesson-number">MATERI 03</span>
+        <h2>Persamaan Cauchy-Riemann</h2>
+
+        <p>
+            Persamaan Cauchy-Riemann digunakan untuk memeriksa
+            keterdiferensialan suatu fungsi kompleks melalui turunan
+            parsial bagian real dan bagian imajinernya.
+        </p>
+
+        <p>
+            Misalkan:
+        </p>
+
+        <div class="complex-equation">
+            f(z) = u(x,y) + iv(x,y)
+        </div>
+
+        <p>
+            Jika turunan parsial pertama tersedia, persamaan
+            Cauchy-Riemann dituliskan sebagai:
+        </p>
+
+        <div class="complex-equation">
+            ∂u/∂x = ∂v/∂y
+            <br><br>
+            ∂u/∂y = −∂v/∂x
+        </div>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Persamaan Pertama</h3>
+                <p>
+                    Turunan u terhadap x harus sama dengan turunan
+                    v terhadap y.
+                </p>
+                <div class="complex-equation small-equation">
+                    uₓ = vᵧ
+                </div>
+            </div>
+
+            <div>
+                <h3>Persamaan Kedua</h3>
+                <p>
+                    Turunan u terhadap y harus sama dengan negatif
+                    turunan v terhadap x.
+                </p>
+                <div class="complex-equation small-equation">
+                    uᵧ = −vₓ
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Catatan penting</strong>
+            <p>
+                Persamaan Cauchy-Riemann merupakan syarat perlu bagi
+                keterdiferensialan kompleks ketika turunan parsial
+                terkait tersedia. Jika turunan parsial pertama kontinu
+                di sekitar titik dan persamaan tersebut terpenuhi,
+                fungsi terdiferensialkan secara kompleks di titik itu.
+            </p>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 3 — Memeriksa Persamaan Cauchy-Riemann</h3>
+            <p>Diberikan fungsi:</p>
+            <div class="complex-equation">
+                f(z) = z²
+            </div>
+
+            <p>Tentukan apakah fungsi tersebut memenuhi persamaan Cauchy-Riemann.</p>
+
+            <button class="complex-reveal-btn"
+                data-target="analyticAnswer3"
+                aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="analyticAnswer3" hidden>
+                <p>Langkah 1: Tentukan bagian real dan imajiner.</p>
+
+                <div class="complex-equation">
+                    u = x² − y²
+                    <br>
+                    v = 2xy
+                </div>
+
+                <p>Langkah 2: Hitung turunan parsial.</p>
+
+                <div class="complex-equation">
+                    uₓ = 2x
+                    <br>
+                    uᵧ = −2y
+                    <br>
+                    vₓ = 2y
+                    <br>
+                    vᵧ = 2x
+                </div>
+
+                <p>Langkah 3: Periksa kedua persamaan.</p>
+
+                <div class="complex-equation">
+                    uₓ = vᵧ
+                    <br>
+                    2x = 2x
+                    <br><br>
+                    uᵧ = −vₓ
+                    <br>
+                    −2y = −2y
+                </div>
+
+                <p>
+                    Kedua persamaan terpenuhi untuk semua x dan y.
+                    Karena turunan parsial pertama kontinu, fungsi
+                    f(z) = z² terdiferensialkan di seluruh bidang kompleks.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERI 4 -->
+    <section class="complex-section lesson-section" id="fungsi-analitik">
+        <span class="lesson-number">MATERI 04</span>
+        <h2>Fungsi Analitik</h2>
+
+        <p>
+            Fungsi kompleks disebut analitik pada suatu daerah jika
+            fungsi tersebut terdiferensialkan secara kompleks di setiap
+            titik pada daerah tersebut.
+        </p>
+
+        <div class="complex-equation">
+            f(z) terdiferensialkan secara kompleks
+            <br>
+            di setiap titik pada suatu lingkungan.
+        </div>
+
+        <p>
+            Persamaan Cauchy-Riemann sering digunakan untuk menguji
+            apakah suatu fungsi memenuhi syarat keterdiferensialan.
+            Namun, memenuhi persamaan Cauchy-Riemann di satu titik
+            saja tidak selalu cukup untuk membuktikan bahwa fungsi
+            analitik di titik tersebut.
+        </p>
+
+        <div class="complex-operation-grid">
+            <article class="complex-operation-card">
+                <h3>Contoh Fungsi Analitik</h3>
+                <p>
+                    Fungsi polinomial kompleks seperti f(z) = z²
+                    terdiferensialkan di seluruh bidang kompleks.
+                </p>
+                <div class="complex-equation small-equation">
+                    f′(z) = 2z
+                </div>
+                <p>
+                    Karena fungsi ini terdiferensialkan di setiap
+                    titik, f(z) = z² merupakan fungsi entire.
+                </p>
+            </article>
+
+            <article class="complex-operation-card">
+                <h3>Contoh Bukan Fungsi Analitik</h3>
+                <p>
+                    Fungsi konjugat kompleks f(z) = z̄ dapat ditulis
+                    dalam bentuk bagian real dan imajiner.
+                </p>
+                <div class="complex-equation small-equation">
+                    u = x
+                    <br>
+                    v = −y
+                </div>
+                <p>
+                    Karena uₓ = 1 sedangkan vᵧ = −1, persamaan
+                    Cauchy-Riemann tidak terpenuhi.
+                </p>
+            </article>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 4 — Apakah f(z) = z̄ Analitik?</h3>
+
+            <p>
+                Uji fungsi konjugat kompleks menggunakan persamaan
+                Cauchy-Riemann.
+            </p>
+
+            <button class="complex-reveal-btn"
+                data-target="analyticAnswer4"
+                aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="analyticAnswer4" hidden>
+                <p>Karena z = x + iy, maka konjugatnya adalah:</p>
+
+                <div class="complex-equation">
+                    f(z) = z̄ = x − iy
+                </div>
+
+                <p>Dengan demikian:</p>
+
+                <div class="complex-equation">
+                    u = x
+                    <br>
+                    v = −y
+                    <br><br>
+                    uₓ = 1
+                    <br>
+                    vᵧ = −1
+                </div>
+
+                <p>
+                    Persamaan pertama Cauchy-Riemann mengharuskan
+                    uₓ = vᵧ. Akan tetapi, 1 tidak sama dengan −1.
+                </p>
+
+                <div class="complex-equation">
+                    1 ≠ −1
+                </div>
+
+                <p>
+                    Jadi, persamaan Cauchy-Riemann gagal di setiap titik.
+                    Fungsi f(z) = z̄ tidak terdiferensialkan secara
+                    kompleks di titik mana pun dan bukan fungsi analitik.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERI 5 -->
+    <section class="complex-section lesson-section" id="fungsi-harmonik">
+        <span class="lesson-number">MATERI 05</span>
+        <h2>Hubungan Fungsi Analitik dan Fungsi Harmonik</h2>
+
+        <p>
+            Fungsi harmonik adalah fungsi dua variabel yang memenuhi
+            persamaan Laplace. Jika f(z) = u(x,y) + iv(x,y) analitik,
+            maka bagian real dan bagian imajinernya memenuhi persamaan
+            Laplace dengan asumsi turunan kedua yang diperlukan tersedia.
+        </p>
+
+        <div class="complex-equation">
+            ∂²u/∂x² + ∂²u/∂y² = 0
+            <br><br>
+            ∂²v/∂x² + ∂²v/∂y² = 0
+        </div>
+
+        <div class="complex-definition-grid">
+            <div>
+                <h3>Bagian Real</h3>
+                <p>
+                    Bagian real u(x,y) dari fungsi analitik memenuhi
+                    persamaan Laplace.
+                </p>
+                <div class="complex-equation small-equation">
+                    ∇²u = 0
+                </div>
+            </div>
+
+            <div>
+                <h3>Bagian Imajiner</h3>
+                <p>
+                    Bagian imajiner v(x,y) juga memenuhi persamaan
+                    Laplace. Keduanya disebut pasangan harmonik.
+                </p>
+                <div class="complex-equation small-equation">
+                    ∇²v = 0
+                </div>
+            </div>
+        </div>
+
+        <div class="complex-example">
+            <h3>Contoh 5 — Memeriksa Fungsi Harmonik</h3>
+
+            <p>Diberikan bagian real fungsi:</p>
+
+            <div class="complex-equation">
+                u(x,y) = x² − y²
+            </div>
+
+            <button class="complex-reveal-btn"
+                data-target="analyticAnswer5"
+                aria-expanded="false">
+                Lihat Pembahasan
+            </button>
+
+            <div class="complex-answer" id="analyticAnswer5" hidden>
+                <p>Hitung turunan parsial kedua terhadap x.</p>
+
+                <div class="complex-equation">
+                    uₓ = 2x
+                    <br>
+                    uₓₓ = 2
+                </div>
+
+                <p>Hitung turunan parsial kedua terhadap y.</p>
+
+                <div class="complex-equation">
+                    uᵧ = −2y
+                    <br>
+                    uᵧᵧ = −2
+                </div>
+
+                <p>Substitusikan ke persamaan Laplace.</p>
+
+                <div class="complex-equation">
+                    uₓₓ + uᵧᵧ = 0
+                    <br>
+                    2 + (−2) = 0
+                </div>
+
+                <p>
+                    Persamaan Laplace terpenuhi. Jadi, u(x,y) = x² − y²
+                    merupakan fungsi harmonik di seluruh bidang real.
+                </p>
+            </div>
+        </div>
+
+        <div class="complex-note">
+            <strong>Penerapan dalam fisika</strong>
+            <p>
+                Persamaan Laplace digunakan dalam persoalan potensial
+                elektrostatik di daerah tanpa muatan dan distribusi suhu
+                tunak tanpa sumber panas internal. Konsep fungsi harmonik
+                membantu menghubungkan analisis kompleks dengan fenomena fisika.
+            </p>
+        </div>
+    </section>
+
+    <!-- RINGKASAN -->
+    <section class="complex-section">
+        <div class="complex-summary">
+            <span class="complex-label">RINGKASAN MATERI</span>
+            <h2>Konsep yang Perlu Diingat</h2>
+
+            <div class="complex-summary-list">
+                <div>
+                    <span>01</span>
+                    <p>
+                        Fungsi kompleks dapat ditulis sebagai
+                        f(z) = u(x,y) + iv(x,y).
+                    </p>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <p>
+                        Turunan kompleks didefinisikan melalui limit
+                        yang harus tidak bergantung pada arah pendekatan.
+                    </p>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <p>
+                        Persamaan Cauchy-Riemann adalah uₓ = vᵧ
+                        dan uᵧ = −vₓ.
+                    </p>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <p>
+                        Fungsi analitik terdiferensialkan secara kompleks
+                        pada setiap titik dalam suatu daerah.
+                    </p>
+                </div>
+
+                <div>
+                    <span>05</span>
+                    <p>
+                        Bagian real dan imajiner dari fungsi analitik
+                        memenuhi persamaan Laplace dalam kondisi yang sesuai.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section class="complex-section quiz-section" id="latihan">
+        <div class="complex-section-heading">
+            <span class="complex-label">UJI PEMAHAMAN</span>
+            <h2>Latihan Fungsi Analitik</h2>
+            <p>
+                Uji pemahamanmu melalui lima pertanyaan berikut.
+                Pilih satu jawaban yang paling tepat untuk setiap soal.
+            </p>
+        </div>
+
+        <form id="analyticQuiz">
+
+            <fieldset class="complex-question">
+                <legend>1. Bentuk umum fungsi kompleks adalah ...</legend>
+
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    f(z) = u(x,y) + iv(x,y)
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    f(z) = x + y saja
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    f(z) = u(x) + v(y) tanpa komponen imajiner
+                </label>
+
+                <p class="question-feedback" id="feedback1"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>2. Manakah persamaan Cauchy-Riemann yang benar?</legend>
+
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    uₓ = −vᵧ dan uᵧ = vₓ
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    uₓ = vᵧ dan uᵧ = −vₓ
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    uₓ = uᵧ dan vₓ = vᵧ
+                </label>
+
+                <p class="question-feedback" id="feedback2"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>3. Turunan dari f(z) = z² adalah ...</legend>
+
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    z²
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    2z
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    2
+                </label>
+
+                <p class="question-feedback" id="feedback3"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>4. Apakah f(z) = z̄ analitik?</legend>
+
+                <label>
+                    <input type="radio" name="q4" value="a">
+                    Ya, di seluruh bidang kompleks
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="b">
+                    Ya, hanya ketika x = y
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="c">
+                    Tidak, karena tidak memenuhi persamaan Cauchy-Riemann
+                </label>
+
+                <p class="question-feedback" id="feedback4"></p>
+            </fieldset>
+
+            <fieldset class="complex-question">
+                <legend>5. Persamaan Laplace untuk fungsi harmonik u adalah ...</legend>
+
+                <label>
+                    <input type="radio" name="q5" value="a">
+                    uₓ + uᵧ = 0
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="b">
+                    uₓₓ + uᵧᵧ = 0
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="c">
+                    uₓₓ − uᵧᵧ = 1
+                </label>
+
+                <p class="question-feedback" id="feedback5"></p>
+            </fieldset>
+
+            <button type="submit" class="complex-btn primary">
+                Periksa Jawaban
+            </button>
+
+            <button type="button" id="resetAnalyticQuiz"
+                class="complex-btn secondary">
+                Ulangi Latihan
+            </button>
+
+            <div id="analyticResult"
+                class="complex-quiz-result"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+        </form>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="complex-finish">
+        <span class="complex-label">SELESAI BELAJAR</span>
+        <h2>Memahami Fungsi Analitik</h2>
+        <p>
+            Kamu telah mempelajari fungsi kompleks, turunan kompleks,
+            persamaan Cauchy-Riemann, fungsi analitik, dan fungsi harmonik.
+            Gunakan contoh soal untuk memperkuat pemahaman sebelum
+            melanjutkan ke materi berikutnya.
+        </p>
+
+        <div class="complex-hero-actions">
+            <a href="materi.html" class="complex-btn primary">
+                ← Kembali ke Daftar Materi
+            </a>
+            <a href="simulasi.html" class="complex-btn secondary">
+                Jelajahi Simulasi
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="complex-footer">
+    <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+    <p>Media Pembelajaran Fisika Matematika 2</p>
+</footer>
+
+<script>
+    // Buka dan tutup pembahasan contoh soal
+    document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            const answer = document.getElementById(button.dataset.target);
+
+            if (!answer) return;
+
+            answer.hidden = !answer.hidden;
+
+            button.setAttribute(
+                "aria-expanded",
+                String(!answer.hidden)
+            );
+
+            button.textContent = answer.hidden
+                ? "Lihat Pembahasan"
+                : "Sembunyikan Pembahasan";
+        });
+    });
+
+    // Kunci jawaban dan pembahasan kuis
+    const analyticAnswers = {
+        q1: {
+            answer: "a",
+            explanation:
+                "Fungsi kompleks dapat diuraikan menjadi bagian real u(x,y) dan bagian imajiner v(x,y)."
+        },
+        q2: {
+            answer: "b",
+            explanation:
+                "Persamaan Cauchy-Riemann adalah uₓ = vᵧ dan uᵧ = −vₓ."
+        },
+        q3: {
+            answer: "b",
+            explanation:
+                "Turunan kompleks dari z² adalah 2z."
+        },
+        q4: {
+            answer: "c",
+            explanation:
+                "Untuk f(z) = z̄, uₓ = 1 sedangkan vᵧ = −1 sehingga Cauchy-Riemann gagal."
+        },
+        q5: {
+            answer: "b",
+            explanation:
+                "Fungsi harmonik memenuhi persamaan Laplace uₓₓ + uᵧᵧ = 0."
+        }
+    };
+
+    const analyticQuiz = document.getElementById("analyticQuiz");
+    const analyticResult = document.getElementById("analyticResult");
+
+    analyticQuiz.addEventListener("submit", event => {
+        event.preventDefault();
+
+        let score = 0;
+        let answered = 0;
+
+        Object.entries(analyticAnswers).forEach(([question, data], index) => {
+            const selected = analyticQuiz.querySelector(
+                `input[name="${question}"]:checked`
+            );
+
+            const feedback = document.getElementById(`feedback${index + 1}`);
+
+            if (!selected) {
+                feedback.textContent = "Belum dijawab. " + data.explanation;
+                feedback.className = "question-feedback";
+                return;
+            }
+
+            answered++;
+
+            if (selected.value === data.answer) {
+                score++;
+                feedback.textContent = "Benar! " + data.explanation;
+                feedback.className = "question-feedback correct";
+            } else {
+                feedback.textContent = "Belum tepat. " + data.explanation;
+                feedback.className = "question-feedback incorrect";
+            }
+        });
+
+        analyticResult.hidden = false;
+        analyticResult.textContent =
+            `Nilai kamu: ${score}/5 (${score * 20}/100). ` +
+            `Kamu menjawab ${answered} dari 5 soal. ` +
+            (score === 5
+                ? "Hebat! Semua jawaban benar."
+                : "Pelajari kembali pembahasan, lalu coba lagi.");
+    });
+
+    // Reset kuis
+    document.getElementById("resetAnalyticQuiz").addEventListener("click", () => {
+        analyticQuiz.reset();
+
+        for (let i = 1; i <= 5; i++) {
+            const feedback = document.getElementById(`feedback${i}`);
+            feedback.textContent = "";
+            feedback.className = "question-feedback";
+        }
+
+        analyticResult.hidden = true;
+        analyticResult.textContent = "";
+    });
+</script>
+
+</body>
+</html>
