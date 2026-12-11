@@ -2555,3 +2555,461 @@ canvas {
         height: 260px;
     }
 }
+
+/* =========================================
+   PHY MATH LEARN — GLOBAL DESIGN SYSTEM
+   Tahap 1: Konsistensi dan Responsivitas
+========================================= */
+
+:root {
+    --content-width: 1200px;
+    --page-gutter: clamp(20px, 5vw, 84px);
+    --section-space: clamp(36px, 5vw, 64px);
+    --card-padding: clamp(18px, 2.2vw, 26px);
+    --radius: 16px;
+    --radius-small: 10px;
+    --shadow: 0 6px 20px rgba(47, 52, 55, 0.07);
+    --shadow-hover: 0 10px 26px rgba(47, 52, 55, 0.11);
+}
+
+/* Dasar halaman */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+/* Jarak dan lebar konten */
+
+section {
+    padding: var(--section-space) var(--page-gutter);
+}
+
+.page-heading {
+    padding: clamp(36px, 4vw, 52px) var(--page-gutter) 24px;
+}
+
+.page-heading h1 {
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    line-height: 1.75;
+}
+
+/* Navbar konsisten */
+
+.navbar {
+    min-height: 72px;
+    padding: 14px var(--page-gutter);
+    gap: 18px;
+}
+
+.navbar nav {
+    gap: clamp(12px, 2vw, 24px);
+}
+
+.navbar nav a {
+    line-height: 1.5;
+}
+
+/* Sistem kartu global */
+
+.card,
+.material-card,
+.tutorial-card,
+.about-card,
+.team-card,
+.lesson-content,
+.simulation-container,
+.cauchy-card,
+.cauchy-example,
+.cauchy-formula-card,
+.complex-page .complex-goal-card,
+.complex-page .complex-topic-card,
+.complex-page .complex-operation-card,
+.complex-page .complex-example,
+.complex-page .complex-visualizer {
+    border-radius: var(--radius);
+}
+
+/* Padding kartu */
+
+.card,
+.material-card,
+.tutorial-card,
+.about-card,
+.team-card {
+    padding: var(--card-padding);
+}
+
+/* Judul dan paragraf di dalam kartu */
+
+.card h2,
+.card h3,
+.material-card h2,
+.material-card h3,
+.tutorial-card h2,
+.tutorial-card h3,
+.about-card h2,
+.about-card h3 {
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.card p,
+.material-card p,
+.tutorial-card p,
+.about-card p,
+.team-card p {
+    line-height: 1.75;
+}
+
+/* Efek hover yang seragam */
+
+.card,
+.material-card,
+.tutorial-card,
+.simulation-topic,
+.complex-page .complex-topic-card {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card:hover,
+.material-card:hover,
+.tutorial-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Tombol utama */
+
+.btn,
+button.btn {
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: var(--radius-small);
+    line-height: 1.5;
+}
+
+.btn:focus-visible,
+button:focus-visible,
+.navbar a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Konten materi */
+
+.lesson-content,
+.simulation-container {
+    width: min(100%, var(--content-width));
+    margin: 24px auto;
+    padding: var(--card-padding);
+}
+
+.formula,
+.complex-page .complex-equation,
+.cauchy-equation {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+}
+
+/* Grid: kolom tidak boleh meluber */
+
+.card-container,
+.cards,
+.material-grid,
+.tutorial-grid,
+.team-grid,
+.simulation-topic-grid,
+.complex-page .complex-goal-grid,
+.complex-page .complex-topic-grid,
+.complex-page .complex-operation-grid,
+.cauchy-grid {
+    min-width: 0;
+}
+
+.card-container > *,
+.cards > *,
+.material-grid > *,
+.tutorial-grid > *,
+.team-grid > *,
+.simulation-topic-grid > * {
+    min-width: 0;
+}
+
+/* Grafik dan simulasi */
+
+.simulation-layout {
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(0, 1fr);
+    gap: 20px;
+}
+
+.simulation-panel,
+.simulation-controls,
+.explanation-card {
+    min-width: 0;
+    max-width: 100%;
+    border-radius: var(--radius);
+}
+
+.complex-chart-wrap,
+.chart-wrap,
+.canvas-wrap {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+/* Footer */
+
+footer,
+.complex-page .complex-footer,
+.cauchy-footer {
+    margin-top: 32px;
+    padding: 26px var(--page-gutter);
+}
+
+footer p {
+    line-height: 1.7;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    :root {
+        --page-gutter: 5%;
+        --section-space: 44px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .card-container,
+    .cards,
+    .team-grid,
+    .complex-page .complex-goal-grid,
+    .cauchy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .simulation-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .complex-page .complex-hero {
+        gap: 28px;
+    }
+}
+
+/* =========================================
+   HP
+========================================= */
+
+@media (max-width: 600px) {
+    :root {
+        --page-gutter: 20px;
+        --section-space: 36px;
+        --card-padding: 18px;
+    }
+
+    .navbar {
+        position: relative;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 20px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        gap: 10px 16px;
+    }
+
+    .navbar nav a {
+        font-size: 0.82rem;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    section {
+        padding: var(--section-space) var(--page-gutter);
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 42px var(--page-gutter);
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 9vw, 2.6rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .hero p {
+        font-size: 0.94rem;
+        line-height: 1.75;
+    }
+
+    .page-heading {
+        padding: 38px 20px 20px;
+    }
+
+    .page-heading h1 {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+    }
+
+    .card-container,
+    .cards,
+    .material-grid,
+    .tutorial-grid,
+    .team-grid,
+    .simulation-topic-grid,
+    .complex-page .complex-goal-grid,
+    .complex-page .complex-topic-grid,
+    .complex-page .complex-operation-grid,
+    .complex-page .complex-definition-grid,
+    .cauchy-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .card,
+    .material-card,
+    .tutorial-card,
+    .about-card,
+    .team-card,
+    .lesson-content,
+    .simulation-container {
+        padding: var(--card-padding);
+    }
+
+    .simulation-panel,
+    .simulation-controls,
+    .explanation-card {
+        padding: 18px;
+    }
+
+    .complex-page .complex-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 42px 20px;
+    }
+
+    .complex-page .complex-section,
+    .complex-page .complex-finish,
+    .cauchy-section {
+        padding: 38px 20px;
+    }
+
+    .complex-page .complex-hero-formula,
+    .cauchy-formula-card {
+        padding: 24px 18px;
+    }
+
+    .simulation-card-heading,
+    .visualizer-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .simulation-detail .complex-chart-wrap,
+    .complex-chart-wrap {
+        height: 260px;
+    }
+
+    .simulation-panel canvas,
+    .simulation-detail canvas {
+        height: 260px;
+    }
+
+    .complex-page .complex-slider-control {
+        grid-template-columns: minmax(0, 1fr) 38px;
+    }
+
+    .complex-page .complex-result-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .complex-page .complex-summary-list > div {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .btn,
+    button.btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    footer,
+    .complex-page .complex-footer,
+    .cauchy-footer {
+        padding: 22px 20px;
+    }
+}
+
+/* Menghormati pengaturan pengurangan animasi */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
