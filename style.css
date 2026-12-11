@@ -3013,3 +3013,234 @@ footer p {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* =========================================
+   PHY MATH LEARN — GLOBAL RESPONSIVE FIX
+   Tambahkan di bagian paling bawah style.css
+========================================= */
+
+/* 1. Ukuran elemen lebih konsisten */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* 2. Media tidak melewati batas layar */
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+canvas,
+svg {
+    max-width: 100%;
+}
+
+/* 3. Konten tidak menempel ke tepi layar */
+main,
+.section,
+.container {
+    min-width: 0;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* 4. Navigasi lebih fleksibel */
+.navbar {
+    max-width: 100%;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.navbar a {
+    overflow-wrap: anywhere;
+}
+
+/* 5. Kotak dan kartu tidak melewati lebar induknya */
+.card,
+.feature-card,
+.material-card,
+.simulation-card,
+.tutorial-card,
+.reference-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* 6. Tombol tetap nyaman digunakan */
+button,
+.btn,
+.button {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* 7. Tabel dan rumus panjang tetap terkendali */
+table {
+    max-width: 100%;
+}
+
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.math,
+.formula,
+.equation {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* 8. Tampilan tablet */
+@media (max-width: 900px) {
+    .navbar {
+        gap: 14px;
+    }
+
+    .navbar nav {
+        gap: 10px 16px;
+    }
+
+    .section {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+/* 9. Tampilan HP */
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 72px;
+    }
+
+    section {
+        scroll-margin-top: 72px;
+    }
+
+    .navbar {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .navbar nav {
+        gap: 8px 12px;
+    }
+
+    .section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .card,
+    .feature-card,
+    .material-card,
+    .simulation-card,
+    .tutorial-card,
+    .reference-card {
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    button,
+    .btn,
+    .button {
+        max-width: 100%;
+    }
+}
+
+/* =====================================
+   FIX: SHAPE LATIHAN SOAL
+===================================== */
+
+.question-card,
+.question-box,
+.quiz-card,
+.quiz-question,
+.exercise-card,
+.soal-card {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.question-card *,
+.question-box *,
+.quiz-card *,
+.quiz-question *,
+.exercise-card *,
+.soal-card * {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Teks pertanyaan */
+.question-card p,
+.question-box p,
+.quiz-card p,
+.quiz-question p,
+.exercise-card p,
+.soal-card p {
+    margin-top: 0;
+    line-height: 1.7;
+    white-space: normal;
+}
+
+/* Pilihan jawaban */
+.question-card label,
+.question-box label,
+.quiz-card label,
+.quiz-question label,
+.exercise-card label,
+.soal-card label {
+    display: block;
+    max-width: 100%;
+    line-height: 1.6;
+    white-space: normal;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .question-card,
+    .question-box,
+    .quiz-card,
+    .quiz-question,
+    .exercise-card,
+    .soal-card {
+        padding: 16px;
+    }
+}

@@ -1,246 +1,273 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tutorial | PhyMath Learn</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial | PhyMath Learn</title>
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
-  <style>
-    .tutorial-page {
-      max-width: 1120px;
-      margin: auto;
-      padding: 40px 22px 70px;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    .tutorial-hero {
-      padding: 38px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #e7edf5, #f5eee4);
-      margin-bottom: 35px;
-    }
+    <style>
+        .tutorial-page {
+            max-width: 1120px;
+            margin: auto;
+            padding: 40px 22px 70px;
+        }
 
-    .tutorial-hero .eyebrow {
-      color: #58718a;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+        /* BAGIAN PEMBUKA */
+        .tutorial-hero {
+            padding: 38px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #e7edf5, #f5eee4);
+            margin-bottom: 45px;
+        }
 
-    .tutorial-hero h1 {
-      color: #293d51;
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.2;
-      margin: 12px 0;
-    }
+        .tutorial-hero .eyebrow {
+            color: #58718a;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
-    .tutorial-hero p {
-      max-width: 650px;
-      color: #5d6976;
-      line-height: 1.8;
-    }
+        .tutorial-hero h1 {
+            color: #293d51;
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.2;
+            margin: 12px 0;
+        }
 
-    .tutorial-grid {
-  display: flex;
-  justify-content: center;
-  margin-top: 24px;
-}
+        .tutorial-hero p {
+            max-width: 650px;
+            color: #5d6976;
+            line-height: 1.8;
+        }
 
-.tutorial-card {
-  width: 100%;
-  max-width: 600px;
-}
+        /* JUDUL VIDEO */
+        .tutorial-section {
+            text-align: center;
+        }
 
-    .tutorial-card {
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid #e6e9ed;
-      border-radius: 20px;
-      box-shadow: 0 8px 25px rgba(40, 55, 70, 0.06);
-      display: flex;
-      flex-direction: column;
-    }
+        .tutorial-section h2 {
+            color: #293d51;
+            margin-bottom: 10px;
+        }
 
-    
+        .tutorial-section > p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #65717e;
+            line-height: 1.8;
+        }
 
-.tutorial-thumbnail {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  background: #e9eef4;
-}
+        /* POSISI KARTU DI TENGAH */
+        .tutorial-grid {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
 
-.tutorial-thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
+        .tutorial-card {
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #e6e9ed;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(40, 55, 70, 0.06);
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
 
+        /* THUMBNAIL VIDEO */
+        .tutorial-thumbnail {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #e9eef4;
+            border-bottom: 1px solid #e6e9ed;
+        }
 
+        .tutorial-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-    .tutorial-content {
-      padding: 21px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+        /* ISI KARTU */
+        .tutorial-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
 
-    .tutorial-number {
-      color: #71869a;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+        .tutorial-number {
+            color: #71869a;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
 
-    .tutorial-content h3 {
-      margin: 9px 0;
-      color: #293d51;
-      font-size: 1.08rem;
-    }
+        .tutorial-content h3 {
+            margin: 9px 0;
+            color: #293d51;
+            font-size: 1.15rem;
+        }
 
-    .tutorial-content p {
-      color: #65717e;
-      font-size: 0.9rem;
-      line-height: 1.75;
-      flex: 1;
-    }
+        .tutorial-content p {
+            color: #65717e;
+            font-size: 0.9rem;
+            line-height: 1.75;
+            margin-bottom: 0;
+        }
 
-    .tutorial-button {
-      display: block;
-      margin-top: 15px;
-      padding: 12px 15px;
-      border-radius: 12px;
-      background: #405d78;
-      color: white;
-      text-decoration: none;
-      text-align: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: 0.2s;
-    }
+        /* TOMBOL INSTAGRAM */
+        .tutorial-button {
+            display: block;
+            margin-top: 20px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            background: #405d78;
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
 
-    .tutorial-button:hover {
-      background: #2e465d;
-      transform: translateY(-2px);
-    }
+        .tutorial-button:hover {
+            background: #2e465d;
+            transform: translateY(-2px);
+        }
 
-    .tutorial-note {
-      margin-top: 28px;
-      padding: 17px;
-      background: #f5f6f7;
-      color: #596675;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.8;
-    }
+        /* CATATAN */
+        .tutorial-note {
+            max-width: 600px;
+            margin: 28px auto 0;
+            padding: 17px;
+            background: #f5f6f7;
+            color: #596675;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            line-height: 1.8;
+        }
 
-    @media (max-width: 850px) {
-      .tutorial-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+        /* RESPONSIF HP */
+        @media (max-width: 560px) {
+            .tutorial-page {
+                padding: 25px 15px 45px;
+            }
 
-    @media (max-width: 560px) {
-      .tutorial-page {
-        padding: 25px 15px 45px;
-      }
+            .tutorial-hero {
+                padding: 25px 20px;
+            }
 
-      .tutorial-hero {
-        padding: 25px 20px;
-      }
+            .tutorial-content {
+                padding: 20px;
+            }
 
-      .tutorial-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+            .tutorial-note {
+                margin-top: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- NAVIGASI WEBSITE -->
-  <header class="navbar">
+    <!-- NAVIGASI WEBSITE -->
+    <header class="navbar">
         <a href="index.html" class="logo">⚛ PhyMath Learn</a>
-    <nav>
-      <a href="index.html">Beranda</a>
-      <a href="materi.html">Materi</a>
-      <a href="simulasi.html">Simulasi</a>
-      <a href="tutorial.html" aria-current="page">Tutorial</a>
-      <a href="tentang.html">Tentang</a>
-    </nav>
-  </header>
 
-  <main class="tutorial-page">
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="simulasi.html">Simulasi</a>
+            <a href="tutorial.html" aria-current="page">Tutorial</a>
+            <a href="tentang.html">Tentang</a>
+        </nav>
+    </header>
 
-    <section class="tutorial-hero">
-      <div class="eyebrow">Panduan Penggunaan Website</div>
-      <h1>Belajar Fismat Jadi Lebih Mudah!</h1>
-      <p>
-        Temukan cara menggunakan PhyMath Learn melalui video tutorial
-        singkat. Pelajari materi, eksplorasi simulasi interaktif,
-        dan pahami konsep Fisika Matematika II dengan lebih mudah.
-      </p>
-    </section>
+    <main class="tutorial-page">
 
-    <section>
-      <h2>Video Tutorial</h2>
-      <p>
-        Pilih video yang ingin kamu pelajari dan tonton panduannya
-        melalui Instagram.
-      </p>
+        <!-- BAGIAN PEMBUKA -->
+        <section class="tutorial-hero">
+            <div class="eyebrow">Panduan Penggunaan Website</div>
 
-      <div class="tutorial-grid">
+            <h1>Belajar Fismat Jadi Lebih Mudah!</h1>
 
-        <!-- VIDEO 1 -->
-        <article class="tutorial-card">
-<div 
-class="tutorial-thumbnail">
-  <img
-    src="./assets/laptop-phymath.png"
-    alt="Tutorial PhyMath Learn"
-  >
-</div>
-
-
-
-          <div class="tutorial-content">
-            <span class="tutorial-number">TUTORIAL</span>
-            <h3>Mengenal PhyMath Learn</h3>
             <p>
-              Kenali halaman Beranda, Materi, Simulasi, Tutorial,
-              dan Tentang serta fungsi setiap fitur website.
+                Temukan cara menggunakan PhyMath Learn melalui video tutorial
+                singkat. Pelajari materi, eksplorasi simulasi interaktif,
+                dan pahami konsep Fisika Matematika II dengan lebih mudah.
+            </p>
+        </section>
+
+        <!-- VIDEO TUTORIAL -->
+        <section class="tutorial-section">
+            <h2>Video Tutorial</h2>
+
+            <p>
+                Simak panduan singkat untuk mengenal fitur-fitur
+                yang tersedia di PhyMath Learn.
             </p>
 
-            <a
-              class="tutorial-button"
-              href="TEMPEL-LINK-INSTAGRAM-VIDEO-1-DI-SINI"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Tonton di Instagram ↗
-            </a>
-          </div>
-        </article>
+            <div class="tutorial-grid">
 
-      </div>
-    </section>
+                <article class="tutorial-card">
 
-    <div class="tutorial-note">
-      <strong>Tips:</strong> Klik tombol pada setiap kartu untuk
-      menonton video tutorial melalui Instagram. Jangan lupa
-      memberikan like jika video ini membantu proses belajarmu!
-    </div>
+                    <!-- GAMBAR THUMBNAIL -->
+                    <div class="tutorial-thumbnail">
+                        <img
+                            src="assets/laptop-phymath.png"
+                            alt="Thumbnail tutorial penggunaan PhyMath Learn"
+                            loading="lazy"
+                        >
+                    </div>
 
-  </main>
+                    <!-- INFORMASI VIDEO -->
+                    <div class="tutorial-content">
+                        <span class="tutorial-number">TUTORIAL</span>
+
+                        <h3>Mengenal PhyMath Learn</h3>
+
+                        <p>
+                            Kenali halaman Beranda, Materi, Simulasi,
+                            Tutorial, dan Tentang serta fungsi setiap
+                            fitur website.
+                        </p>
+
+                        <a
+                            class="tutorial-button"
+                            href="TEMPEL-LINK-INSTAGRAM-VIDEO-DI-SINI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Tonton di Instagram ↗
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATATAN -->
+        <div class="tutorial-note">
+            <strong>Selamat belajar!</strong>
+            Gunakan video tutorial ini sebagai panduan untuk
+            menjelajahi fitur-fitur PhyMath Learn dan memanfaatkan
+            media pembelajaran yang tersedia.
+        </div>
+
+    </main>
 
 </body>
 </html>
