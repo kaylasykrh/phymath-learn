@@ -2434,3 +2434,39 @@ footer p {
 .lesson-section h2 {
     margin-top: 0;
 }
+
+/* Shape tombol Mulai Belajar dan Tentang Proyek */
+.hero-actions a.btn-primary,
+.hero-actions a.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    min-height: 46px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.4;
+    border: 1px solid var(--primary);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Shape tombol Mulai Belajar */
+.hero-actions a.btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* Shape tombol Tentang Proyek */
+.hero-actions a.btn-secondary {
+    background: #FFFFFF;
+    color: var(--primary-dark);
+    border-color: #D7E3DC;
+}
+
+/* Efek saat kursor diarahkan ke tombol */
+.hero-actions a.btn-primary:hover,
+.hero-actions a.btn-secondary:hover {
+    transform: translateY(-2px);
+}
