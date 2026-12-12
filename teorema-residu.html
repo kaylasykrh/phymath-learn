@@ -4,1030 +4,1191 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Turunan Fungsi Analitik | PhyMath Learn</title>
-    <meta name="description" content="Pelajari turunan fungsi analitik, definisi turunan kompleks, persamaan Cauchy-Riemann, dan contoh soal interaktif.">
+    <meta name="description" content="Media pembelajaran Fisika Matematika 2 tentang deret Taylor, deret Laurent, titik singular, residu, dan Teorema Residu dengan contoh soal dan latihan interaktif.">
 
-    <link rel="stylesheet" href="style.css">
+    <title>Residu dan Teorema Residu | PhyMath Learn</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        .complex-page {
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        .complex-page h1,
-        .complex-page h2,
-        .complex-page h3 {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .complex-hero {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .complex-hero::before {
-            content: "";
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            background: rgba(116, 214, 175, 0.16);
-            top: -100px;
-            right: -50px;
-            filter: blur(5px);
-            pointer-events: none;
-        }
-
-        .complex-hero::after {
-            content: "";
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: rgba(255, 171, 205, 0.18);
-            bottom: -90px;
-            left: 35%;
-            filter: blur(5px);
-            pointer-events: none;
-        }
-
-        .complex-hero-content,
-        .complex-hero-formula {
-            position: relative;
-            z-index: 1;
-        }
-
-        .complex-hero-formula {
-            padding: 28px;
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.76);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 15px 40px rgba(42, 90, 74, 0.08);
-            text-align: center;
-        }
-
-        .main-formula {
-            font-size: clamp(19px, 3vw, 28px);
-            font-weight: 700;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-
-        .complex-topic-grid,
-        .complex-definition-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-        }
-
-        .complex-topic-card,
-        .complex-definition-grid > div {
-            padding: 22px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.82);
-            border: 1px solid rgba(117, 174, 150, 0.22);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .complex-topic-card:hover,
-        .complex-definition-grid > div:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(45, 95, 76, 0.09);
-        }
-
-        .lesson-section {
-            margin-top: 28px;
-            padding: 28px;
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(117, 174, 150, 0.22);
-        }
-
-        .complex-equation {
-            margin: 18px 0;
-            padding: 20px;
-            border-radius: 16px;
-            background: #edf8f1;
-            border: 1px solid #d1ebdc;
-            text-align: center;
-            font-size: clamp(17px, 2.4vw, 23px);
-            font-weight: 600;
-            line-height: 1.9;
-            overflow-wrap: anywhere;
-        }
-
-        .complex-note {
-            margin: 18px 0;
-            padding: 16px 18px;
-            border-left: 4px solid #78c6a3;
-            border-radius: 10px;
-            background: #f0faf5;
-            line-height: 1.8;
-        }
-
-        .complex-example {
-            margin-top: 20px;
-            padding: 22px;
-            border-radius: 18px;
-            background: #fff7fb;
-            border: 1px solid #f3d6e5;
-        }
-
-        .complex-reveal-btn {
-            margin-top: 12px;
-            padding: 11px 18px;
-            border: none;
-            border-radius: 12px;
-            background: #d9f2e4;
-            color: #245b46;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .complex-reveal-btn:hover {
-            background: #bde8d0;
-            transform: translateY(-1px);
-        }
-
-        .complex-answer {
-            display: none;
-            margin-top: 16px;
-            padding: 16px;
-            border-radius: 12px;
-            background: #ffffff;
-            line-height: 1.9;
-        }
-
-        .complex-answer.show {
-            display: block;
-            animation: appear 0.3s ease;
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(5px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .small-equation {
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.9;
-            overflow-wrap: anywhere;
-        }
-
-        .complex-simulator {
-            padding: 26px;
-            margin-top: 20px;
-            border-radius: 24px;
-            background: linear-gradient(135deg, #eefaf3, #fff2f8);
-            border: 1px solid #d8eadf;
-        }
-
-        .complex-control {
-            margin: 18px 0;
-        }
-
-        .complex-control label {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .complex-control input[type="range"] {
-            width: 100%;
-            accent-color: #55ae86;
-            cursor: pointer;
-        }
-
-        .complex-result-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .complex-result-item {
-            padding: 16px;
-            border-radius: 16px;
-            background: white;
-            border: 1px solid #dcece3;
-        }
-
-        .complex-result-item span {
-            display: block;
-            margin-bottom: 8px;
-            color: #64766d;
-            font-size: 13px;
-        }
-
-        .complex-result-item strong {
-            font-size: 19px;
-            overflow-wrap: anywhere;
-        }
-
-        .quiz-section {
-            margin-top: 30px;
-            padding: 28px;
-            border-radius: 24px;
-            background: #f4f0ff;
-            border: 1px solid #e3d9fa;
-        }
-
-        .complex-question {
-            margin-top: 22px;
-            padding: 18px;
-            border-radius: 16px;
-            background: #ffffff;
-        }
-
-        .complex-question p {
-            font-weight: 700;
-            line-height: 1.7;
-        }
-
-        .complex-question label {
-            display: block;
-            margin: 10px 0;
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: #faf9ff;
-            border: 1px solid #e9e4f7;
-            cursor: pointer;
-        }
-
-        .complex-question label:hover {
-            background: #f0eaff;
-        }
-
-        .question-feedback {
-            margin-top: 10px;
-            font-weight: 600;
-            line-height: 1.7;
-        }
-
-        .complex-quiz-result {
-            margin-top: 18px;
-            padding: 18px;
-            border-radius: 14px;
-            background: #ffffff;
-            font-weight: 700;
-            line-height: 1.8;
-        }
-
-        .complex-finish {
-            margin-top: 28px;
-            padding: 24px;
-            border-radius: 22px;
-            background: #e9f8ef;
-            border: 1px solid #ccebd8;
-        }
-
-        .complex-btn {
-            display: inline-block;
-            padding: 12px 18px;
-            margin: 6px 6px 0 0;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .complex-btn-primary {
-            background: #3e9c73;
-            color: white;
-        }
-
-        .complex-btn-secondary {
-            background: white;
-            color: #28684d;
-            border: 1px solid #cce8d8;
-        }
-
-        .complex-footer {
-            margin-top: 45px;
-            padding: 24px 0;
-            text-align: center;
-            color: #718078;
-            font-size: 14px;
-        }
-
-        @media (max-width: 650px) {
-            .lesson-section,
-            .quiz-section,
-            .complex-simulator {
-                padding: 19px;
-            }
-
-            .complex-hero-formula {
-                padding: 20px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="materi.css">
 </head>
 
 <body class="complex-page">
 
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <a href="index.html" class="logo">PhyMath <span>Learn</span></a>
+    <header class="navbar">
+        <a href="index.html" class="logo">⚛ PhyMath Learn</a>
 
-        <div class="nav-links">
+        <nav>
             <a href="index.html">Beranda</a>
             <a href="materi.html" class="active">Materi</a>
             <a href="simulasi.html">Simulasi</a>
             <a href="tutorial.html">Tutorial</a>
             <a href="tentang.html">Tentang</a>
-        </div>
-    </nav>
-
-    <!-- HERO -->
-    <header class="complex-hero">
-        <div class="complex-hero-content">
-            <span class="complex-label">FISIKA MATEMATIKA II · FUNGSI KOMPLEKS</span>
-
-            <h1>Turunan Fungsi Analitik</h1>
-
-            <p>
-                Memahami bagaimana turunan bekerja pada fungsi kompleks,
-                bagaimana persamaan Cauchy-Riemann digunakan, dan mengapa
-                konsep ini penting dalam matematika serta fisika.
-            </p>
-
-            <div class="complex-hero-actions">
-                <a href="#konsep" class="complex-btn complex-btn-primary">
-                    Mulai Belajar
-                </a>
-                <a href="#latihan" class="complex-btn complex-btn-secondary">
-                    Coba Latihan
-                </a>
-            </div>
-        </div>
-
-        <div class="complex-hero-formula">
-            <p>Definisi turunan fungsi kompleks</p>
-            <div class="main-formula">
-                f′(z₀) = lim Δz→0
-                <br>
-                [f(z₀ + Δz) − f(z₀)] / Δz
-            </div>
-            <p>
-                Turunan harus menghasilkan nilai limit yang sama
-                untuk semua arah pendekatan di bidang kompleks.
-            </p>
-        </div>
+        </nav>
     </header>
 
     <main>
 
-        <!-- PETA MATERI -->
-        <section class="complex-section" id="konsep">
-            <div class="complex-section-heading">
-                <span class="complex-label">PETA PEMBELAJARAN</span>
-                <h2>Apa yang Akan Dipelajari?</h2>
+        <!-- HERO -->
+        <section class="complex-hero">
+            <div class="complex-hero-content">
+                <span class="complex-label">FISIKA MATEMATIKA 2</span>
+
+                <h1>Residu dan <span>Teorema Residu</span></h1>
+
                 <p>
-                    Pelajari konsep secara bertahap, mulai dari definisi
-                    turunan hingga pengujian fungsi analitik.
+                    Pelajari deret Taylor, deret Laurent, titik singular,
+                    dan residu sebagai dasar untuk menyelesaikan integral
+                    kompleks melalui Teorema Residu.
+                </p>
+
+                <div class="complex-hero-actions">
+                    <a href="#materi-residu" class="complex-btn primary">
+                        Mulai Belajar →
+                    </a>
+
+                    <a href="#latihan-residu" class="complex-btn secondary">
+                        Coba Latihan
+                    </a>
+                </div>
+            </div>
+
+            <div class="complex-hero-formula">
+                <span class="formula-caption">TEOREMA RESIDU</span>
+
+                <div class="main-formula">
+                    ∮ f(z) dz = 2πi Σ Res(f, aₖ)
+                </div>
+
+                <div class="formula-divider"></div>
+
+                <p>f(z) = fungsi kompleks</p>
+                <p>aₖ = titik singular di dalam kontur</p>
+                <p>Res(f, aₖ) = residu pada aₖ</p>
+            </div>
+        </section>
+
+        <!-- TUJUAN PEMBELAJARAN -->
+        <section class="complex-section learning-goals">
+            <div class="complex-section-heading">
+                <span class="complex-label">SEBELUM MEMULAI</span>
+
+                <h2>Tujuan Pembelajaran</h2>
+
+                <p>
+                    Setelah mempelajari materi ini, kamu diharapkan mampu:
+                </p>
+            </div>
+
+            <div class="complex-goal-grid">
+
+                <article class="complex-goal-card">
+                    <span class="complex-icon">01</span>
+                    <h3>Memahami Deret</h3>
+                    <p>
+                        Menjelaskan representasi fungsi kompleks melalui
+                        deret Taylor dan deret Laurent.
+                    </p>
+                </article>
+
+                <article class="complex-goal-card">
+                    <span class="complex-icon">02</span>
+                    <h3>Mengidentifikasi Singularitas</h3>
+                    <p>
+                        Mengenali titik singular dan membedakan jenis
+                        singularitas fungsi kompleks.
+                    </p>
+                </article>
+
+                <article class="complex-goal-card">
+                    <span class="complex-icon">03</span>
+                    <h3>Menghitung Residu</h3>
+                    <p>
+                        Menentukan residu menggunakan deret Laurent,
+                        limit, atau turunan.
+                    </p>
+                </article>
+
+                <article class="complex-goal-card">
+                    <span class="complex-icon">04</span>
+                    <h3>Menerapkan Teorema</h3>
+                    <p>
+                        Menghitung integral kontur tertutup dengan
+                        menjumlahkan residu di dalam kontur.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PETA MATERI -->
+        <section class="complex-section" id="materi-residu">
+            <div class="complex-section-heading">
+                <span class="complex-label">PETA MATERI</span>
+
+                <h2>Jelajahi Materi</h2>
+
+                <p>
+                    Pilih subbab untuk langsung menuju pembahasannya.
                 </p>
             </div>
 
             <div class="complex-topic-grid">
-                <article class="complex-topic-card">
-                    <span class="lesson-number">01</span>
-                    <h3>Definisi Turunan</h3>
-                    <p>
-                        Memahami limit dan syarat keberadaan turunan
-                        pada fungsi bilangan kompleks.
-                    </p>
-                </article>
 
-                <article class="complex-topic-card">
-                    <span class="lesson-number">02</span>
-                    <h3>Cauchy-Riemann</h3>
-                    <p>
-                        Menguji keterkaitan turunan parsial bagian real
-                        dan imajiner suatu fungsi.
-                    </p>
-                </article>
+                <a href="#materi-taylor" class="complex-topic-card">
+                    <span>01</span>
+                    <div>
+                        <h3>Deret Taylor</h3>
+                        <p>
+                            Representasi fungsi analitik menggunakan
+                            deret pangkat.
+                        </p>
+                    </div>
+                    <b aria-hidden="true">↗</b>
+                </a>
 
-                <article class="complex-topic-card">
-                    <span class="lesson-number">03</span>
-                    <h3>Fungsi Analitik</h3>
-                    <p>
-                        Membedakan fungsi yang terdiferensialkan di satu
-                        titik dan fungsi yang analitik pada suatu daerah.
-                    </p>
-                </article>
+                <a href="#materi-laurent" class="complex-topic-card">
+                    <span>02</span>
+                    <div>
+                        <h3>Deret Laurent</h3>
+                        <p>
+                            Representasi fungsi yang dapat memuat
+                            pangkat negatif.
+                        </p>
+                    </div>
+                    <b aria-hidden="true">↗</b>
+                </a>
 
-                <article class="complex-topic-card">
-                    <span class="lesson-number">04</span>
-                    <h3>Fungsi Harmonik</h3>
-                    <p>
-                        Menjelajahi hubungan fungsi analitik dengan
-                        persamaan Laplace.
-                    </p>
-                </article>
+                <a href="#materi-singular" class="complex-topic-card">
+                    <span>03</span>
+                    <div>
+                        <h3>Titik Singular</h3>
+                        <p>
+                            Memahami singularitas yang terisolasi
+                            pada fungsi kompleks.
+                        </p>
+                    </div>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="#materi-residu" class="complex-topic-card">
+                    <span>04</span>
+                    <div>
+                        <h3>Residu Fungsi</h3>
+                        <p>
+                            Menentukan koefisien suku berpangkat −1
+                            pada deret Laurent.
+                        </p>
+                    </div>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="#materi-teorema" class="complex-topic-card">
+                    <span>05</span>
+                    <div>
+                        <h3>Teorema Residu</h3>
+                        <p>
+                            Menghitung integral kontur dengan
+                            menggunakan residu.
+                        </p>
+                    </div>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="#latihan-residu" class="complex-topic-card">
+                    <span>06</span>
+                    <div>
+                        <h3>Latihan Interaktif</h3>
+                        <p>
+                            Menguji pemahaman melalui soal pilihan
+                            ganda dan pembahasan.
+                        </p>
+                    </div>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
             </div>
         </section>
 
-        <!-- MATERI 1 -->
-        <section class="lesson-section">
-            <span class="complex-label">MATERI 01</span>
-            <h2>Pengertian Turunan Fungsi Kompleks</h2>
+        <!-- MATERI 1: TAYLOR -->
+        <section class="complex-section lesson-section" id="materi-taylor">
+
+            <div class="lesson-number">MATERI 01</div>
+
+            <h2>Deret Taylor</h2>
 
             <p>
-                Pada fungsi real, turunan menggambarkan laju perubahan
-                suatu fungsi. Dalam fungsi kompleks, konsep turunan
-                diperluas ke bilangan kompleks yang berbentuk
-                <strong>z = x + iy</strong>, dengan x sebagai bagian real
-                dan y sebagai bagian imajiner.
+                Deret Taylor digunakan untuk menyatakan suatu fungsi
+                analitik sebagai penjumlahan deret pangkat di sekitar
+                titik tertentu. Jika fungsi f(z) analitik di sekitar
+                z = a, fungsi tersebut dapat dinyatakan sebagai:
             </p>
 
             <div class="complex-equation">
-                f′(z₀) = lim<sub>Δz → 0</sub>
-                [f(z₀ + Δz) − f(z₀)] / Δz
-            </div>
-
-            <p>Keterangan:</p>
-            <ul>
-                <li><strong>z₀</strong> adalah titik kompleks yang ditinjau.</li>
-                <li><strong>Δz</strong> adalah perubahan nilai kompleks.</li>
-                <li><strong>f(z₀ + Δz) − f(z₀)</strong> adalah perubahan fungsi.</li>
-                <li><strong>f′(z₀)</strong> adalah turunan fungsi di titik z₀, jika limitnya ada.</li>
-            </ul>
-
-            <div class="complex-note">
-                <strong>Hal penting:</strong> Δz dapat mendekati nol melalui
-                berbagai arah di bidang kompleks. Agar turunan ada, hasil
-                limit harus sama untuk semua arah pendekatan tersebut.
-            </div>
-        </section>
-
-        <!-- MATERI 2 -->
-        <section class="lesson-section">
-            <span class="complex-label">MATERI 02</span>
-            <h2>Persamaan Cauchy-Riemann</h2>
-
-            <p>
-                Misalkan fungsi kompleks ditulis dalam bentuk:
-            </p>
-
-            <div class="complex-equation">
-                f(z) = u(x,y) + iv(x,y)
+                f(z) = Σₙ₌₀∞ [f⁽ⁿ⁾(a)/n!](z − a)ⁿ
             </div>
 
             <p>
-                Di sini, u(x,y) adalah bagian real dan v(x,y) adalah
-                bagian imajiner. Jika fungsi terdiferensialkan kompleks
-                pada suatu titik dan turunan parsialnya ada, maka fungsi
-                tersebut memenuhi persamaan Cauchy-Riemann:
+                Bentuk beberapa suku awal deret Taylor adalah:
             </p>
 
             <div class="complex-equation">
-                ∂u/∂x = ∂v/∂y
-                <br>
-                ∂u/∂y = −∂v/∂x
+                f(z) = f(a) + f′(a)(z − a)
+                + f″(a)(z − a)²/2! + ...
             </div>
 
             <div class="complex-definition-grid">
                 <div>
-                    <h3>Persamaan Pertama</h3>
-                    <div class="small-equation">
-                        u<sub>x</sub> = v<sub>y</sub>
-                    </div>
+                    <h3>Titik pusat</h3>
+                    <p><strong>z = a</strong></p>
                     <p>
-                        Turunan bagian real terhadap x sama dengan
-                        turunan bagian imajiner terhadap y.
+                        Titik tempat nilai fungsi dan turunannya
+                        digunakan untuk membentuk deret.
                     </p>
                 </div>
 
                 <div>
-                    <h3>Persamaan Kedua</h3>
-                    <div class="small-equation">
-                        u<sub>y</sub> = −v<sub>x</sub>
-                    </div>
+                    <h3>Syarat analitik</h3>
+                    <p><strong>f(z) analitik</strong></p>
                     <p>
-                        Turunan bagian real terhadap y merupakan
-                        negatif turunan bagian imajiner terhadap x.
+                        Fungsi harus analitik pada lingkungan
+                        titik pusat yang digunakan.
                     </p>
                 </div>
             </div>
 
             <div class="complex-note">
-                <strong>Catatan:</strong> Persamaan Cauchy-Riemann merupakan
-                syarat perlu untuk terdiferensialkan kompleks. Jika turunan
-                parsial pertama kontinu di sekitar titik dan persamaan ini
-                terpenuhi, kondisi tersebut cukup untuk menjamin
-                terdiferensialkannya fungsi di titik itu.
+                <strong>Konsep penting</strong>
+                <p>
+                    Deret Taylor hanya memuat pangkat nol dan
+                    pangkat positif dari (z − a).
+                </p>
+                <p>
+                    Jika terdapat singularitas di titik pusat,
+                    deret Laurent dapat menjadi representasi yang
+                    lebih sesuai.
+                </p>
             </div>
-        </section>
-
-        <!-- CONTOH 1 -->
-        <section class="lesson-section">
-            <span class="complex-label">CONTOH SOAL 01</span>
-            <h2>Menguji Fungsi f(z) = z²</h2>
 
             <div class="complex-example">
-                <h3>Soal</h3>
+                <h3>Contoh Soal 1</h3>
+
                 <p>
-                    Tentukan apakah fungsi f(z) = z² memenuhi
-                    persamaan Cauchy-Riemann.
+                    Tentukan tiga suku pertama deret Taylor dari
+                    f(z) = eᶻ di sekitar z = 0.
                 </p>
 
-                <button class="complex-reveal-btn" onclick="toggleAnswer('jawaban1', this)">
+                <button
+                    type="button"
+                    class="complex-reveal-btn"
+                    data-target="answer1"
+                    aria-expanded="false">
                     Lihat Pembahasan
                 </button>
 
-                <div class="complex-answer" id="jawaban1">
-                    <strong>Langkah 1 — Ubah ke bentuk real dan imajiner.</strong>
+                <div class="complex-answer" id="answer1" hidden>
+                    <p>Gunakan rumus deret Taylor di sekitar z = 0:</p>
 
-                    <p>
-                        Karena z = x + iy, maka:
-                    </p>
-
-                    <div class="small-equation">
-                        f(z) = (x + iy)²
-                        <br>
-                        = x² − y² + i(2xy)
-                    </div>
-
-                    <p>Sehingga:</p>
-
-                    <div class="small-equation">
-                        u(x,y) = x² − y²
-                        <br>
-                        v(x,y) = 2xy
-                    </div>
-
-                    <strong>Langkah 2 — Hitung turunan parsial.</strong>
-
-                    <div class="small-equation">
-                        u<sub>x</sub> = 2x
-                        <br>
-                        u<sub>y</sub> = −2y
-                        <br>
-                        v<sub>x</sub> = 2y
-                        <br>
-                        v<sub>y</sub> = 2x
-                    </div>
-
-                    <strong>Langkah 3 — Periksa Cauchy-Riemann.</strong>
-
-                    <div class="small-equation">
-                        u<sub>x</sub> = v<sub>y</sub> = 2x
-                        <br>
-                        u<sub>y</sub> = −v<sub>x</sub> = −2y
+                    <div class="complex-equation">
+                        f(z) = f(0) + f′(0)z + f″(0)z²/2! + ...
                     </div>
 
                     <p>
-                        Kedua persamaan terpenuhi untuk semua x dan y.
-                        Karena turunan parsialnya kontinu, fungsi ini
-                        analitik di seluruh bidang kompleks.
+                        Untuk f(z) = eᶻ, semua turunannya adalah eᶻ.
+                        Oleh karena itu, f(0) = f′(0) = f″(0) = 1.
                     </p>
 
-                    <div class="complex-note">
-                        <strong>Kesimpulan:</strong> f(z) = z² adalah
-                        fungsi analitik dan turunannya adalah
-                        <strong>f′(z) = 2z</strong>.
+                    <div class="complex-equation">
+                        eᶻ = 1 + z + z²/2! + ...
                     </div>
+
+                    <p>
+                        Jadi, tiga suku pertamanya adalah
+                        1 + z + z²/2.
+                    </p>
                 </div>
             </div>
+
         </section>
 
-        <!-- CONTOH 2 -->
-        <section class="lesson-section">
-            <span class="complex-label">CONTOH SOAL 02</span>
-            <h2>Menguji Fungsi f(z) = z̄</h2>
+        <!-- MATERI 2: LAURENT -->
+        <section class="complex-section lesson-section" id="materi-laurent">
 
-            <div class="complex-example">
-                <h3>Soal</h3>
-                <p>
-                    Periksa apakah fungsi konjugat kompleks f(z) = z̄
-                    merupakan fungsi analitik.
-                </p>
+            <div class="lesson-number">MATERI 02</div>
 
-                <button class="complex-reveal-btn" onclick="toggleAnswer('jawaban2', this)">
-                    Lihat Pembahasan
-                </button>
-
-                <div class="complex-answer" id="jawaban2">
-                    <strong>Langkah 1 — Ubah ke bentuk real dan imajiner.</strong>
-
-                    <div class="small-equation">
-                        z̄ = x − iy
-                    </div>
-
-                    <p>Jadi:</p>
-
-                    <div class="small-equation">
-                        u(x,y) = x
-                        <br>
-                        v(x,y) = −y
-                    </div>
-
-                    <strong>Langkah 2 — Hitung turunan parsial.</strong>
-
-                    <div class="small-equation">
-                        u<sub>x</sub> = 1
-                        <br>
-                        u<sub>y</sub> = 0
-                        <br>
-                        v<sub>x</sub> = 0
-                        <br>
-                        v<sub>y</sub> = −1
-                    </div>
-
-                    <strong>Langkah 3 — Periksa persamaan pertama.</strong>
-
-                    <div class="small-equation">
-                        u<sub>x</sub> = v<sub>y</sub>
-                        <br>
-                        1 ≠ −1
-                    </div>
-
-                    <p>
-                        Persamaan Cauchy-Riemann tidak terpenuhi pada
-                        titik mana pun.
-                    </p>
-
-                    <div class="complex-note">
-                        <strong>Kesimpulan:</strong> f(z) = z̄ tidak
-                        terdiferensialkan kompleks di titik mana pun,
-                        sehingga bukan fungsi analitik.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SIMULATOR -->
-        <section class="lesson-section">
-            <span class="complex-label">LAB INTERAKTIF</span>
-            <h2>Eksplorasi Turunan f(z) = z²</h2>
+            <h2>Deret Laurent</h2>
 
             <p>
-                Geser nilai x dan y untuk melihat bagaimana nilai fungsi
-                dan turunannya berubah. Simulasi ini menggunakan
-                f(z) = z² dan f′(z) = 2z.
-            </p>
-
-            <div class="complex-simulator">
-                <div class="complex-control">
-                    <label for="nilaiX">
-                        Bagian real (x)
-                        <span id="labelX">1.0</span>
-                    </label>
-                    <input type="range" id="nilaiX" min="-5" max="5" step="0.5" value="1">
-                </div>
-
-                <div class="complex-control">
-                    <label for="nilaiY">
-                        Bagian imajiner (y)
-                        <span id="labelY">1.0</span>
-                    </label>
-                    <input type="range" id="nilaiY" min="-5" max="5" step="0.5" value="1">
-                </div>
-
-                <div class="complex-result-grid">
-                    <div class="complex-result-item">
-                        <span>Bilangan kompleks z</span>
-                        <strong id="hasilZ">1 + 1i</strong>
-                    </div>
-
-                    <div class="complex-result-item">
-                        <span>Bagian real u</span>
-                        <strong id="hasilU">0</strong>
-                    </div>
-
-                    <div class="complex-result-item">
-                        <span>Bagian imajiner v</span>
-                        <strong id="hasilV">2</strong>
-                    </div>
-
-                    <div class="complex-result-item">
-                        <span>Turunan f′(z)</span>
-                        <strong id="hasilTurunan">2 + 2i</strong>
-                    </div>
-                </div>
-
-                <div class="complex-note">
-                    <strong>Uji Cauchy-Riemann:</strong>
-                    <span id="hasilCR">
-                        Terpenuhi: uₓ = vᵧ dan uᵧ = −vₓ.
-                    </span>
-                </div>
-            </div>
-        </section>
-
-        <!-- MATERI 3 -->
-        <section class="lesson-section">
-            <span class="complex-label">MATERI 03</span>
-            <h2>Hubungan Fungsi Analitik dan Fungsi Harmonik</h2>
-
-            <p>
-                Fungsi analitik memiliki hubungan erat dengan persamaan
-                Laplace. Jika f(z) = u(x,y) + iv(x,y) analitik dengan
-                turunan yang sesuai, maka bagian real u dan bagian
-                imajiner v memenuhi persamaan Laplace.
+                Deret Laurent merupakan pengembangan fungsi kompleks
+                yang dapat memuat pangkat positif maupun negatif.
+                Deret ini berguna untuk mempelajari fungsi di sekitar
+                titik singular yang terisolasi.
             </p>
 
             <div class="complex-equation">
-                ∂²u/∂x² + ∂²u/∂y² = 0
-                <br>
-                ∂²v/∂x² + ∂²v/∂y² = 0
+                f(z) = Σₙ₌₋∞∞ cₙ(z − a)ⁿ
             </div>
 
             <p>
-                Fungsi u dan v yang memenuhi persamaan tersebut disebut
-                fungsi harmonik. Konsep ini banyak digunakan dalam
-                pembahasan potensial listrik, aliran fluida ideal,
-                dan beberapa model medan fisika.
+                Secara umum, deret Laurent terdiri atas dua bagian:
             </p>
 
-            <div class="complex-example">
-                <h3>Contoh sederhana</h3>
-
-                <p>Untuk f(z) = z², bagian realnya adalah:</p>
-
-                <div class="small-equation">
-                    u(x,y) = x² − y²
+            <div class="complex-definition-grid">
+                <div>
+                    <h3>Bagian analitik</h3>
+                    <div class="complex-equation small-equation">
+                        c₀ + c₁(z − a) + ...
+                    </div>
+                    <p>
+                        Memuat pangkat nol dan pangkat positif.
+                    </p>
                 </div>
 
-                <p>Turunan keduanya:</p>
-
-                <div class="small-equation">
-                    u<sub>xx</sub> = 2
-                    <br>
-                    u<sub>yy</sub> = −2
-                    <br>
-                    u<sub>xx</sub> + u<sub>yy</sub> = 0
+                <div>
+                    <h3>Bagian utama</h3>
+                    <div class="complex-equation small-equation">
+                        c₋₁/(z − a) + ...
+                    </div>
+                    <p>
+                        Memuat pangkat negatif dari (z − a).
+                    </p>
                 </div>
+            </div>
 
+            <div class="complex-note">
+                <strong>Hubungannya dengan residu</strong>
                 <p>
-                    Jadi, u(x,y) memenuhi persamaan Laplace dan
-                    merupakan fungsi harmonik.
+                    Koefisien c₋₁, yaitu koefisien dari
+                    1/(z − a), merupakan residu fungsi di titik a.
                 </p>
             </div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 2</h3>
+
+                <p>
+                    Nyatakan f(z) = 1/[z(z − 1)] sebagai deret
+                    Laurent di sekitar z = 0 untuk 0 &lt; |z| &lt; 1.
+                </p>
+
+                <button
+                    type="button"
+                    class="complex-reveal-btn"
+                    data-target="answer2"
+                    aria-expanded="false">
+                    Lihat Pembahasan
+                </button>
+
+                <div class="complex-answer" id="answer2" hidden>
+                    <p>Ubah bentuk fungsi terlebih dahulu:</p>
+
+                    <div class="complex-equation">
+                        f(z) = −1/z · 1/(1 − z)
+                    </div>
+
+                    <p>
+                        Gunakan deret geometri
+                        1/(1 − z) = 1 + z + z² + ...,
+                        yang berlaku untuk |z| &lt; 1.
+                    </p>
+
+                    <div class="complex-equation">
+                        f(z) = −1/z − 1 − z − z² − ...
+                    </div>
+
+                    <p>
+                        Koefisien 1/z adalah −1. Jadi,
+                        residu fungsi di z = 0 adalah −1.
+                    </p>
+                </div>
+            </div>
+
         </section>
 
-        <!-- KUIS -->
-        <section class="quiz-section" id="latihan">
-            <span class="complex-label">UJI PEMAHAMAN</span>
-            <h2>Sudah Paham Materinya?</h2>
+        <!-- MATERI 3: TITIK SINGULAR -->
+        <section class="complex-section lesson-section" id="materi-singular">
+
+            <div class="lesson-number">MATERI 03</div>
+
+            <h2>Titik Singular</h2>
+
             <p>
-                Jawab tiga pertanyaan berikut untuk menguji pemahamanmu.
+                Titik singular adalah titik tempat suatu fungsi
+                kompleks tidak analitik. Jika singularitas tersebut
+                merupakan satu-satunya singularitas dalam suatu
+                lingkungan berlubang di sekitar titik itu, singularitas
+                tersebut disebut singularitas terisolasi.
             </p>
 
-            <div class="complex-question" data-answer="b">
-                <p>1. Apa syarat utama turunan fungsi kompleks di suatu titik?</p>
+            <div class="complex-operation-grid">
 
-                <label>
-                    <input type="radio" name="q1" value="a">
-                    Limit hanya perlu ada dari arah sumbu real.
-                </label>
+                <article class="complex-operation-card">
+                    <h3>1. Singularitas yang dapat dihilangkan</h3>
 
-                <label>
-                    <input type="radio" name="q1" value="b">
-                    Limit harus menghasilkan nilai yang sama untuk semua arah pendekatan.
-                </label>
+                    <p>
+                        Fungsi dapat diperluas agar menjadi analitik
+                        di titik tersebut.
+                    </p>
 
-                <label>
-                    <input type="radio" name="q1" value="c">
-                    Fungsi harus selalu bernilai real.
-                </label>
+                    <div class="complex-equation small-equation">
+                        f(z) = sin z / z
+                    </div>
 
-                <div class="question-feedback" id="feedback1"></div>
+                    <p>
+                        Pada z = 0, limitnya ada dan bernilai 1.
+                        Singularitasnya dapat dihilangkan.
+                    </p>
+                </article>
+
+                <article class="complex-operation-card">
+                    <h3>2. Kutub</h3>
+
+                    <p>
+                        Fungsi menuju tak hingga dalam besarannya
+                        saat mendekati titik singular.
+                    </p>
+
+                    <div class="complex-equation small-equation">
+                        f(z) = 1/(z − a)ᵐ
+                    </div>
+
+                    <p>
+                        Untuk m bilangan bulat positif, titik a
+                        merupakan kutub berorde m.
+                    </p>
+                </article>
+
+                <article class="complex-operation-card">
+                    <h3>3. Singularitas esensial</h3>
+
+                    <p>
+                        Bagian utama deret Laurent memiliki tak
+                        terhingga banyak suku berpangkat negatif.
+                    </p>
+
+                    <div class="complex-equation small-equation">
+                        f(z) = e¹⁄ᶻ
+                    </div>
+
+                    <p>
+                        Fungsi ini memiliki singularitas esensial
+                        di z = 0.
+                    </p>
+                </article>
+
             </div>
 
-            <div class="complex-question" data-answer="a">
-                <p>2. Persamaan Cauchy-Riemann yang benar adalah ...</p>
-
-                <label>
-                    <input type="radio" name="q2" value="a">
-                    uₓ = vᵧ dan uᵧ = −vₓ.
-                </label>
-
-                <label>
-                    <input type="radio" name="q2" value="b">
-                    uₓ = −vᵧ dan uᵧ = vₓ.
-                </label>
-
-                <label>
-                    <input type="radio" name="q2" value="c">
-                    uₓ = uᵧ dan vₓ = vᵧ.
-                </label>
-
-                <div class="question-feedback" id="feedback2"></div>
+            <div class="complex-note">
+                <strong>Tips mengenali jenis singularitas</strong>
+                <p>
+                    Perhatikan deret Laurent di sekitar titik singular.
+                    Tidak adanya suku berpangkat negatif menunjukkan
+                    singularitas yang dapat dihilangkan. Bagian utama
+                    dengan sejumlah berhingga suku negatif menunjukkan
+                    kutub, sedangkan bagian utama dengan tak terhingga
+                    banyak suku negatif menunjukkan singularitas esensial.
+                </p>
             </div>
 
-            <div class="complex-question" data-answer="c">
-                <p>3. Jika f(z) = z², maka turunannya adalah ...</p>
+            <div class="complex-example">
+                <h3>Contoh Soal 3</h3>
 
-                <label>
-                    <input type="radio" name="q3" value="a">
-                    f′(z) = z
-                </label>
+                <p>
+                    Tentukan jenis singularitas f(z) = 1/(z − 2)³
+                    di z = 2.
+                </p>
 
-                <label>
-                    <input type="radio" name="q3" value="b">
-                    f′(z) = z²
-                </label>
+                <button
+                    type="button"
+                    class="complex-reveal-btn"
+                    data-target="answer3"
+                    aria-expanded="false">
+                    Lihat Pembahasan
+                </button>
 
-                <label>
-                    <input type="radio" name="q3" value="c">
-                    f′(z) = 2z
-                </label>
+                <div class="complex-answer" id="answer3" hidden>
+                    <p>
+                        Fungsi dapat ditulis sebagai
+                        f(z) = (z − 2)⁻³.
+                    </p>
 
-                <div class="question-feedback" id="feedback3"></div>
+                    <p>
+                        Bagian utamanya hanya memiliki satu suku
+                        berpangkat negatif, yaitu pangkat −3.
+                    </p>
+
+                    <div class="complex-equation">
+                        f(z) = 1/(z − 2)³
+                    </div>
+
+                    <p>
+                        Jadi, z = 2 merupakan kutub berorde 3.
+                    </p>
+                </div>
             </div>
 
-            <button class="complex-btn complex-btn-primary" onclick="periksaKuis()">
-                Periksa Jawaban
-            </button>
+        </section>
 
-            <button class="complex-btn complex-btn-secondary" onclick="ulangKuis()">
-                Ulangi Kuis
-            </button>
+        <!-- MATERI 4: RESIDU -->
+        <section class="complex-section lesson-section" id="residu">
 
-            <div class="complex-quiz-result" id="hasilKuis" aria-live="polite">
-                Hasil kuis akan muncul di sini.
+            <div class="lesson-number">MATERI 04</div>
+
+            <h2>Residu Fungsi Kompleks</h2>
+
+            <p>
+                Residu adalah koefisien suku 1/(z − a) dalam
+                deret Laurent suatu fungsi di sekitar titik
+                singular terisolasi a.
+            </p>
+
+            <div class="complex-equation">
+                Res(f, a) = c₋₁
             </div>
+
+            <p>
+                Residu dapat ditentukan dengan beberapa metode,
+                bergantung pada bentuk fungsi dan jenis singularitasnya.
+            </p>
+
+            <div class="complex-operation-grid">
+
+                <article class="complex-operation-card">
+                    <h3>1. Menggunakan Deret Laurent</h3>
+
+                    <p>
+                        Jika deret Laurent sudah diketahui,
+                        ambil koefisien suku 1/(z − a).
+                    </p>
+
+                    <div class="complex-equation small-equation">
+                        f(z) = 3/(z − a) + 2 + ...
+                    </div>
+
+                    <p><strong>Res(f, a) = 3</strong></p>
+                </article>
+
+                <article class="complex-operation-card">
+                    <h3>2. Kutub Sederhana</h3>
+
+                    <p>
+                        Jika f(z) = g(z)/h(z), h(a) = 0,
+                        dan h′(a) ≠ 0, maka:
+                    </p>
+
+                    <div class="complex-equation small-equation">
+                        Res(f, a) = g(a)/h′(a)
+                    </div>
+                </article>
+
+                <article class="complex-operation-card">
+                    <h3>3. Kutub Berorde m</h3>
+
+                    <p>
+                        Untuk kutub berorde m, residu dapat dihitung
+                        dengan rumus turunan berikut.
+                    </p>
+
+                    <div class="complex-equation small-equation">
+                        Res(f, a) =
+                        1/(m − 1)! ·
+                        lim[z→a] dᵐ⁻¹/dzᵐ⁻¹
+                        [(z − a)ᵐ f(z)]
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="complex-note">
+                <strong>Perhatikan syarat rumus</strong>
+                <p>
+                    Rumus g(a)/h′(a) berlaku untuk kutub sederhana
+                    ketika f(z) = g(z)/h(z), dengan g dan h analitik
+                    di sekitar a, h(a) = 0, dan h′(a) ≠ 0.
+                </p>
+            </div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 4</h3>
+
+                <p>
+                    Tentukan residu f(z) = (z + 1)/(z² + 1)
+                    di z = i.
+                </p>
+
+                <button
+                    type="button"
+                    class="complex-reveal-btn"
+                    data-target="answer4"
+                    aria-expanded="false">
+                    Lihat Pembahasan
+                </button>
+
+                <div class="complex-answer" id="answer4" hidden>
+                    <p>Faktorkan penyebut:</p>
+
+                    <div class="complex-equation">
+                        z² + 1 = (z − i)(z + i)
+                    </div>
+
+                    <p>
+                        Titik z = i merupakan kutub sederhana.
+                        Gunakan rumus residu g(a)/h′(a).
+                    </p>
+
+                    <p>
+                        Untuk g(z) = z + 1 dan h(z) = z² + 1,
+                        diperoleh h′(z) = 2z.
+                    </p>
+
+                    <div class="complex-equation">
+                        Res(f, i) = (i + 1)/(2i)
+                    </div>
+
+                    <div class="complex-equation">
+                        Res(f, i) = (1 − i)/2
+                    </div>
+
+                    <p>
+                        Jadi, residu di z = i adalah (1 − i)/2.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MATERI 5: TEOREMA RESIDU -->
+        <section class="complex-section lesson-section" id="materi-teorema">
+
+            <div class="lesson-number">MATERI 05</div>
+
+            <h2>Teorema Residu</h2>
+
+            <p>
+                Teorema Residu menghubungkan integral garis fungsi
+                kompleks pada kontur tertutup dengan jumlah residu
+                yang berada di dalam kontur tersebut.
+            </p>
+
+            <div class="complex-equation">
+                ∮C f(z) dz = 2πi Σₖ Res(f, aₖ)
+            </div>
+
+            <p>
+                Teorema ini berlaku jika C merupakan kontur tertutup
+                sederhana yang berorientasi positif, f(z) analitik
+                pada kontur dan di dalamnya kecuali di sejumlah
+                berhingga titik singular terisolasi aₖ yang tidak
+                terletak pada kontur.
+            </p>
+
+            <div class="complex-definition-grid">
+                <div>
+                    <h3>Kontur C</h3>
+                    <p>
+                        Lintasan tertutup yang dilalui saat menghitung
+                        integral kompleks.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Jumlah residu</h3>
+                    <p>
+                        Penjumlahan residu semua titik singular
+                        yang berada di dalam kontur C.
+                    </p>
+                </div>
+            </div>
+
+            <div class="complex-note">
+                <strong>Langkah menyelesaikan integral</strong>
+                <p>1. Tentukan titik singular fungsi.</p>
+                <p>2. Identifikasi titik singular yang berada di dalam kontur.</p>
+                <p>3. Hitung residu pada setiap titik tersebut.</p>
+                <p>4. Jumlahkan residu, kemudian kalikan dengan 2πi.</p>
+            </div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 5</h3>
+
+                <p>
+                    Hitung integral berikut pada kontur lingkaran
+                    |z| = 2 yang berorientasi positif:
+                </p>
+
+                <div class="complex-equation">
+                    ∮C 1/(z² + 1) dz
+                </div>
+
+                <button
+                    type="button"
+                    class="complex-reveal-btn"
+                    data-target="answer5"
+                    aria-expanded="false">
+                    Lihat Pembahasan
+                </button>
+
+                <div class="complex-answer" id="answer5" hidden>
+                    <p><strong>Langkah 1: Tentukan titik singular.</strong></p>
+
+                    <div class="complex-equation">
+                        z² + 1 = 0
+                    </div>
+
+                    <div class="complex-equation">
+                        z = i dan z = −i
+                    </div>
+
+                    <p>
+                        Kedua titik berada di dalam lingkaran |z| = 2.
+                    </p>
+
+                    <p><strong>Langkah 2: Hitung residu.</strong></p>
+
+                    <p>
+                        Untuk f(z) = 1/(z² + 1), kedua kutub
+                        merupakan kutub sederhana.
+                    </p>
+
+                    <div class="complex-equation">
+                        Res(f, i) = 1/(2i)
+                    </div>
+
+                    <div class="complex-equation">
+                        Res(f, −i) = 1/(−2i)
+                    </div>
+
+                    <p><strong>Langkah 3: Jumlahkan residu.</strong></p>
+
+                    <div class="complex-equation">
+                        1/(2i) + 1/(−2i) = 0
+                    </div>
+
+                    <p><strong>Langkah 4: Gunakan Teorema Residu.</strong></p>
+
+                    <div class="complex-equation">
+                        ∮C f(z) dz = 2πi(0) = 0
+                    </div>
+
+                    <p>
+                        Jadi, nilai integral tersebut adalah 0.
+                    </p>
+                </div>
+            </div>
+
+            <div class="complex-example">
+                <h3>Contoh Soal 6</h3>
+
+                <p>
+                    Hitung integral berikut pada lingkaran
+                    |z| = 2 yang berorientasi positif:
+                </p>
+
+                <div class="complex-equation">
+                    ∮C z/(z² − 1) dz
+                </div>
+
+                <button
+                    type="button"
+                    class="complex-reveal-btn"
+                    data-target="answer6"
+                    aria-expanded="false">
+                    Lihat Pembahasan
+                </button>
+
+                <div class="complex-answer" id="answer6" hidden>
+                    <p><strong>Langkah 1: Tentukan titik singular.</strong></p>
+
+                    <div class="complex-equation">
+                        z² − 1 = 0 → z = 1 dan z = −1
+                    </div>
+
+                    <p>
+                        Kedua titik berada di dalam lingkaran |z| = 2.
+                    </p>
+
+                    <p><strong>Langkah 2: Hitung residu.</strong></p>
+
+                    <div class="complex-equation">
+                        Res(f, 1) = 1/(2 · 1) = 1/2
+                    </div>
+
+                    <div class="complex-equation">
+                        Res(f, −1) = (−1)/(2 · −1) = 1/2
+                    </div>
+
+                    <p><strong>Langkah 3: Jumlahkan residu.</strong></p>
+
+                    <div class="complex-equation">
+                        Σ Res(f, aₖ) = 1/2 + 1/2 = 1
+                    </div>
+
+                    <p><strong>Langkah 4: Hitung integral.</strong></p>
+
+                    <div class="complex-equation">
+                        ∮C f(z) dz = 2πi(1)
+                    </div>
+
+                    <p>
+                        Jadi, nilai integralnya adalah 2πi.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RINGKASAN -->
+        <section class="complex-section complex-summary">
+
+            <span class="complex-label">RINGKASAN</span>
+
+            <h2>Rumus Penting</h2>
+
+            <div class="complex-summary-list">
+
+                <div>
+                    <span>Deret Taylor</span>
+                    <strong>
+                        f(z) = Σₙ₌₀∞ [f⁽ⁿ⁾(a)/n!](z − a)ⁿ
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Deret Laurent</span>
+                    <strong>
+                        f(z) = Σₙ₌₋∞∞ cₙ(z − a)ⁿ
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Definisi residu</span>
+                    <strong>Res(f, a) = c₋₁</strong>
+                </div>
+
+                <div>
+                    <span>Residu kutub sederhana</span>
+                    <strong>Res(f, a) = g(a)/h′(a)</strong>
+                </div>
+
+                <div>
+                    <span>Teorema Residu</span>
+                    <strong>
+                        ∮C f(z) dz = 2πi Σₖ Res(f, aₖ)
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LATIHAN INTERAKTIF -->
+        <section class="complex-section quiz-section" id="latihan-residu">
+
+            <div class="complex-section-heading">
+                <span class="complex-label">UJI PEMAHAMAN</span>
+
+                <h2>Latihan Residu dan Teorema Residu</h2>
+
+                <p>
+                    Pilih satu jawaban untuk setiap soal, lalu
+                    periksa hasilnya.
+                </p>
+            </div>
+
+            <form id="residueQuiz">
+
+                <fieldset class="complex-question">
+                    <legend>
+                        1. Deret Taylor di sekitar z = a memuat ...
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="q1" value="a">
+                        Hanya pangkat negatif
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="b">
+                        Pangkat nol dan positif
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="c">
+                        Hanya bilangan real
+                    </label>
+
+                    <p class="question-feedback" id="feedback1" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>
+                        2. Residu suatu fungsi merupakan koefisien ...
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="q2" value="a">
+                        (z − a)²
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="b">
+                        (z − a)⁰
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="c">
+                        1/(z − a)
+                    </label>
+
+                    <p class="question-feedback" id="feedback2" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>
+                        3. Jenis singularitas dari f(z) = 1/(z − 1)²
+                        di z = 1 adalah ...
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="q3" value="a">
+                        Kutub berorde 2
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="b">
+                        Singularitas yang dapat dihilangkan
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="c">
+                        Singularitas esensial
+                    </label>
+
+                    <p class="question-feedback" id="feedback3" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>
+                        4. Residu f(z) = 1/(z − 2) di z = 2 adalah ...
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="q4" value="a">
+                        0
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="b">
+                        1
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="c">
+                        2
+                    </label>
+
+                    <p class="question-feedback" id="feedback4" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="complex-question">
+                    <legend>
+                        5. Jika jumlah residu di dalam kontur adalah 3,
+                        nilai integral kontur berorientasi positif adalah ...
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="q5" value="a">
+                        3πi
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="b">
+                        6π
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="c">
+                        6πi
+                    </label>
+
+                    <p class="question-feedback" id="feedback5" aria-live="polite"></p>
+                </fieldset>
+
+                <button type="submit" class="complex-btn primary">
+                    Periksa Jawaban
+                </button>
+
+                <button type="button" id="resetQuiz" class="complex-btn secondary">
+                    Ulangi Latihan
+                </button>
+
+                <div
+                    id="quizResult"
+                    class="complex-quiz-result"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+            </form>
         </section>
 
         <!-- PENUTUP -->
         <section class="complex-finish">
-            <h2>Materi Selesai!</h2>
+
+            <span class="complex-label">SELESAI BELAJAR?</span>
+
+            <h2>Terus Latih Pemahamanmu!</h2>
+
             <p>
-                Kamu sudah mempelajari definisi turunan kompleks,
-                persamaan Cauchy-Riemann, fungsi analitik, dan fungsi
-                harmonik. Coba ulangi contoh soal sampai kamu memahami
-                setiap langkah perhitungannya.
+                Kuasai deret Taylor dan Laurent, kenali titik singular,
+                lalu gunakan residu untuk menyelesaikan integral kompleks.
             </p>
 
-            <a href="materi.html" class="complex-btn complex-btn-secondary">
-                ← Kembali ke Materi
+            <a href="materi.html" class="complex-btn primary">
+                ← Kembali ke Daftar Materi
             </a>
 
-            <a href="simulasi.html" class="complex-btn complex-btn-primary">
-                Jelajahi Simulasi →
-            </a>
         </section>
 
     </main>
 
+    <!-- FOOTER -->
     <footer class="complex-footer">
-        <p>PhyMath Learn · Belajar Fisika Matematika dengan Cara Interaktif</p>
+        <a href="index.html" class="logo">⚛ PhyMath Learn</a>
+
+        <p>Media Pembelajaran Fisika Matematika 2</p>
+
+        <p>
+            Belajar konsep, pahami rumus, selesaikan masalah.
+        </p>
     </footer>
 
     <script>
-        // Buka dan tutup pembahasan contoh soal
-        function toggleAnswer(id, button) {
-            const answer = document.getElementById(id);
-            answer.classList.toggle("show");
+        // =========================================
+        // BUKA DAN TUTUP PEMBAHASAN
+        // =========================================
 
-            if (answer.classList.contains("show")) {
-                button.textContent = "Sembunyikan Pembahasan";
-            } else {
-                button.textContent = "Lihat Pembahasan";
-            }
-        }
+        document.querySelectorAll(".complex-reveal-btn").forEach(button => {
+            button.addEventListener("click", () => {
+                const answer = document.getElementById(button.dataset.target);
+                const isHidden = answer.hidden;
 
-        // Simulator fungsi f(z) = z^2
-        const sliderX = document.getElementById("nilaiX");
-        const sliderY = document.getElementById("nilaiY");
+                answer.hidden = !isHidden;
 
-        function formatAngka(n) {
-            const nilai = Math.abs(n) < 0.000001 ? 0 : n;
-            return Number(nilai.toFixed(2)).toString();
-        }
-
-        function formatKompleks(real, imajiner) {
-            const a = formatAngka(real);
-            const b = formatAngka(Math.abs(imajiner));
-
-            if (imajiner === 0) return a;
-            if (real === 0) {
-                return (imajiner < 0 ? "-" : "") + b + "i";
-            }
-
-            return a + (imajiner < 0 ? " - " : " + ") + b + "i";
-        }
-
-        function perbaruiSimulasi() {
-            const x = Number(sliderX.value);
-            const y = Number(sliderY.value);
-
-            // f(z) = z^2 = (x^2 - y^2) + i(2xy)
-            const u = x * x - y * y;
-            const v = 2 * x * y;
-
-            // f'(z) = 2z = 2x + i(2y)
-            const turunanReal = 2 * x;
-            const turunanImajiner = 2 * y;
-
-            document.getElementById("labelX").textContent = formatAngka(x);
-            document.getElementById("labelY").textContent = formatAngka(y);
-
-            document.getElementById("hasilZ").textContent =
-                formatKompleks(x, y);
-
-            document.getElementById("hasilU").textContent = formatAngka(u);
-            document.getElementById("hasilV").textContent = formatAngka(v);
-
-            document.getElementById("hasilTurunan").textContent =
-                formatKompleks(turunanReal, turunanImajiner);
-
-            document.getElementById("hasilCR").textContent =
-                "Terpenuhi: uₓ = vᵧ = " + formatAngka(2 * x) +
-                " dan uᵧ = −vₓ = " + formatAngka(-2 * y) + ".";
-        }
-
-        sliderX.addEventListener("input", perbaruiSimulasi);
-        sliderY.addEventListener("input", perbaruiSimulasi);
-        perbaruiSimulasi();
-
-        // Kuis interaktif
-        function periksaKuis() {
-            const jawabanBenar = {
-                q1: "b",
-                q2: "a",
-                q3: "c"
-            };
-
-            const penjelasan = {
-                q1: "Turunan kompleks harus memiliki limit yang sama dari semua arah pendekatan.",
-                q2: "Cauchy-Riemann: uₓ = vᵧ dan uᵧ = −vₓ.",
-                q3: "Dengan aturan turunan pangkat, turunan z² adalah 2z."
-            };
-
-            let skor = 0;
-            let terjawab = 0;
-
-            for (let i = 1; i <= 3; i++) {
-                const nama = "q" + i;
-                const pilihan = document.querySelector(
-                    'input[name="' + nama + '"]:checked'
+                button.setAttribute(
+                    "aria-expanded",
+                    String(isHidden)
                 );
-                const feedback = document.getElementById("feedback" + i);
 
-                if (!pilihan) {
-                    feedback.textContent = "Pilih jawaban terlebih dahulu.";
-                    feedback.style.color = "#a36b22";
+                button.textContent = isHidden
+                    ? "Sembunyikan Pembahasan"
+                    : "Lihat Pembahasan";
+            });
+        });
+
+
+        // =========================================
+        // KUNCI JAWABAN LATIHAN
+        // =========================================
+
+        const correctAnswers = {
+            q1: "b",
+            q2: "c",
+            q3: "a",
+            q4: "b",
+            q5: "c"
+        };
+
+        const explanations = {
+            q1: "Deret Taylor memuat pangkat nol dan pangkat positif dari (z − a).",
+
+            q2: "Residu adalah koefisien suku 1/(z − a) pada deret Laurent.",
+
+            q3: "Bentuk 1/(z − 1)² menunjukkan kutub berorde 2 di z = 1.",
+
+            q4: "Karena f(z) = 1/(z − 2), koefisien suku 1/(z − 2) adalah 1.",
+
+            q5: "Teorema Residu memberikan integral = 2πi × 3 = 6πi."
+        };
+
+
+        // =========================================
+        // PERIKSA JAWABAN
+        // =========================================
+
+        document.getElementById("residueQuiz").addEventListener("submit", event => {
+            event.preventDefault();
+
+            let score = 0;
+
+            for (let i = 1; i <= 5; i++) {
+                const questionName = `q${i}`;
+
+                const selected = document.querySelector(
+                    `input[name="${questionName}"]:checked`
+                );
+
+                const feedback = document.getElementById(`feedback${i}`);
+
+                if (!selected) {
+                    feedback.textContent = "Belum dijawab.";
+                    feedback.className = "question-feedback unanswered";
                     continue;
                 }
 
-                terjawab++;
+                if (selected.value === correctAnswers[questionName]) {
+                    score++;
 
-                if (pilihan.value === jawabanBenar[nama]) {
-                    skor++;
-                    feedback.textContent = "Benar! " + penjelasan[nama];
-                    feedback.style.color = "#278457";
+                    feedback.textContent =
+                        `Benar! ${explanations[questionName]}`;
+
+                    feedback.className = "question-feedback correct";
                 } else {
-                    feedback.textContent = "Belum tepat. " + penjelasan[nama];
-                    feedback.style.color = "#bd5570";
+                    feedback.textContent =
+                        `Belum tepat. ${explanations[questionName]}`;
+
+                    feedback.className = "question-feedback incorrect";
                 }
             }
 
-            const hasil = document.getElementById("hasilKuis");
+            const result = document.getElementById("quizResult");
 
-            if (terjawab < 3) {
-                hasil.textContent =
-                    "Kamu baru menjawab " + terjawab +
-                    " dari 3 pertanyaan. Lengkapi jawabanmu, lalu periksa kembali.";
-            } else {
-                hasil.textContent =
-                    "Skor kamu: " + skor + "/3 (" +
-                    Math.round(skor / 3 * 100) + "%). " +
-                    (skor === 3
-                        ? "Hebat! Kamu sudah menguasai konsep dasarnya."
-                        : "Pelajari kembali pembahasan di atas dan coba lagi.");
-            }
-        }
+            result.textContent =
+                `Nilai kamu: ${score} dari 5 (${score * 20}/100). ${
+                    score === 5
+                        ? "Hebat! Semua jawaban benar."
+                        : score >= 3
+                            ? "Bagus! Pelajari kembali soal yang belum tepat."
+                            : "Yuk, baca kembali materi dan coba lagi."
+                }`;
 
-        function ulangKuis() {
-            for (let i = 1; i <= 3; i++) {
-                document.querySelectorAll('input[name="q' + i + '"]')
-                    .forEach(input => input.checked = false);
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        });
 
-                const feedback = document.getElementById("feedback" + i);
+
+        // =========================================
+        // RESET LATIHAN
+        // =========================================
+
+        document.getElementById("resetQuiz").addEventListener("click", () => {
+            document.getElementById("residueQuiz").reset();
+
+            for (let i = 1; i <= 5; i++) {
+                const feedback = document.getElementById(`feedback${i}`);
+
                 feedback.textContent = "";
+                feedback.className = "question-feedback";
             }
 
-            document.getElementById("hasilKuis").textContent =
-                "Hasil kuis akan muncul di sini.";
-        }
+            document.getElementById("quizResult").textContent = "";
+        });
     </script>
 
 </body>
