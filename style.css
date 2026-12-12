@@ -2407,3 +2407,30 @@ footer p {
         transition-duration: 0.01ms !important;
     }
 }
+/* =========================================
+   REVISI LABEL MATERI 01, MATERI 02, DST.
+   ========================================= */
+
+.lesson-section .section-label,
+.lesson-section .lesson-number,
+.lesson-section .eyebrow,
+.lesson-section .material-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    min-height: 34px;
+    padding: 8px 18px;
+
+    border-radius: 999px;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    margin-bottom: 14px;
+}
+
+/* Jarak label dengan judul materi */
+.lesson-section h2 {
+    margin-top: 0;
+}
